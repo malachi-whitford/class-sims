@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Designing a Plant Experiment</title>
+<title>What Is Plant Science? Science, Plants, and Us</title>
 <style>
 :root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
 --hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
@@ -47,66 +47,157 @@ table.data th,table.data td{border:1px solid var(--line);padding:5px 7px;text-al
 table.data th{background:var(--soft)}
 nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .panel[hidden]{display:none}
+.q{margin-bottom:16px}.q p{margin:0 0 4px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px}
+.q button.right,.sortbtns button.right{background:#e8f5e9;border-color:#43a047;color:#14532d}
+.q button.wrong,.sortbtns button.wrong{background:#ffebee;border-color:#e53935;color:#7f1d1d}
+.fb{font-size:.88rem;margin-top:4px}
+.sortcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.sortcard p{margin:0 0 6px}
+.sortbtns{display:flex;flex-wrap:wrap;gap:6px}
+.sortbtns button{flex:1 1 120px;font-size:.86rem}
+.score{float:right;font-weight:700;color:var(--accent)}
+.steps{counter-reset:st}
+.stepbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.stepbox h3{margin:0 0 6px;font-size:1rem}
+.stepbox.locked{opacity:.45;pointer-events:none}
 
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-.choice{display:block;width:100%;text-align:left;margin:6px 0}
-.fb{font-size:.88rem;margin-top:6px;min-height:1.2em}
-.chk{display:flex;justify-content:flex-start;gap:8px;align-items:center;margin:4px 0;font-size:.92rem}
-.chk input{width:18px;height:18px;accent-color:var(--accent)}
-.num{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:24px;font-weight:700;margin-right:6px;font-size:.85rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.opt{display:block;width:100%;text-align:left;margin:4px 0}
+.chkgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+@media(max-width:600px){.chkgrid{grid-template-columns:1fr}}
+.chkgrid label,.radios label{justify-content:flex-start;gap:8px;margin:3px 0}
+.radios{display:flex;flex-wrap:wrap;gap:4px 18px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.statgrid div{background:var(--bg);border-radius:8px;padding:8px;text-align:center;font-size:.85rem;color:var(--muted)}
+.statgrid b{display:block;font-size:1.2rem;color:var(--text)}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.org{border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px;text-align:center;cursor:pointer;font-size:.85rem;font-weight:600;color:var(--text)}
+.org canvas{width:100%;height:auto;aspect-ratio:4/3}
+.org.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+.org.ok{border-color:#43a047}.org.no{border-color:#e53935}
+.org.dim{opacity:.25}
+table.traits td:first-child{text-align:left}
+.yes{color:var(--good);font-weight:700}.nob{color:var(--bad);font-weight:700}
 </style>
 <!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
 </head>
 <body>
 <div class="wrap">
 <p class="back"><a href="../../#plants">&larr; Plant Science simulations</a></p>
-<h1>Designing a Plant Experiment</h1>
-<p class="sub">Does fertilizer make bean plants grow taller? Build a fair test step by step, run it, and decide whether your results support the hypothesis.</p>
-<div class="steps">
+<h1>What Is Plant Science? Science, Plants, and Us</h1>
+<p class="sub">Practice the language of science, design and run a real greenhouse experiment, decide what counts as a plant, and meet the fields of plant science.</p>
+<nav class="tabs" aria-label="Activity">
+  <button class="tab active" data-tab="p1">1. The language of science</button>
+  <button class="tab" data-tab="p2">2. Design an experiment</button>
+  <button class="tab" data-tab="p3">3. Is it a plant?</button>
+  <button class="tab" data-tab="p4">4. Plants in our lives</button>
+  <button class="tab" data-tab="p5">5. Check your understanding</button>
+</nav>
+
+<section id="p1" class="panel">
   <div class="card">
-    <h2><span class="num">1</span>Pick a hypothesis</h2>
-    <p class="small muted">A hypothesis is a testable, falsifiable explanation. Which of these is a hypothesis?</p>
-    <button class="choice" data-h="0">Bean plants are amazing and fun to grow.</button>
-    <button class="choice" data-h="1">Fertilizer supplies nutrients that plants use to build new tissue, so it increases growth.</button>
-    <button class="choice" data-h="2">If I add fertilizer, then the plants will be taller after 3 weeks.</button>
-    <div class="fb" id="hfb"></div>
+    <h2>Question, hypothesis, or prediction? <span class="score" id="s1"></span></h2>
+    <p class="small">A <b>question</b> asks about something without proposing an answer. A <b>hypothesis</b> is a testable, falsifiable explanation that proposes a mechanism ("because" or "due to"). A <b>prediction</b> is an if-then statement about the results you expect from a specific experiment.</p>
+    <div id="sortQHP"></div>
   </div>
   <div class="card">
-    <h2><span class="num">2</span>Name your variables</h2>
-    <label for="iv">Independent variable (what you change)</label>
-    <select id="iv"><option value="">Choose…</option><option value="fert">Amount of fertilizer</option><option value="height">Plant height</option><option value="light">Amount of light</option><option value="pot">Type of pot</option></select>
-    <label for="dv">Dependent variable (what you measure)</label>
-    <select id="dv"><option value="">Choose…</option><option value="fert">Amount of fertilizer</option><option value="height">Plant height</option><option value="light">Amount of light</option><option value="pot">Type of pot</option></select>
-    <div class="fb" id="vfb"></div>
+    <h2>Basic or applied science? <span class="score" id="s2"></span></h2>
+    <p class="small"><b>Basic science</b> answers fundamental questions about how life works. <b>Applied science</b> uses that knowledge to solve a real-world problem.</p>
+    <div id="sortBA"></div>
   </div>
   <div class="card">
-    <h2><span class="num">3</span>Control everything else</h2>
-    <p class="small muted">Controlled variables are kept the same for both groups. Check the ones you will hold constant.</p>
-    <label class="chk"><input type="checkbox" class="ctl" data-k="light" checked>Same light (both trays in the same spot)</label>
-    <label class="chk"><input type="checkbox" class="ctl" data-k="water" checked>Same amount of water</label>
-    <label class="chk"><input type="checkbox" class="ctl" data-k="soil" checked>Same potting soil</label>
-    <label class="chk"><input type="checkbox" class="ctl" data-k="seed" checked>Same bean variety</label>
-    <label class="chk"><input type="checkbox" class="ctl" data-k="temp" checked>Same temperature</label>
+    <h2>Theory or law? <span class="score" id="s3"></span></h2>
+    <p class="small">A scientific <b>law</b> describes <i>what</i> happens, often as an equation. A scientific <b>theory</b> explains <i>why or how</i> it happens and is supported by a large body of evidence. A theory never "graduates" into a law; they do different jobs.</p>
+    <div id="sortTL"></div>
+  </div>
+</section>
+
+<section id="p2" class="panel" hidden>
+  <div class="card">
+    <h2>Does fertilizer increase plant growth?</h2>
+    <p class="small">Work through each step. The next step unlocks when you finish one.</p>
+    <div class="stepbox" id="st1"><h3>Step 1. Choose the hypothesis</h3><div id="hypOpts"></div><div class="fb" id="hypFb"></div></div>
+    <div class="stepbox locked" id="st2"><h3>Step 2. Choose the prediction</h3><div id="preOpts"></div><div class="fb" id="preFb"></div></div>
+    <div class="stepbox locked" id="st3"><h3>Step 3. Name the parts of the experiment</h3>
+      <div class="two">
+        <label>Independent variable (what you change)<select id="iv"><option value="">choose…</option><option value="fert">Fertilizer or no fertilizer</option><option value="height">Plant height</option><option value="water">Amount of water</option><option value="days">Number of days</option></select></label>
+        <label>Dependent variable (what you measure)<select id="dv"><option value="">choose…</option><option value="fert">Fertilizer or no fertilizer</option><option value="height">Plant height</option><option value="soil">Type of soil</option><option value="light">Amount of light</option></select></label>
+        <label>Treatment group<select id="tg"><option value="">choose…</option><option value="f">Plants given fertilizer</option><option value="n">Plants given no fertilizer</option></select></label>
+        <label>Control group<select id="cg"><option value="">choose…</option><option value="f">Plants given fertilizer</option><option value="n">Plants given no fertilizer</option></select></label>
+      </div><div class="fb" id="partFb"></div>
+    </div>
+    <div class="stepbox locked" id="st4"><h3>Step 4. Set up the greenhouse bench</h3>
+      <p class="small"><b>Controlled variables</b> are kept the same for every plant. Anything you leave uncontrolled can become a <b>confounding variable</b> that changes height for reasons that have nothing to do with fertilizer. Check the ones you will keep the same.</p>
+      <div class="chkgrid" id="ctlBox"></div>
+      <p class="small" style="margin-top:10px"><b>Where do the pots go?</b> The bench runs from a sunny window (left) to a shady wall (right).</p>
+      <div class="radios"><label><input type="radio" name="place" value="group" checked> Fertilizer pots together by the window, control pots on the shady end</label><label><input type="radio" name="place" value="rand"> Randomly assign each pot a spot</label></div>
+      <label for="reps" style="margin-top:10px">Replicates: plants per group <span class="read" id="repsR" style="display:inline"></span></label><input type="range" id="reps" min="1" max="20" value="3">
+    </div>
+    <div class="stepbox locked" id="st5"><h3>Step 5. Grow for 21 days</h3>
+      <canvas id="cv"></canvas>
+      <div class="btns"><button class="primary" id="run">Plant the seeds and grow</button></div>
+      <div id="results" hidden>
+        <div class="statgrid"><div>Fertilizer mean<b id="mT"></b></div><div>Control mean<b id="mC"></b></div><div>Difference<b id="mD"></b></div><div>Plants measured<b id="mN"></b></div></div>
+        <p style="margin:10px 0 4px"><b>Do these results support the hypothesis?</b></p>
+        <div class="btns" style="margin-top:0"><button id="cSup">Yes, they support it</button><button id="cNot">No, they don't support it</button><button id="cCant">Can't tell from this experiment</button></div>
+        <div class="status" id="concl" hidden></div>
+      </div>
+    </div>
+    <div class="stepbox locked" id="st6"><h3>Step 6. Would you get the same answer again?</h3>
+      <p class="small">Real scientists repeat experiments. Run your exact design 100 more times with new seeds. In this greenhouse, fertilizer truly adds <b>4 cm</b> of growth.</p>
+      <div class="btns"><button class="primary" id="rep100">Repeat my experiment 100 times</button></div>
+      <canvas id="cv2"></canvas>
+      <div class="status" id="repMsg"></div>
+      <p class="note">Change the replicates, the controls, or the pot placement in Step 4 and repeat again. Good design makes the right answer come out almost every time.</p>
+    </div>
+  </div>
+</section>
+
+<section id="p3" class="panel" hidden>
+  <div class="card">
+    <h2>Plant or not? <span class="score" id="s4"></span></h2>
+    <p class="small">Pick an organism, decide whether it is a plant, then check its traits. Plants are eukaryotes that are <b>multicellular</b>, have <b>cellulose cell walls</b>, <b>photosynthesize with chlorophyll a and b</b>, are <b>stationary</b>, and have an <b>alternation of generations</b> life cycle. Watch for organisms that break the rules.</p>
+    <div class="orgs" id="orgs"></div>
+  </div>
+  <div class="card" id="orgCard">
+    <div class="two">
+      <div><canvas id="bigOrg"></canvas></div>
+      <div>
+        <h2 id="oName"></h2>
+        <p class="small" id="oDesc"></p>
+        <div class="btns"><button class="primary" id="saysPlant">It's a plant</button><button id="saysNot">It's not a plant</button></div>
+        <div id="oReveal" hidden>
+          <table class="data traits" id="oTraits"></table>
+          <div class="status" id="oMsg"></div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="card">
-    <h2><span class="num">4</span>Choose your sample size</h2>
-    <label for="reps">Plants in each group (replicates) <b id="repsv"></b></label>
-    <input type="range" id="reps" min="1" max="20" value="3">
-    <p class="small muted">The control group gets no fertilizer. The treatment group gets fertilizer. Everything else follows step 3.</p>
-    <div class="btns"><button class="primary" id="run">Run the experiment (3 weeks)</button><button id="reveal" disabled>Reveal the true effect</button></div>
+    <h2>Can a trait list find exactly the plants?</h2>
+    <p class="small">Check traits to keep only organisms that have all of them. Try to keep every plant and remove every non-plant.</p>
+    <div class="chkgrid" id="filt"></div>
+    <div class="status" id="filtMsg"></div>
   </div>
-</div>
-<div class="card">
-  <canvas id="cv"></canvas>
-  <div class="read"><div>Day<b id="day">0</b></div><div>Control mean<b id="mc">–</b></div><div>Fertilizer mean<b id="mt">–</b></div><div>Difference<b id="md">–</b></div></div>
-  <div class="status" id="status">Complete steps 1–4, then run the experiment.</div>
-</div>
-<div class="card">
-  <h2>Results from every run</h2>
-  <canvas id="cv2"></canvas>
-  <p class="note">Each dot is one plant. Bars show group means. Run the same design several times: notice how much the difference bounces around with few replicates, and how a missing control can create a difference that fertilizer didn't cause.</p>
-</div>
+</section>
+
+<section id="p4" class="panel" hidden>
+  <div class="card">
+    <h2>Which part of plant science is this? <span class="score" id="s5"></span></h2>
+    <p class="small"><b>Horticulture</b> (hortus = garden): intensive care of high-value plants such as fruits, vegetables, nursery plants, ornamentals, and turf. <b>Agriculture and agronomy</b> (agri = field): larger-scale crop production and soil management for food, fuel, and fiber. <b>Forestry</b>: managing, planting, and propagating forests. <b>Botany and environmental science</b>: studying plants and protecting habitats.</p>
+    <div id="sortSec"></div>
+  </div>
+</section>
+
+<section id="p5" class="panel" hidden>
+  <div class="card">
+    <h2>Check your understanding <span class="score" id="qs"></span></h2>
+    <div id="quiz"></div>
+    <div class="btns"><button id="qreset">Start the quiz over</button></div>
+  </div>
+</section>
 </div>
 <script>
 (function(){
@@ -124,133 +215,264 @@ function txt(c, s, x, y, o){ o = o || {}; c.font = (o.bold ? '700 ' : '') + (o.s
 function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function gauss(r){ r = r || Math.random; let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
-const W = 900, H = 330, W2 = 900, H2 = 230;
-const ctx = setupCanvas($('cv'), W, H), c2 = setupCanvas($('cv2'), W2, H2);
-const TRUE_EFFECT = 4, BASE = 18, SD = 3.5;
-let hyp = null, plants = null, day = 0, running = false, runs = [], revealed = false;
-
-document.querySelectorAll('.choice').forEach(b => b.onclick = () => {
-  hyp = +b.dataset.h;
-  document.querySelectorAll('.choice').forEach(x => x.classList.toggle('on', x === b));
-  $('hfb').innerHTML = [
-    '<span class="bad">Not testable.</span> "Amazing" and "fun" are opinions. No experiment could prove this wrong.',
-    '<span class="good">Yes, this is a hypothesis.</span> It proposes an explanation (a mechanism) that an experiment could support or falsify.',
-    '<span class="bad">Close, but this is a prediction.</span> An if–then statement says what you expect to see. The hypothesis is the explanation behind it.'][hyp];
-});
-function varFb(){
-  const iv = $('iv').value, dv = $('dv').value; let m = '';
-  if (iv && dv){
-    if (iv === 'fert' && dv === 'height') m = '<span class="good">Correct.</span> You change fertilizer and measure height.';
-    else if (iv === dv) m = '<span class="bad">The two variables must be different.</span>';
-    else if (iv === 'height' && dv === 'fert') m = '<span class="bad">Reversed.</span> You control the fertilizer; height is the response you measure.';
-    else m = '<span class="bad">Not quite.</span> The question is about fertilizer and plant height. Anything else should be held constant.';
-  }
-  $('vfb').innerHTML = m;
-}
-$('iv').onchange = varFb; $('dv').onchange = varFb;
-const repsEl = $('reps'); const showReps = () => $('repsv').textContent = repsEl.value; repsEl.oninput = showReps; showReps();
-
-function ready(){
-  if (hyp !== 1) return 'Pick the statement in step 1 that is a true hypothesis.';
-  if ($('iv').value !== 'fert' || $('dv').value !== 'height') return 'Set the independent and dependent variables correctly in step 2.';
-  return '';
-}
-function makePlants(){
-  const n = +repsEl.value, unchecked = [...document.querySelectorAll('.ctl')].filter(x => !x.checked).map(x => x.dataset.k);
-  // Each uncontrolled variable shifts the fertilizer tray by a random amount this run (e.g. it sat by the window).
-  let bias = 0; const notes = [];
-  const what = { light: 'the fertilizer tray happened to sit in brighter light', water: 'the fertilizer tray got watered more often', soil: 'the trays used different potting soil', seed: 'the trays got different bean varieties', temp: 'one tray sat near a heater vent' };
-  unchecked.forEach(k => { const b = (Math.random() < .5 ? -1 : 1) * (2.5 + Math.random() * 4); bias += b; notes.push(what[k]); });
-  const mk = (fert) => Array.from({length: n}, () => ({ final: Math.max(4, BASE + (fert ? TRUE_EFFECT + bias : 0) + gauss() * SD), leaves: 2 + Math.floor(Math.random() * 3) }));
-  return { n, ctrl: mk(false), trt: mk(true), unchecked, notes, bias };
-}
-const mean = a => a.reduce((s, p) => s + p.final, 0) / a.length;
-
-$('run').onclick = () => {
-  const r = ready(); if (r){ $('status').textContent = r; return; }
-  if (running) return;
-  plants = makePlants(); day = 0; running = true; $('run').disabled = true;
-  $('status').textContent = 'Growing… measuring both groups each day.';
-};
-$('reveal').onclick = () => { revealed = true; drawRuns(); $('status').innerHTML = `The real effect built into this simulation is <b>+${TRUE_EFFECT} cm</b> from fertilizer. Compare that to your runs: large samples with every variable controlled land close to it. Small samples scatter widely, and uncontrolled variables push results up or down.`; };
-
-function finish(){
-  running = false; $('run').disabled = false; $('reveal').disabled = false;
-  const mc = mean(plants.ctrl), mt = mean(plants.trt), d = mt - mc;
-  runs.push({ ctrl: plants.ctrl.map(p => p.final), trt: plants.trt.map(p => p.final), n: plants.n, confound: plants.unchecked.length > 0, d });
-  if (runs.length > 6) runs.shift();
-  let msg = `Fertilizer plants were ${d >= 0 ? 'taller' : 'shorter'} by ${Math.abs(d).toFixed(1)} cm on average. `;
-  if (plants.unchecked.length) msg += `<span class="bad">But this test is not fair:</span> ${plants.notes.join('; ')}. You can't tell whether fertilizer or that difference caused the result. `;
-  else if (plants.n < 5) msg += `<span class="bad">With only ${plants.n} plant${plants.n > 1 ? 's' : ''} per group,</span> natural variation between individual plants could easily create or hide a difference. Try more replicates and run it again. `;
-  else msg += d > 1.5 ? '<span class="good">The test was fair and well replicated, so these results support the hypothesis.</span> (Supported, not proven. Science keeps testing.) ' : 'The test was fair, but the difference is small compared with the spread among plants, so the results do not clearly support the hypothesis. ';
-  $('status').innerHTML = msg;
-  drawRuns();
-}
-
-function drawPlant(x, ground, h, leaves, scale){
-  const top = ground - h * scale;
-  ctx.strokeStyle = css('--leaf'); ctx.lineWidth = 3; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(x, ground); ctx.quadraticCurveTo(x + 4, (ground + top) / 2, x, top); ctx.stroke();
-  ctx.fillStyle = css('--leaf2');
-  const nl = Math.max(1, Math.round(leaves * Math.min(1, h / 18)));
-  for (let i = 0; i < nl; i++){
-    const yy = ground - (h * scale) * (0.35 + 0.6 * (i + 1) / (nl + 1)), s = i % 2 ? 1 : -1;
-    ctx.beginPath(); ctx.ellipse(x + s * 9, yy, 9, 4.5, s * -0.5, 0, 7); ctx.fill();
-  }
-  ctx.beginPath(); ctx.ellipse(x, top, 5, 3.5, 0, 0, 7); ctx.fill();
-}
-function drawTray(x0, w, list, label, frac, fert){
-  const ground = H - 48, scale = 6.2;
-  ctx.fillStyle = css('--soil'); rr(ctx, x0, ground, w, 22, 5); ctx.fill();
-  txt(ctx, label, x0 + w / 2, H - 10, { align: 'center', bold: true, size: 14 });
-  if (fert){ ctx.fillStyle = css('--accent2'); for (let i = 0; i < 14; i++) ctx.fillRect(x0 + 8 + i * (w - 16) / 14, ground + 4 + (i % 3) * 5, 3, 3); }
-  const n = list.length, gap = w / (n + 1);
-  list.forEach((p, i) => drawPlant(x0 + gap * (i + 1), ground, Math.max(0.6, p.final * frac), p.leaves, n > 10 ? scale * 0.98 : scale));
-}
-function draw(){
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = css('--sky'); rr(ctx, 0, 0, W, H, 8); ctx.fill();
-  // height scale
-  const ground = H - 48, scale = 6.2;
-  ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
-  for (let cm = 0; cm <= 40; cm += 10){ const y = ground - cm * scale; ctx.beginPath(); ctx.moveTo(48, y); ctx.lineTo(W - 10, y); ctx.stroke(); txt(ctx, cm + ' cm', 44, y + 4, { align: 'right', size: 11, color: css('--muted') }); }
-  if (!plants){ txt(ctx, 'Two trays of bean seedlings will appear here.', W / 2, H / 2, { align: 'center', color: css('--muted'), size: 15 }); return; }
-  const frac = 1 / (1 + Math.exp(-(day - 10) / 3)) / (1 / (1 + Math.exp(-11 / 3)));
-  drawTray(60, 395, plants.ctrl, 'Control: no fertilizer', frac, false);
-  drawTray(485, 395, plants.trt, 'Treatment: fertilizer', frac, true);
-  $('day').textContent = Math.round(day);
-  const done = day >= 21;
-  $('mc').textContent = (mean(plants.ctrl) * frac).toFixed(1) + ' cm';
-  $('mt').textContent = (mean(plants.trt) * frac).toFixed(1) + ' cm';
-  $('md').textContent = done ? (mean(plants.trt) - mean(plants.ctrl)).toFixed(1) + ' cm' : '–';
-}
-function drawRuns(){
-  c2.clearRect(0, 0, W2, H2);
-  if (!runs.length){ txt(c2, 'Your results will be graphed here after each run.', W2 / 2, H2 / 2, { align: 'center', color: css('--muted'), size: 14 }); return; }
-  const y0 = H2 - 34, sc = 4.2, cw = W2 / 6;
-  c2.strokeStyle = css('--line');
-  for (let cm = 0; cm <= 40; cm += 10){ const y = y0 - cm * sc; c2.beginPath(); c2.moveTo(30, y); c2.lineTo(W2, y); c2.stroke(); txt(c2, cm, 24, y + 4, { align: 'right', size: 10, color: css('--muted') }); }
-  runs.forEach((r, i) => {
-    const x = 40 + i * cw;
-    [[r.ctrl, css('--muted'), 0], [r.trt, css('--accent'), 1]].forEach(([arr, col, k]) => {
-      const m = arr.reduce((a, b) => a + b, 0) / arr.length, bx = x + 12 + k * 52;
-      c2.fillStyle = col; c2.globalAlpha = .25; c2.fillRect(bx, y0 - m * sc, 40, m * sc); c2.globalAlpha = 1;
-      c2.fillRect(bx, y0 - m * sc - 1.5, 40, 3);
-      arr.forEach((v, j) => { c2.beginPath(); c2.arc(bx + 8 + (j * 7.3) % 26, y0 - v * sc, 3, 0, 7); c2.fill(); });
+/* ---------- shared quiz: Q = [{q, a:[...], c, e}] ---------- */
+function makeQuiz(el, Q, scoreEl){
+  let ans = {}, right = 0;
+  function build(){
+    ans = {}; right = 0; if (scoreEl) scoreEl.textContent = '0 / ' + Q.length;
+    el.innerHTML = Q.map((x, i) => `<div class="q"><p>${i + 1}. ${x.q}</p>${x.a.map((a, j) => `<button type="button" data-q="${i}" data-a="${j}">${a}</button>`).join('')}<div class="fb" id="${el.id}fb${i}" aria-live="polite"></div></div>`).join('');
+    el.querySelectorAll('.q button').forEach(b => b.onclick = () => {
+      const i = +b.dataset.q, j = +b.dataset.a; if (ans[i] !== undefined) return; ans[i] = j;
+      const ok = j === Q[i].c; if (ok) right++; b.classList.add(ok ? 'right' : 'wrong');
+      if (!ok) el.querySelector(`button[data-q="${i}"][data-a="${Q[i].c}"]`).classList.add('right');
+      document.getElementById(el.id + 'fb' + i).innerHTML = (ok ? '<span class="good">Correct.</span> ' : '<span class="bad">Not quite.</span> ') + Q[i].e;
+      if (scoreEl) scoreEl.textContent = right + ' / ' + Q.length;
     });
-    txt(c2, `Run ${i + 1}: n=${r.n}`, x + 58, y0 + 15, { align: 'center', size: 11 });
-    txt(c2, (r.d >= 0 ? '+' : '') + r.d.toFixed(1) + ' cm' + (r.confound ? ' ⚠' : ''), x + 58, y0 + 28, { align: 'center', size: 11, bold: true, color: r.confound ? css('--bad') : css('--text') });
-  });
-  if (revealed){ c2.setLineDash([6, 4]); c2.strokeStyle = css('--accent2'); c2.lineWidth = 2; const y = y0 - (BASE + TRUE_EFFECT) * sc; c2.beginPath(); c2.moveTo(30, y); c2.lineTo(W2, y); c2.stroke(); c2.setLineDash([]); c2.lineWidth = 1; txt(c2, 'true fertilizer mean', W2 - 6, y - 5, { align: 'right', size: 11, color: css('--accent2') }); }
-  txt(c2, 'grey = control   teal = fertilizer   ⚠ = uncontrolled variable', 34, 14, { size: 11, color: css('--muted') });
+  }
+  build(); return build;
 }
+/* ---------- shared sorter: items = [{t, c, e}], cats = ['A','B'] ---------- */
+function makeSorter(el, items, cats, scoreEl){
+  let done = {}, right = 0;
+  function build(){
+    done = {}; right = 0; if (scoreEl) scoreEl.textContent = '0 / ' + items.length;
+    el.innerHTML = items.map((x, i) => `<div class="sortcard"><p>${x.t}</p><div class="sortbtns">${cats.map((c, j) => `<button type="button" data-i="${i}" data-j="${j}">${c}</button>`).join('')}</div><div class="fb" id="${el.id}s${i}" aria-live="polite"></div></div>`).join('');
+    el.querySelectorAll('.sortbtns button').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, j = +b.dataset.j; if (done[i]) return;
+      const ok = j === items[i].c, fb = document.getElementById(el.id + 's' + i);
+      if (ok){ done[i] = 1; right++; b.classList.add('right'); fb.innerHTML = '<span class="good">Yes, ' + cats[j].toLowerCase() + '.</span> ' + items[i].e; if (scoreEl) scoreEl.textContent = right + ' / ' + items.length; }
+      else { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = '<span class="bad">Not ' + cats[j].toLowerCase() + '.</span> Try again.'; }
+    });
+  }
+  build(); return build;
+}
+
+/* ======================= TAB 1: sorting ======================= */
+const QHP = [
+  { t: 'Does varying the amount of water affect the growth rate of sunflowers?', c: 0, e: 'It asks about a relationship without proposing an explanation.' },
+  { t: 'Sunflowers grow faster with more water because of better nutrient absorption and photosynthesis.', c: 1, e: 'It proposes a mechanism ("because…") that could be tested and shown wrong.' },
+  { t: 'Limited watering stunts sunflower growth by reducing root development.', c: 1, e: 'It is an explanation with a mechanism ("by reducing root development").' },
+  { t: 'If sunflowers are watered more often, then they will be taller after one month than sunflowers given limited water.', c: 2, e: 'It is an if-then statement about the result of a specific experiment.' },
+  { t: 'Why do some California poppies close their petals in the afternoon?', c: 0, e: 'A "why" question with no proposed answer.' },
+  { t: 'Poppy petals close when light drops because cells on one side of the petal lose water.', c: 1, e: 'It proposes a causal mechanism.' },
+  { t: 'If poppies are moved into a dark room at noon, then their petals will close within an hour.', c: 2, e: 'A specific, measurable expected outcome in if-then form.' },
+  { t: 'Do tomato plants under red light grow faster than those under blue light?', c: 0, e: 'It asks, but does not explain.' }];
+const BA = [
+  { t: 'Investigating how plant cells signal each other under stress, with no immediate practical use.', c: 0, e: 'It seeks to understand how plants work.' },
+  { t: 'Developing rooftop hydroponic systems to maximize crop yield in cities.', c: 1, e: 'It solves a practical food production problem.' },
+  { t: 'Studying the genes that control how a pollen tube grows toward the ovule.', c: 0, e: 'It explains a fundamental part of plant reproduction.' },
+  { t: 'Breeding rice that can grow in salty coastal soils.', c: 1, e: 'It applies genetics to an agricultural problem.' },
+  { t: 'Measuring how fast water moves through the xylem of a giant sequoia.', c: 0, e: 'It answers a fundamental question about water transport.' },
+  { t: 'Testing which irrigation schedule saves the most water in San Joaquin Valley almond orchards.', c: 1, e: 'It addresses a real-world water problem.' }];
+const TL = [
+  { t: 'Cell theory: all living things are made of cells, and cells come from existing cells.', c: 0, e: 'It explains the nature of life using a huge body of evidence.' },
+  { t: 'Conservation of energy (first law of thermodynamics): energy is not created or destroyed, only changed in form.', c: 1, e: 'It describes what always happens, without explaining why.' },
+  { t: 'Evolution by natural selection explains why plants show adaptations to their environments.', c: 0, e: 'It explains how and why species change.' },
+  { t: 'Hooke\'s law: the force needed to stretch a spring is proportional to how far it is stretched.', c: 1, e: 'A concise mathematical description of a pattern.' }];
+makeSorter($('sortQHP'), QHP, ['Question', 'Hypothesis', 'Prediction'], $('s1'));
+makeSorter($('sortBA'), BA, ['Basic', 'Applied'], $('s2'));
+makeSorter($('sortTL'), TL, ['Theory', 'Law'], $('s3'));
+
+/* ======================= TAB 2: experiment ======================= */
+const W = 900, H = 330, ctx = setupCanvas($('cv'), W, H);
+let plants = [], day = 0, running = false, runSeed = 1;
+const HYP = [
+  ['Does fertilizer make plants grow taller?', 'That is the question, not a hypothesis. It doesn\'t propose an explanation.'],
+  ['Adding fertilizer keeps plants from being nutrient limited, so they grow faster.', ''],
+  ['If plants get fertilizer, then they will be taller after 21 days.', 'That is a prediction (if-then). A hypothesis gives the explanation behind it.']];
+const PRE = [
+  ['Fertilizer contains nitrogen, which plants need.', 'That is background information, not a testable prediction about the results.'],
+  ['Plants need nutrients to grow.', 'That is a general fact. A prediction states the specific result you expect.'],
+  ['If a plant is given fertilizer, then it will be taller after 21 days than a plant given no fertilizer.', '']];
+function choice(box, opts, fb, next){ $(box).innerHTML = opts.map((o, i) => `<button class="opt" data-i="${i}">${o[0]}</button>`).join('');
+  $(box).querySelectorAll('button').forEach(b => b.onclick = () => { const o = opts[+b.dataset.i]; if (!o[1]){ b.classList.add('right'); $(box).querySelectorAll('button').forEach(x => x.disabled = x !== b); $(fb).innerHTML = '<span class="good">Correct.</span>'; unlock(next); } else { b.classList.add('wrong'); $(fb).innerHTML = '<span class="bad">Not quite.</span> ' + o[1]; } }); }
+const unlock = id => $(id).classList.remove('locked');
+choice('hypOpts', HYP, 'hypFb', 'st2'); choice('preOpts', PRE, 'preFb', 'st3');
+['iv', 'dv', 'tg', 'cg'].forEach(id => $(id).onchange = () => {
+  const v = { iv: $('iv').value, dv: $('dv').value, tg: $('tg').value, cg: $('cg').value }, m = [];
+  if (v.iv && v.iv !== 'fert') m.push('The independent variable is the one you change on purpose: fertilizer.');
+  if (v.dv && v.dv !== 'height') m.push('The dependent variable is what you measure to see the effect: plant height.');
+  if (v.tg && v.tg !== 'f') m.push('The treatment group gets the thing being tested.');
+  if (v.cg && v.cg !== 'n') m.push('The control group does not get the treatment. It is the baseline for comparison.');
+  const ok = v.iv === 'fert' && v.dv === 'height' && v.tg === 'f' && v.cg === 'n';
+  $('partFb').innerHTML = ok ? '<span class="good">All correct.</span> Now set up the bench.' : m.length ? '<span class="bad">Check this:</span> ' + m.join(' ') : '';
+  if (ok){ unlock('st4'); unlock('st5'); drawBench(0); } });
+const CTL = [['light', 'Same light (add grow lights over the whole bench)'], ['water', 'Same amount of water'], ['soil', 'Same potting soil'], ['seed', 'Same seed variety and batch'], ['pot', 'Same pot size'], ['temp', 'Same temperature']];
+$('ctlBox').innerHTML = CTL.map(c => `<label><input type="checkbox" class="ctl" data-k="${c[0]}" ${c[0] !== 'light' ? 'checked' : ''}> ${c[1]}</label>`).join('');
+const ctl = k => document.querySelector(`.ctl[data-k="${k}"]`).checked;
+$('reps').oninput = () => { $('repsR').textContent = $('reps').value; drawBench(0); }; $('reps').oninput();
+document.querySelectorAll('.ctl,[name=place]').forEach(x => x.onchange = () => drawBench(0));
+const BASE = 18, EFFECT = 4;
+function design(){ return { n: +$('reps').value, light: ctl('light'), place: document.querySelector('[name=place]:checked').value, noise: 1.6 + ['water', 'soil', 'seed', 'pot', 'temp'].filter(k => !ctl(k)).length * 1.7 }; }
+function layout(d, r){ // returns array of {fert, x}
+  const n = d.n, pots = []; for (let i = 0; i < n; i++) pots.push(1); for (let i = 0; i < n; i++) pots.push(0);
+  if (d.place === 'rand'){ for (let i = pots.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [pots[i], pots[j]] = [pots[j], pots[i]]; } }
+  return pots.map((f, i) => ({ fert: f, pos: (i + .5) / pots.length }));
+}
+function grow(d, r, plants){ return plants.map(p => ({ ...p, h: Math.max(3, BASE + (p.fert ? EFFECT : 0) + (d.light ? 0 : 7 * (1 - p.pos) - 3.5) + gauss(r) * d.noise) })); }
+function stats(pl){ const g = f => pl.filter(p => p.fert === f).map(p => p.h), m = a => a.reduce((x, y) => x + y, 0) / a.length, sd = a => a.length > 1 ? Math.sqrt(a.reduce((s, x) => s + (x - m(a)) ** 2, 0) / (a.length - 1)) : 0;
+  const T = g(1), C = g(0), se = Math.sqrt(sd(T) ** 2 / T.length + sd(C) ** 2 / C.length); return { mt: m(T), mc: m(C), d: m(T) - m(C), se, n: T.length }; }
+// 'supported' if difference > 2 SE (a simple version of a significance test)
+const verdict = s => s.n < 2 ? 'cant' : s.d > 2 * s.se ? 'sup' : s.d < -2 * s.se ? 'opp' : 'unclear';
+function plantDraw(x, base, h, fert, lean, sc){
+  // pot
+  ctx.fillStyle = '#c56a3c'; ctx.beginPath(); ctx.moveTo(x - 11 * sc, base - 22 * sc); ctx.lineTo(x + 11 * sc, base - 22 * sc); ctx.lineTo(x + 8 * sc, base); ctx.lineTo(x - 8 * sc, base); ctx.fill();
+  ctx.fillStyle = '#a4552d'; ctx.fillRect(x - 12 * sc, base - 25 * sc, 24 * sc, 4 * sc); ctx.fillStyle = '#4a3423'; ctx.fillRect(x - 10.5 * sc, base - 25 * sc, 21 * sc, 2 * sc);
+  ctx.fillStyle = fert ? '#2563eb' : '#9ca3af'; ctx.fillRect(x - 4 * sc, base - 15 * sc, 8 * sc, 7 * sc);
+  if (h <= 0) return;
+  const px = h * 5.2, top = base - 25 * sc - px, tipx = x + lean * px;
+  ctx.strokeStyle = '#4d7c2a'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x, base - 25 * sc); ctx.quadraticCurveTo(x, top + px * .4, tipx, top); ctx.stroke();
+  const leafCol = fert ? '#2f8f2f' : '#86b84a';
+  for (let k = 1; k * 15 < px; k++){ const f = k * 15 / px, ly = base - 25 * sc - k * 15, lx = x + lean * k * 15 * f, s = k % 2 ? 1 : -1, len = Math.min(13, 5 + h * .35);
+    ctx.fillStyle = leafCol; ctx.save(); ctx.translate(lx, ly); ctx.rotate(s > 0 ? -.5 : Math.PI + .5); ctx.beginPath(); ctx.ellipse(len / 2, 0, len / 2, len / 5, 0, 0, 7); ctx.fill(); ctx.restore(); }
+  ctx.fillStyle = leafCol; ctx.beginPath(); ctx.ellipse(tipx - 4, top, 5, 2.2, -.4, 0, 7); ctx.ellipse(tipx + 4, top, 5, 2.2, .4, 0, 7); ctx.fill();
+}
+function drawBench(g){
+  const d = design(); ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = css('--sky'); ctx.globalAlpha = .55; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  // window and sunlight
+  ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 20, 34, 190); ctx.strokeStyle = '#a3a3a3'; ctx.lineWidth = 3; ctx.strokeRect(0, 20, 34, 190); ctx.beginPath(); ctx.moveTo(0, 115); ctx.lineTo(34, 115); ctx.stroke();
+  if (!d.light){ const gr = ctx.createLinearGradient(34, 0, W, 0); gr.addColorStop(0, 'rgba(253,224,71,.45)'); gr.addColorStop(1, 'rgba(253,224,71,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(34, 20); ctx.lineTo(W, 120); ctx.lineTo(W, 280); ctx.lineTo(34, 210); ctx.fill(); txt(ctx, 'sunny window', 40, 16, { size: 11, color: css('--muted') }); txt(ctx, 'shady end', W - 8, 16, { size: 11, color: css('--muted'), align: 'right' }); }
+  else { for (let x = 90; x < W; x += 160){ ctx.fillStyle = '#4b5563'; ctx.fillRect(x - 40, 8, 80, 8); ctx.fillStyle = 'rgba(236,72,153,.13)'; ctx.beginPath(); ctx.moveTo(x - 40, 16); ctx.lineTo(x + 40, 16); ctx.lineTo(x + 70, 280); ctx.lineTo(x - 70, 280); ctx.fill(); } txt(ctx, 'grow lights give every pot the same light', W / 2, 32, { size: 12, align: 'center', color: css('--muted') }); }
+  // bench
+  ctx.fillStyle = '#8b6b4a'; ctx.fillRect(40, 282, W - 50, 10); ctx.fillStyle = '#6b4f35'; ctx.fillRect(60, 292, 8, 30); ctx.fillRect(W - 40, 292, 8, 30);
+  const list = plants.length ? plants : layout(d, mulberry(runSeed)).map(p => ({ ...p, h: 0 }));
+  const sc = list.length > 24 ? .75 : 1;
+  list.forEach((p, i) => { const x = 60 + p.pos * (W - 100); plantDraw(x, 282, p.h * g, p.fert, ((i * 37) % 7 - 3) * .012, sc); });
+  ctx.fillStyle = '#2563eb'; ctx.fillRect(60, 300, 12, 10); txt(ctx, 'fertilizer (treatment)', 78, 309, { size: 12 }); ctx.fillStyle = '#9ca3af'; ctx.fillRect(250, 300, 12, 10); txt(ctx, 'no fertilizer (control)', 268, 309, { size: 12 });
+  if (g > 0) txt(ctx, 'Day ' + Math.round(g * 21), W - 14, 56, { align: 'right', bold: true, size: 16 });
+}
+$('run').onclick = () => { runSeed = 1 + Math.floor(Math.random() * 1e6); const d = design(), r = mulberry(runSeed); plants = grow(d, r, layout(d, r)); day = 0; running = true; $('results').hidden = true; $('concl').hidden = true; };
+function showResults(){ const s = stats(plants); $('mT').textContent = s.mt.toFixed(1) + ' cm'; $('mC').textContent = s.mc.toFixed(1) + ' cm'; $('mD').textContent = (s.d >= 0 ? '+' : '') + s.d.toFixed(1) + ' cm'; $('mN').textContent = s.n * 2; $('results').hidden = false; }
+function judge(ans){
+  const d = design(), s = stats(plants), v = verdict(s); let m = '';
+  const correctAns = v === 'sup' ? 'sup' : v === 'opp' ? 'not' : 'cant';
+  m += ans === correctAns ? '<span class="good">Good reasoning.</span> ' : '<span class="bad">Look again.</span> ';
+  if (v === 'cant') m += 'With only one plant per group, you can\'t tell whether a difference came from fertilizer or from that one plant being unusual. Add replicates. ';
+  else if (v === 'unclear') m += `The difference (${s.d.toFixed(1)} cm) is small compared with how much plants vary within each group (roughly ±${(2 * s.se).toFixed(1)} cm), so this experiment can't tell. `;
+  else m += `The difference (${s.d.toFixed(1)} cm) is larger than the plant-to-plant variation (roughly ±${(2 * s.se).toFixed(1)} cm), so the results ${v === 'sup' ? 'support' : 'go against'} the hypothesis. `;
+  if (!d.light && d.place === 'group') m += '<b>Warning:</b> every fertilizer pot sat by the sunny window. Light is a <b>confounding variable</b>, because you can\'t tell whether the extra height came from fertilizer or from sunlight. ';
+  const unc = ['water', 'soil', 'seed', 'pot', 'temp'].filter(k => !ctl(k)); if (unc.length) m += `You left ${unc.length} variable${unc.length > 1 ? 's' : ''} uncontrolled, which adds random noise and hides real effects. `;
+  m += 'A result can <b>support</b> a hypothesis, but never prove it.';
+  $('concl').innerHTML = m; $('concl').hidden = false; unlock('st6');
+}
+$('cSup').onclick = () => judge('sup'); $('cNot').onclick = () => judge('not'); $('cCant').onclick = () => judge('cant');
+// repeat 100 times
+const W2 = 900, H2 = 230, c2 = setupCanvas($('cv2'), W2, H2);
+function drawHist(ds){
+  c2.clearRect(0, 0, W2, H2); const lo = -8, hi = 16, bins = 48, bw = (W2 - 80) / bins, cnt = new Array(bins).fill(0);
+  ds.forEach(x => cnt[clamp(Math.floor((x - lo) / (hi - lo) * bins), 0, bins - 1)]++); const mx = Math.max(5, ...cnt);
+  txt(c2, 'Difference you measured in each repeat (fertilizer minus control)', 40, 16, { bold: true, size: 13 });
+  cnt.forEach((n, i) => { const h = n / mx * 150; c2.fillStyle = css('--accent'); c2.fillRect(40 + i * bw + 1, 190 - h, bw - 2, h); });
+  c2.strokeStyle = css('--text'); c2.beginPath(); c2.moveTo(40, 190); c2.lineTo(W2 - 40, 190); c2.stroke();
+  for (let v = lo; v <= hi; v += 4){ const x = 40 + (v - lo) / (hi - lo) * (W2 - 80); txt(c2, (v > 0 ? '+' : '') + v + ' cm', x, 208, { align: 'center', size: 11, color: css('--muted') }); }
+  const tx = 40 + (EFFECT - lo) / (hi - lo) * (W2 - 80); c2.strokeStyle = css('--bad'); c2.lineWidth = 2; c2.setLineDash([5, 4]); c2.beginPath(); c2.moveTo(tx, 30); c2.lineTo(tx, 190); c2.stroke(); c2.setLineDash([]); c2.lineWidth = 1;
+  txt(c2, 'true effect: +4 cm', tx + 6, 40, { size: 12, color: css('--bad'), bold: true });
+  const zx = 40 + (0 - lo) / (hi - lo) * (W2 - 80); txt(c2, 'no effect', zx, 226, { align: 'center', size: 11, color: css('--muted') });
+}
+$('rep100').onclick = () => {
+  const d = design(), r = mulberry(1 + Math.floor(Math.random() * 1e6)), ds = [], tally = { sup: 0, opp: 0, unclear: 0, cant: 0 };
+  for (let k = 0; k < 100; k++){ const s = stats(grow(d, r, layout(d, r))); ds.push(s.d); tally[verdict(s)]++; }
+  drawHist(ds); const avg = ds.reduce((a, b) => a + b, 0) / 100;
+  let m = d.n < 2 ? 'With one plant per group, no repeat can tell you anything reliable. ' : `<b>${tally.sup}</b> of 100 repeats clearly supported the hypothesis, <b>${tally.unclear}</b> were unclear, and <b>${tally.opp}</b> pointed the wrong way. `;
+  m += `On average you measured <b>${avg >= 0 ? '+' : ''}${avg.toFixed(1)} cm</b> (the true effect is +4 cm). `;
+  if (!d.light && d.place === 'group') m += 'Your average is too high because the fertilizer plants also got more sunlight. More replicates will not fix a confounding variable; randomizing pot positions or controlling the light will. ';
+  else if (Math.abs(avg - EFFECT) < 1.2 && tally.sup > 85) m += 'That is a strong design: unbiased and with enough replicates.';
+  else if (tally.sup <= 85 && d.n >= 2) m += 'The estimate is unbiased, but there is too much noise for this many plants. Add replicates or control more variables.';
+  $('repMsg').innerHTML = m;
+};
+drawHist([]);
+
+/* ======================= TAB 3: is it a plant? ======================= */
+const TR = [['euk', 'Eukaryote (nucleus, organelles)'], ['multi', 'Multicellular'], ['wall', 'Cell walls made of cellulose'], ['photo', 'Photosynthesis with chlorophyll a and b'], ['still', 'Stationary (doesn\'t move around)'], ['alt', 'Alternation of generations']];
+const ORG = [
+  { k: 'oak', n: 'Valley oak', p: 1, kg: 'Plantae', d: 'A large deciduous tree of California valleys and foothills.', t: [1, 1, 1, 1, 1, 1], e: 'It has every plant trait. Its seeds (acorns) feed jays, deer, and once fed many California Native peoples.' },
+  { k: 'moss', n: 'Moss', p: 1, kg: 'Plantae', d: 'A low, green carpet on shady rocks and logs.', t: [1, 1, 1, 1, 1, 1], e: 'Mosses have no vascular tissue or seeds, but they have every defining plant trait.' },
+  { k: 'mush', n: 'Mushroom', p: 0, kg: 'Fungi', d: 'A fruiting body that pops up from soil or wood after rain.', t: [1, 1, 0, 0, 1, 0], e: 'Fungi are stationary and multicellular, but their cell walls are made of chitin, and they absorb food instead of making it. Fungi are more closely related to animals than to plants.' },
+  { k: 'kelp', n: 'Giant kelp', p: 0, kg: 'Protista (brown algae)', d: 'Forms underwater forests off the California coast; can grow 60 cm a day.', t: [1, 1, 1, 0, 1, 1], e: 'Kelp is a big trick question. It is multicellular, photosynthetic, stationary, and even alternates generations, but it uses chlorophyll a and c (not b) and evolved separately from plants. It is a brown alga, not a plant.' },
+  { k: 'cyano', n: 'Cyanobacteria', p: 0, kg: 'Bacteria', d: 'Blue-green "pond scum" that photosynthesizes.', t: [0, 0, 0, 0, 1, 0], e: 'Cyanobacteria photosynthesize (with chlorophyll a), but they are prokaryotes with no nucleus. Long ago, one was swallowed by a eukaryote and became the first chloroplast.' },
+  { k: 'coral', n: 'Coral', p: 0, kg: 'Animalia', d: 'Builds reefs and never moves as an adult.', t: [1, 1, 0, 0, 1, 0], e: 'Coral is a stationary animal. Its cells have no cell walls, and the photosynthesis on a reef is done by algae living inside its tissues.' },
+  { k: 'dodder', n: 'Dodder', p: 1, kg: 'Plantae', d: 'Orange, leafless strings that wrap around other plants and steal their sap.', t: [1, 1, 1, 0, 1, 1], e: 'Dodder is a flowering plant that lost most of its photosynthesis and became a parasite. It breaks the trait list, but it is still a plant by ancestry. This is why the evolutionary definition matters.' },
+  { k: 'fly', n: 'Venus flytrap', p: 1, kg: 'Plantae', d: 'Snaps its leaves shut on insects.', t: [1, 1, 1, 1, 1, 1], e: 'It catches insects for nitrogen in poor soils, but it still makes its own sugar by photosynthesis. It is a plant.' },
+  { k: 'eug', n: 'Euglena', p: 0, kg: 'Protista', d: 'A single cell that swims with a flagellum and has chloroplasts.', t: [1, 0, 0, 1, 0, 0], e: 'Euglena has chlorophyll a and b, but it is a single cell with no wall and it swims. Not a plant.' },
+  { k: 'chara', n: 'Stonewort (Chara)', p: 0, kg: 'Protista (green algae)', d: 'A branched green alga in ponds; the closest living relative of land plants.', t: [1, 1, 1, 1, 1, 0], e: 'So close! Chara has almost every plant trait, but only its zygote is diploid; it has no multicellular sporophyte, so no alternation of generations. Land plants evolved from algae like this.' },
+  { k: 'lichen', n: 'Lichen', p: 0, kg: 'Fungi (with algae partners)', d: 'Crusty or leafy patches on rocks and tree bark.', t: [1, 1, 0, 1, 1, 0], e: 'A lichen is a partnership: a fungus that houses green algae or cyanobacteria. The fungus part makes it a fungus, not a plant.' },
+  { k: 'fern', n: 'Sword fern', p: 1, kg: 'Plantae', d: 'A common fern under redwoods and in shady canyons.', t: [1, 1, 1, 1, 1, 1], e: 'Ferns have every plant trait, including a clear alternation of generations (look for the spores under the fronds).' }];
+function drawOrg(c, k, w, h){
+  const s = Math.min(w / 160, h / 120); c.save(); c.scale(s, s); c.clearRect(0, 0, 160, 120);
+  const G = (x, y, rx, ry, col, rot) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, 7); c.fill(); };
+  if (k === 'oak'){ c.fillStyle = '#6b4f35'; c.fillRect(74, 64, 12, 46); c.beginPath(); c.moveTo(80, 76); c.lineTo(56, 60); c.lineTo(60, 56); c.lineTo(80, 70); c.fill(); [[56, 46, 26], [84, 36, 30], [110, 50, 24], [80, 58, 26], [44, 62, 16], [116, 66, 16]].forEach(([x, y, r]) => G(x, y, r, r * .8, '#4f7f3a')); [[70, 34], [100, 44], [60, 56]].forEach(([x, y]) => G(x, y, 10, 7, '#6a9a48')); c.fillStyle = '#c9b458'; c.fillRect(10, 108, 140, 6); }
+  if (k === 'moss'){ c.fillStyle = '#8a8a8a'; G(80, 104, 70, 18, '#9ca3af'); for (let i = 0; i < 26; i++){ const x = 18 + i * 4.8, hh = 18 + (i * 7 % 11); c.strokeStyle = '#3f8f3f'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 96); c.lineTo(x, 96 - hh); c.stroke(); for (let j = 0; j < hh; j += 4){ G(x - 2, 96 - j, 3, 1.2, '#7cb342', -.6); G(x + 2, 96 - j - 2, 3, 1.2, '#7cb342', .6); } } c.strokeStyle = '#a16207'; c.lineWidth = 1.2; [[40, 70], [76, 66], [108, 72]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 2, y - 30); c.stroke(); G(x + 3, y - 33, 2.5, 4.5, '#92400e', .3); }); }
+  if (k === 'mush'){ c.fillStyle = '#8a6a4a'; c.fillRect(0, 100, 160, 20); c.fillStyle = '#f5efe0'; c.beginPath(); c.moveTo(72, 100); c.lineTo(74, 60); c.lineTo(86, 60); c.lineTo(88, 100); c.fill(); c.fillStyle = '#b45309'; c.beginPath(); c.ellipse(80, 60, 44, 24, 0, Math.PI, 0); c.fill(); c.fillStyle = '#fde68a'; [[64, 48], [86, 44], [100, 54], [74, 56]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); }); c.strokeStyle = '#d6c7a8'; for (let x = 44; x < 118; x += 5){ c.beginPath(); c.moveTo(x, 61); c.lineTo(80, 64); c.stroke(); } c.strokeStyle = '#e7e5e4'; c.lineWidth = 1; for (let i = 0; i < 8; i++){ c.beginPath(); c.moveTo(80, 102); c.quadraticCurveTo(80 + (i - 4) * 10, 108, 80 + (i - 4) * 18, 116); c.stroke(); } }
+  if (k === 'kelp'){ const gr = c.createLinearGradient(0, 0, 0, 120); gr.addColorStop(0, '#7dd3fc'); gr.addColorStop(1, '#1e3a8a'); c.fillStyle = gr; c.fillRect(0, 0, 160, 120); [40, 82, 122].forEach((x, i) => { c.strokeStyle = '#78350f'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 120); c.bezierCurveTo(x - 14, 80, x + 14, 40, x - 4, 4); c.stroke(); for (let y = 108; y > 10; y -= 12){ const xx = x + Math.sin(y / 18 + i) * 7; G(xx + 8, y, 9, 3.5, '#a16207', .5); G(xx + 1, y + 2, 2.5, 2.5, '#ca8a04'); } }); }
+  if (k === 'cyano'){ c.fillStyle = '#ecfeff'; c.fillRect(0, 0, 160, 120); for (let f = 0; f < 4; f++){ for (let i = 0; i < 9; i++){ const x = 14 + i * 15 + f * 3, y = 20 + f * 26 + Math.sin(i / 1.5 + f) * 6; G(x, y, 7.5, 6, '#14b8a6'); c.strokeStyle = '#0f766e'; c.lineWidth = 1; c.beginPath(); c.ellipse(x, y, 7.5, 6, 0, 0, 7); c.stroke(); } } txt(c, 'microscope view', 156, 114, { size: 9, align: 'right', color: '#0f766e' }); }
+  if (k === 'coral'){ c.fillStyle = '#7dd3fc'; c.fillRect(0, 0, 160, 120); c.fillStyle = '#d6c7a8'; c.fillRect(0, 104, 160, 16); const br = (x, y, a, l, d) => { if (d > 4) return; const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; c.strokeStyle = '#fb7185'; c.lineWidth = 9 - d * 1.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); br(x2, y2, a - .45, l * .75, d + 1); br(x2, y2, a + .45, l * .75, d + 1); }; br(56, 106, -Math.PI / 2, 26, 0); br(110, 106, -Math.PI / 2 + .1, 22, 0); }
+  if (k === 'dodder'){ c.strokeStyle = '#3f8f3f'; c.lineWidth = 4; [30, 70, 110, 140].forEach(x => { c.beginPath(); c.moveTo(x, 118); c.lineTo(x + 4, 20); c.stroke(); for (let y = 100; y > 26; y -= 18){ G(x + 12, y, 9, 3, '#7cb342', -.4); } }); c.strokeStyle = '#f59e0b'; c.lineWidth = 1.6; for (let i = 0; i < 14; i++){ c.beginPath(); c.moveTo(10, 30 + i * 6); for (let x = 10; x < 155; x += 6) c.lineTo(x, 30 + i * 6 + Math.sin(x / 9 + i) * 10); c.stroke(); } [[50, 50], [92, 64], [128, 42]].forEach(([x, y]) => G(x, y, 4, 4, '#fef3c7')); }
+  if (k === 'fly'){ c.fillStyle = '#8a6a4a'; c.fillRect(0, 106, 160, 14); [[-0.6, 40], [0, 46], [0.6, 40]].forEach(([a, l], i) => { c.save(); c.translate(80, 106); c.rotate(a - Math.PI / 2); c.strokeStyle = '#4d7c2a'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(l, 0); c.stroke(); c.translate(l + 14, 0); G(0, -7, 15, 8, '#65a30d'); G(0, 7, 15, 8, '#65a30d'); G(0, -5, 11, 5, '#dc2626'); G(0, 5, 11, 5, '#dc2626'); c.strokeStyle = '#65a30d'; c.lineWidth = 1; for (let x = -12; x <= 12; x += 3){ c.beginPath(); c.moveTo(x, -14); c.lineTo(x * 1.1, -19); c.moveTo(x, 14); c.lineTo(x * 1.1, 19); c.stroke(); } c.restore(); }); }
+  if (k === 'eug'){ c.fillStyle = '#ecfdf5'; c.fillRect(0, 0, 160, 120); c.fillStyle = '#86efac'; c.beginPath(); c.ellipse(80, 64, 46, 20, -.2, 0, 7); c.fill(); c.strokeStyle = '#15803d'; c.lineWidth = 1.5; c.stroke(); [[64, 64], [76, 56], [90, 70], [100, 58], [70, 74], [86, 60]].forEach(([x, y]) => G(x, y, 6, 3, '#16a34a', .4)); G(112, 56, 4, 4, '#dc2626'); G(82, 66, 8, 7, '#a78bfa'); c.strokeStyle = '#15803d'; c.beginPath(); c.moveTo(124, 54); c.bezierCurveTo(138, 40, 146, 60, 156, 40); c.stroke(); txt(c, 'single cell', 6, 114, { size: 9, color: '#15803d' }); }
+  if (k === 'chara'){ c.fillStyle = '#bae6fd'; c.fillRect(0, 0, 160, 120); c.strokeStyle = '#16a34a'; c.lineWidth = 2; c.beginPath(); c.moveTo(80, 120); c.lineTo(80, 6); c.stroke(); for (let y = 20; y < 112; y += 22){ for (let i = 0; i < 8; i++){ const a = i / 8 * 6.28; c.beginPath(); c.moveTo(80, y); c.quadraticCurveTo(80 + Math.cos(a) * 18, y + 8, 80 + Math.cos(a) * 30, y + 14 + Math.sin(a) * 4); c.stroke(); } G(80, y, 3, 3, '#f97316'); } }
+  if (k === 'lichen'){ c.fillStyle = '#78716c'; c.fillRect(0, 0, 160, 120); c.fillStyle = '#a8a29e'; [[30, 30, 20], [110, 80, 28], [60, 96, 16]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }); [[60, 40, 26, '#a3e635'], [112, 54, 20, '#facc15'], [40, 86, 18, '#86efac'], [96, 96, 14, '#bef264']].forEach(([x, y, r, col]) => { c.fillStyle = col; c.beginPath(); for (let a = 0; a < 6.3; a += .35){ const rr = r * (.75 + .25 * Math.sin(a * 5)); c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.fill(); }); }
+  if (k === 'fern'){ c.fillStyle = '#8a6a4a'; c.fillRect(0, 108, 160, 12); for (let k2 = -3; k2 <= 3; k2++){ c.save(); c.translate(80, 108); c.rotate(k2 * .3); c.strokeStyle = '#3f8f3f'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(k2 * 4, -50, k2 * 10, -90 + Math.abs(k2) * 10); c.stroke(); for (let y = 8; y < 88 - Math.abs(k2) * 10; y += 6){ const w = 12 * (1 - y / 100); G(-w / 2 + k2 * y / 22, -y, w / 2, 2.2, '#4f9f3f', -.2); G(w / 2 + k2 * y / 22, -y, w / 2, 2.2, '#4f9f3f', .2); } c.restore(); } }
+  c.restore();
+}
+let cur = 0, judged = {}, right3 = 0;
+$('orgs').innerHTML = ORG.map((o, i) => `<button class="org" data-i="${i}"><canvas width="160" height="120" aria-hidden="true"></canvas>${o.n}</button>`).join('');
+document.querySelectorAll('.org').forEach(b => { drawOrg(b.querySelector('canvas').getContext('2d'), ORG[+b.dataset.i].k, 160, 120); b.onclick = () => pick(+b.dataset.i); });
+const big = setupCanvas($('bigOrg'), 400, 300);
+function pick(i){ cur = i; const o = ORG[i]; document.querySelectorAll('.org').forEach((b, k) => b.classList.toggle('cur', k === i)); big.clearRect(0, 0, 400, 300); drawOrg(big, o.k, 400, 300);
+  $('oName').textContent = o.n; $('oDesc').textContent = o.d; $('oReveal').hidden = judged[i] === undefined; if (judged[i] !== undefined) reveal(i, judged[i]);
+  $('saysPlant').disabled = $('saysNot').disabled = judged[i] !== undefined; }
+function reveal(i, said){ const o = ORG[i], ok = said === o.p;
+  $('oTraits').innerHTML = '<tr><th>Trait</th><th>' + o.n + '</th></tr>' + TR.map((t, k) => `<tr><td>${t[1]}</td><td class="${o.t[k] ? 'yes' : 'nob'}">${o.t[k] ? 'yes' : 'no'}</td></tr>`).join('') + `<tr><td><b>Kingdom</b></td><td><b>${o.kg}</b></td></tr>`;
+  $('oMsg').innerHTML = (ok ? '<span class="good">Correct, ' : '<span class="bad">Not quite: ') + (o.p ? 'it is a plant.' : 'it is not a plant.') + '</span> ' + o.e; $('oReveal').hidden = false; }
+function say(v){ if (judged[cur] !== undefined) return; judged[cur] = v; if (v === ORG[cur].p) right3++; $('s4').textContent = right3 + ' of ' + Object.keys(judged).length + ' correct';
+  document.querySelector(`.org[data-i="${cur}"]`).classList.add(v === ORG[cur].p ? 'ok' : 'no'); $('saysPlant').disabled = $('saysNot').disabled = true; reveal(cur, v); }
+$('saysPlant').onclick = () => say(1); $('saysNot').onclick = () => say(0); pick(0); $('s4').textContent = '';
+$('filt').innerHTML = TR.map((t, k) => `<label><input type="checkbox" class="ft" data-k="${k}"> ${t[1]}</label>`).join('');
+document.querySelectorAll('.ft').forEach(x => x.onchange = filt);
+function filt(){ const on = [...document.querySelectorAll('.ft')].filter(x => x.checked).map(x => +x.dataset.k);
+  const keep = ORG.map(o => on.every(k => o.t[k])); document.querySelectorAll('.org').forEach((b, i) => b.classList.toggle('dim', !keep[i]));
+  const lostPlants = ORG.filter((o, i) => o.p && !keep[i]).map(o => o.n), extra = ORG.filter((o, i) => !o.p && keep[i]).map(o => o.n);
+  let m = !on.length ? 'No traits checked, so everything is kept.' : `Kept ${keep.filter(Boolean).length} of ${ORG.length}. `;
+  if (on.length){ if (!lostPlants.length && !extra.length) m += '<span class="good">Exact match!</span> '; if (extra.length) m += `Non-plants still kept: <b>${extra.join(', ')}</b>. `; if (lostPlants.length) m += `Plants you removed: <b>${lostPlants.join(', ')}</b>. `;
+    if (lostPlants.includes('Dodder')) m += 'No trait list catches dodder, a plant that gave up photosynthesis. That is why biologists also use an <b>evolutionary definition</b>: plants are the members of kingdom Plantae, related by common ancestry.'; }
+  $('filtMsg').innerHTML = m; }
+filt();
+
+/* ======================= TAB 4: sectors ======================= */
+const SEC = [
+  { t: 'Growing poinsettias in a greenhouse for the winter holidays.', c: 0, e: 'Intensive care of an ornamental crop.' },
+  { t: 'Planning nitrogen fertilizer rates for 5,000 acres of Fresno County cotton.', c: 1, e: 'Large-scale crop and soil management (agronomy).' },
+  { t: 'Replanting conifer seedlings in the Sierra National Forest after the Creek Fire.', c: 2, e: 'Managing and propagating forests.' },
+  { t: 'Surveying for a rare plant before a new road is approved under CEQA.', c: 3, e: 'Botany used to protect habitat.' },
+  { t: 'Managing the turfgrass on a golf course in Clovis.', c: 0, e: 'Turf is a horticultural specialty.' },
+  { t: 'Breeding a wheat variety that tolerates drought.', c: 1, e: 'Crop improvement for field production is agronomy.' },
+  { t: 'Grafting and pruning trees in a backyard fruit orchard.', c: 0, e: 'Hands-on, high-intensity fruit production is horticulture.' },
+  { t: 'Thinning overcrowded pine stands to reduce wildfire risk.', c: 2, e: 'Forest management.' },
+  { t: 'Studying how blue oaks respond to drought in the Sierra foothills.', c: 3, e: 'Plant ecology research.' },
+  { t: 'Rotating alfalfa and tomatoes to improve soil on a Central Valley farm.', c: 1, e: 'Crop rotation and soil management on a field scale.' }];
+makeSorter($('sortSec'), SEC, ['Horticulture', 'Agriculture & agronomy', 'Forestry', 'Botany & environment'], $('s5'));
+
+/* ======================= TAB 5: quiz ======================= */
+const Q = [
+  { q: 'Which statement is a hypothesis?', a: ['Does shade change leaf size?', 'Leaves grow larger in shade because larger leaves capture more of the limited light.', 'If plants are grown in shade, then their leaves will be larger than plants in full sun.', 'Leaves come in many sizes.'], c: 1, e: 'A hypothesis proposes a testable explanation (a mechanism). The third option is a prediction.' },
+  { q: 'In an experiment testing whether compost increases tomato yield, the dependent variable is:', a: ['Compost or no compost', 'Tomato yield', 'The type of tomato', 'The amount of water'], c: 1, e: 'The dependent variable is what you measure to see an effect.' },
+  { q: 'Why do scientists include a control group?', a: ['To make the experiment bigger', 'To give a baseline for comparison with the treatment', 'To prove the hypothesis', 'To remove the need for replicates'], c: 1, e: 'Without a baseline, you can\'t tell what the treatment changed.' },
+  { q: 'All fertilized pots were placed by a sunny window and all control pots on the shady side. Light is a:', a: ['Dependent variable', 'Controlled variable', 'Confounding variable', 'Placebo'], c: 2, e: 'An uncontrolled variable that differs between groups confounds the result. Randomizing positions or controlling light fixes it.' },
+  { q: 'Why use many replicates (plants) in each group?', a: ['So that one unusual plant doesn\'t decide the result', 'To make the experiment take longer', 'Replicates remove confounding variables', 'To guarantee the hypothesis is supported'], c: 0, e: 'Replicates average out random variation. They cannot fix a confounding variable.' },
+  { q: 'Developing salt-tolerant rice for coastal farms is an example of:', a: ['Basic science', 'Applied science', 'A scientific law', 'A placebo'], c: 1, e: 'It applies knowledge to solve a real-world problem.' },
+  { q: 'Which best describes a scientific theory?', a: ['A guess', 'An explanation of why or how something happens, supported by a large body of evidence', 'A law that has not been proven yet', 'A single experiment'], c: 1, e: 'Theories explain; laws describe. A theory doesn\'t become a law.' },
+  { q: 'Giant kelp is multicellular, photosynthetic, and stationary. Why isn\'t it a plant?', a: ['It lives in water', 'It is too large', 'It is a brown alga that evolved separately and uses chlorophyll c instead of b', 'It has no cells'], c: 2, e: 'Plants are defined by traits and by ancestry. Kelp belongs to a separate lineage.' },
+  { q: 'Which trait do plants have that fungi lack?', a: ['Multicellularity', 'Being stationary', 'Cell walls', 'Photosynthesis with chlorophyll'], c: 3, e: 'Fungi have cell walls (of chitin) and are multicellular and stationary, but they do not photosynthesize.' },
+  { q: 'Thinning pine stands to reduce wildfire risk belongs to which field?', a: ['Horticulture', 'Agronomy', 'Forestry', 'Turfgrass science'], c: 2, e: 'Forestry is the management of forests.' }];
+makeQuiz($('quiz'), Q, $('qs')); $('qreset').onclick = () => makeQuiz($('quiz'), Q, $('qs'));
+
+/* ======================= tabs + loop ======================= */
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== b.dataset.tab); if (b.dataset.tab === 'p2') drawBench(running ? day : plants.length ? 1 : 0); });
 let last = performance.now();
-function loop(now){
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (running){ day += dt * 3.2; if (day >= 21){ day = 21; finish(); } }
-  draw(); requestAnimationFrame(loop);
-}
-drawRuns(); requestAnimationFrame(loop);
+function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; if (running){ day = Math.min(1, day + dt / 3.2); drawBench(day); if (day >= 1){ running = false; showResults(); } } requestAnimationFrame(loop); }
+drawBench(0); requestAnimationFrame(loop);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawBench(plants.length ? 1 : 0); pick(cur); });
 })();
 </script>
 <!--SIM-NOTICE-->
@@ -281,9 +503,11 @@ html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-p
 <!--/SIM-NOTICE-->
 <script>
 window.A11Y = {
-  img: [['#cv', 'Two trays of bean seedlings, a control tray without fertilizer and a treatment tray with fertilizer, growing over 21 days against a height scale in centimeters. The day, group means, and difference are shown below.'],
-        ['#cv2', 'Graph of results from each run: dots for individual plant heights and bars for the mean of the control and fertilizer groups, with the difference labeled under each run.']],
-  live: ['#status', '#hfb', '#vfb']
+  img: [['#cv', 'Greenhouse bench with a sunny window on the left. Each pot has a blue tag for fertilizer or a gray tag for no fertilizer. When the experiment runs, the seedlings grow for 21 days. The results below give the mean heights.'],
+        ['#cv2', 'Histogram of the difference in mean height measured in 100 repeats of your experiment, with a red dashed line at the true effect of plus 4 centimeters. The text below summarizes how many repeats supported the hypothesis.'],
+        ['#bigOrg', 'Drawing of the selected organism.']],
+  live: ['#hypFb', '#preFb', '#partFb', '#concl', '#repMsg', '#oMsg', '#filtMsg'],
+  tabsLabel: 'Activity'
 };
 </script>
 <!-- ===== Accessibility layer (WCAG 2.1 AA). Page-specific settings are in window.A11Y above. ===== -->

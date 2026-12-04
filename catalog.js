@@ -84,12 +84,12 @@ const ITEMS = [
 
 
   {
-    title: "Experimental Design: Does Fertilizer Make Plants Taller?",
+    title: "What Is Plant Science? Science, Plants, and Us",
     where: ["plants/w1"],
     type: "sim",
     url: "sims/experimental-design/",
-    desc: "Write a testable hypothesis, pick the independent and dependent variables, control the other variables, and choose how many replicates to grow. Then run the experiment and see whether your design found the real effect.",
-    tags: ["scientific method", "variables", "replicates"]
+    desc: "Sort questions, hypotheses, and predictions; design and run a fertilizer experiment and repeat it 100 times; decide whether kelp, dodder, and lichen are plants; and match jobs to fields of plant science. Ends with a quiz.",
+    tags: ["scientific method", "experimental design", "what is a plant", "quiz"]
   },
   {
     title: "Alternation of Generations",
