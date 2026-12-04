@@ -100,12 +100,12 @@ const ITEMS = [
     tags: ["land adaptations", "alternation of generations", "bryophytes", "ferns"]
   },
   {
-    title: "Mitosis in an Onion Root Tip",
+    title: "Plant Cells: Organelles, Cell Types, and Mitosis",
     where: ["plants/w3"],
     type: "sim",
     url: "sims/mitosis-root-tip/",
-    desc: "Watch a plant cell go through each phase of mitosis and build a cell plate, then identify cells in a root tip and estimate how long each phase lasts.",
-    tags: ["mitosis", "cell cycle", "cell plate"]
+    desc: "Click through all 17 structures of a plant cell and compare leaf, tomato, and potato plastids. Identify parenchyma, collenchyma, sclerenchyma, xylem, phloem, guard cells, and more in stem, leaf, and root views. Then watch mitosis, count an onion root tip, and sort the events of PMAT.",
+    tags: ["organelles", "plant cell types", "mitosis", "PMAT"]
   },
   {
     title: "Mendel's Peas: Genetic Crosses",
