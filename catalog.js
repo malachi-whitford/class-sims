@@ -34,11 +34,26 @@ const TOPICS = [
     sections: [
       { id: "water",     label: "Soil water" },
       { id: "chemistry", label: "Soil chemistry" } ] },
-  { id: "plants", label: "Plants",
-    blurb: "How water moves into and out of plant cells, and how plants capture carbon and move water.",
+  { id: "plants", label: "Plant Science",
+    blurb: "One simulation for each week of PLS 1, in course order.",
     sections: [
-      { id: "membranes",  label: "Cells and membranes" },
-      { id: "physiology", label: "Plant physiology" } ] },
+      { id: "w1", label: "Week 1: What Makes a Plant a Plant?" },
+      { id: "w2", label: "Week 2: Life's Building Blocks" },
+      { id: "w3", label: "Week 3: Plant Cells" },
+      { id: "w4", label: "Week 4: Plant Genetics" },
+      { id: "w5", label: "Week 5: Tissues and Growth" },
+      { id: "w6", label: "Week 6: Plant Diversity: Seedless Plants" },
+      { id: "w7", label: "Week 7: Plant Diversity: Seed Plants" },
+      { id: "w8", label: "Week 8: Stems and Leaves" },
+      { id: "w9", label: "Week 9: Plant Metabolism" },
+      { id: "w10", label: "Week 10: Roots and Soils" },
+      { id: "w11", label: "Week 11: Water and Nutrient Transport" },
+      { id: "w12", label: "Week 12: Environmental Responses" },
+      { id: "w13", label: "Week 13: Nutrients and Hormones" },
+      { id: "w14", label: "Week 14: Plant Ecology" },
+      { id: "w15", label: "Week 15: Agriculture and Food Insecurity" },
+      { id: "w16", label: "Week 16: Plant Pests" },
+      { id: "w17", label: "Week 17: Plants in a Changing Climate" } ] },
   { id: "ecology", label: "Ecology & Environmental Science",
     blurb: "From single populations to whole ecosystems, the atmosphere and climate, and how science informs conservation.",
     sections: [
@@ -66,37 +81,109 @@ const TOPIC_ALIASES = { cells: "plants", atmosphere: "ecology", water: "other", 
   population: "ecology", community: "ecology", ecosystems: "ecology", behavior: "ecology", environment: "ecology", field: "ecology" };
 
 const ITEMS = [
+
+
   {
-    title: "Osmosis",
-    where: ["plants/membranes"],
+    title: "Experimental Design: Does Fertilizer Make Plants Taller?",
+    where: ["plants/w1"],
     type: "sim",
-    url: "sims/osmosis/",
-    desc: "Two chambers separated by a membrane that lets water through but not solutes. Change the solute on each side and watch the water level shift.",
-    tags: ["osmosis", "tonicity", "membranes"]
+    url: "sims/experimental-design/",
+    desc: "Write a testable hypothesis, pick the independent and dependent variables, control the other variables, and choose how many replicates to grow. Then run the experiment and see whether your design found the real effect.",
+    tags: ["scientific method", "variables", "replicates"]
   },
   {
-    title: "Osmolarity & Tonicity: Plant Cells",
-    where: ["plants/membranes"],
+    title: "Alternation of Generations",
+    where: ["plants/w2"],
     type: "sim",
-    url: "sims/plant-cell-tonicity/",
-    desc: "Compare three plant cells in hypotonic, isotonic, and hypertonic solutions. See turgor pressure, plasmolysis, and water potential (Ψ = Ψs + Ψp).",
-    tags: ["tonicity", "plasmolysis", "turgor", "water potential"]
+    url: "sims/alternation-generations/",
+    desc: "Step around the plant life cycle from sporophyte (2n) through meiosis, spores, gametophyte (n), gametes, and fertilization. Compare which generation dominates in mosses, ferns, and flowering plants.",
+    tags: ["life cycle", "meiosis", "haploid", "diploid"]
+  },
+  {
+    title: "Mitosis in an Onion Root Tip",
+    where: ["plants/w3"],
+    type: "sim",
+    url: "sims/mitosis-root-tip/",
+    desc: "Watch a plant cell go through each phase of mitosis and build a cell plate, then identify cells in a root tip and estimate how long each phase lasts.",
+    tags: ["mitosis", "cell cycle", "cell plate"]
+  },
+  {
+    title: "Mendel's Peas: Genetic Crosses",
+    where: ["plants/w4"],
+    type: "sim",
+    url: "sims/mendel-genetics/",
+    desc: "Pick parent genotypes for one or two traits, build the Punnett square, and grow 20, 100, or 1,000 offspring to compare observed and expected ratios.",
+    tags: ["Punnett square", "dihybrid", "Mendel"]
+  },
+  {
+    title: "Meristems and Growth",
+    where: ["plants/w5"],
+    type: "sim",
+    url: "sims/meristems-growth/",
+    desc: "Grow a bean and a grass week by week. Pinch the bean's shoot tip or mow both to see apical dominance, axillary buds, intercalary meristems, and growth in width.",
+    tags: ["meristems", "apical dominance", "primary growth", "secondary growth"]
+  },
+  {
+    title: "Evolution of Land Plants",
+    where: ["plants/w6"],
+    type: "sim",
+    url: "sims/land-plant-evolution/",
+    desc: "Build the land plant family tree one innovation at a time (cuticle, stomata, vascular tissue, seeds, flowers) and see how each one solved a problem of life on land.",
+    tags: ["cladogram", "bryophytes", "vascular plants", "seeds"]
+  },
+  {
+    title: "Flower to Fruit",
+    where: ["plants/w7"],
+    type: "sim",
+    url: "sims/flower-to-fruit/",
+    desc: "Label the flower, then follow pollination, pollen tubes, and double fertilization. Change how much pollen arrives and see how many seeds form and how the fruit develops.",
+    tags: ["pollination", "double fertilization", "fruit", "seed"]
+  },
+  {
+    title: "Woody Stem Builder",
+    where: ["plants/w8"],
+    type: "sim",
+    url: "sims/woody-stem/",
+    desc: "Grow a trunk year by year with different rainfall histories and label every layer from pith to cork. Then age a mystery log and find its drought years.",
+    tags: ["secondary growth", "tree rings", "vascular cambium", "bark"]
   },
   {
     title: "Photosynthesis: C₃, C₄, CAM & Photorespiration",
-    where: ["plants/physiology"],
+    where: ["plants/w9"],
     type: "sim",
     url: "sims/photosynthesis-pathways/",
     desc: "Adjust light, CO₂, and temperature to see what limits photosynthesis, watch Rubisco choose between CO₂ and O₂, and compare C₃, C₄, and CAM plants across habitats.",
     tags: ["photosynthesis", "Rubisco", "C4", "CAM", "quiz"]
   },
   {
+    title: "Root Uptake Pathways",
+    where: ["plants/w10"],
+    type: "sim",
+    url: "sims/root-uptake/",
+    desc: "Follow water, K⁺, Na⁺, and phosphate through the apoplast and symplast to the xylem. Turn the Casparian strip off, raise the soil salt, and add mycorrhizal fungi.",
+    tags: ["apoplast", "symplast", "Casparian strip", "mycorrhizae"]
+  },
+  {
     title: "Water Potential in Plants",
-    where: ["plants/physiology", "soils/water"],
+    where: ["plants/w11", "soils/water"],
     type: "sim",
     url: "sims/plant-water-potential/",
     desc: "Follow water from the soil into the root, up the xylem, and out through transpiration, using the water potential equation at each step.",
     tags: ["water potential", "xylem", "transpiration"]
+  },  {
+    title: "Osmolarity & Tonicity: Plant Cells",
+    where: ["plants/w11"],
+    type: "sim",
+    url: "sims/plant-cell-tonicity/",
+    desc: "Compare three plant cells in hypotonic, isotonic, and hypertonic solutions. See turgor pressure, plasmolysis, and water potential (Ψ = Ψs + Ψp).",
+    tags: ["tonicity", "plasmolysis", "turgor", "water potential"]
+  },  {
+    title: "Osmosis",
+    where: ["plants/w11"],
+    type: "sim",
+    url: "sims/osmosis/",
+    desc: "Two chambers separated by a membrane that lets water through but not solutes. Change the solute on each side and watch the water level shift.",
+    tags: ["osmosis", "tonicity", "membranes"]
   },
   {
     title: "Soil Water",
@@ -123,12 +210,52 @@ const ITEMS = [
     tags: ["pH", "buffering", "lime", "CEC"]
   },
   {
+    title: "Tropisms and Auxin",
+    where: ["plants/w12"],
+    type: "sim",
+    url: "sims/tropisms-auxin/",
+    desc: "Aim the light and watch auxin move to the shaded side, repeat the Darwin and Boysen-Jensen coleoptile experiments, and turn a seedling on its side to compare shoots and roots.",
+    tags: ["phototropism", "gravitropism", "auxin", "experiments"]
+  },
+  {
     title: "Plant Nutrient Deficiencies",
-    where: ["plants/physiology", "soils/chemistry"],
+    where: ["plants/w13", "soils/chemistry"],
     type: "sim",
     url: "sims/nutrient-deficiency/",
     desc: "Starve a plant of any of the 14 essential mineral nutrients and watch the signs develop. See what each nutrient does, whether the plant can move it from old leaves to new growth, and where to look first. Then practice on real photos: mark the signs, pick the nutrient, and get feedback.",
     tags: ["macronutrients", "micronutrients", "mobility", "chlorosis", "diagnosis"]
+  },
+  {
+    title: "California Rain Shadow",
+    where: ["plants/w14"],
+    type: "sim",
+    url: "sims/rain-shadow/",
+    desc: "Send moist Pacific air over the Coast Ranges and the Sierra Nevada. See how cooling, rain, and sinking warm air shape plant communities from the coast to the Owens Valley.",
+    tags: ["rain shadow", "Sierra Nevada", "biomes", "California"]
+  },
+  {
+    title: "Farm Manager: 10 Years on the Farm",
+    where: ["plants/w15"],
+    type: "sim",
+    url: "sims/farm-manager/",
+    desc: "Choose tillage, nitrogen rate, rotation, and pest control for a Central Valley corn field. Track yield, profit, soil organic matter, nitrate leaching, and pest resistance through droughts and outbreaks.",
+    tags: ["sustainable agriculture", "fertilizer", "IPM", "soil health"]
+  },
+  {
+    title: "Invasion! Managing Yellow Starthistle",
+    where: ["plants/w16"],
+    type: "sim",
+    url: "sims/invasion-spread/",
+    desc: "Manage a foothill ranch on a yearly budget. Hand pull, spray, mow, or release biocontrol to stop yellow starthistle as it spreads along roads and returns from the seed bank.",
+    tags: ["invasive species", "weed management", "biocontrol", "California"]
+  },
+  {
+    title: "Plants on the Move: Sierra Range Shifts",
+    where: ["plants/w17"],
+    type: "sim",
+    url: "sims/plants-on-the-move/",
+    desc: "Warm the Sierra Nevada under two emissions scenarios and watch plant zones climb uphill, shrink, and run out of mountain, with and without migration lag.",
+    tags: ["climate change", "range shift", "elevation", "alpine"]
   },
   {
     title: "Population Growth: Exponential, Logistic & Chaos",
@@ -228,7 +355,7 @@ const ITEMS = [
   },
   {
     title: "Species Distribution Models: A MaxEnt Analysis",
-    where: ["ecology/conservation"],
+    where: ["plants/w17", "ecology/conservation"],
     type: "sim",
     url: "sims/species-distribution/",
     desc: "Run a full species distribution model for blue oak with real data (GBIF records and WorldClim climate) in seven steps: clean a messy download, screen correlated climate variables, set the background, split training and testing data, fit MaxEnt, evaluate with AUC and thresholds, and project to a warmer future.",
@@ -276,7 +403,7 @@ const ITEMS = [
   },
   {
     title: "Global Air Circulation: Three Cells, Deserts, and Spinning Winds",
-    where: ["ecology/circulation"],
+    where: ["plants/w14", "ecology/circulation"],
     type: "sim",
     url: "sims/global-circulation/",
     desc: "Follow air around the Hadley, Ferrel, and polar cells to see how pressure, volume, temperature, and water-holding capacity explain rain belts and deserts. Then spin the Earth to see the Coriolis effect bend the trade winds and westerlies, and compare how fast the ground moves at each latitude.",

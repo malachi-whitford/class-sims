@@ -5,6 +5,67 @@
    Each drawing is SVG on a 160 x 90 canvas.
    ===================================================================== */
 const THUMBS = {
+"sims/experimental-design/": `
+  <rect x="0" y="62" width="160" height="28" fill="#c9b28a"/>
+  <g fill="#7a5a3a"><rect x="18" y="52" width="22" height="14" rx="2"/><rect x="46" y="52" width="22" height="14" rx="2"/><rect x="92" y="52" width="22" height="14" rx="2"/><rect x="120" y="52" width="22" height="14" rx="2"/></g>
+  <g stroke="#3f8f3a" stroke-width="3"><line x1="29" y1="52" x2="29" y2="32"/><line x1="57" y1="52" x2="57" y2="30"/><line x1="103" y1="52" x2="103" y2="18"/><line x1="131" y1="52" x2="131" y2="14"/></g>
+  <g fill="#6fbf5a"><ellipse cx="24" cy="36" rx="6" ry="3"/><ellipse cx="62" cy="34" rx="6" ry="3"/><ellipse cx="97" cy="24" rx="7" ry="3"/><ellipse cx="137" cy="20" rx="7" ry="3"/></g>
+  <text x="43" y="84" font-size="10" text-anchor="middle" fill="#3b2f20" font-family="sans-serif">control</text><text x="117" y="84" font-size="10" text-anchor="middle" fill="#3b2f20" font-family="sans-serif">fertilizer</text>`,
+"sims/alternation-generations/": `
+  <path d="M80 12 A33 33 0 0 0 80 78" fill="none" stroke="#2563eb" stroke-width="8" opacity=".35"/><path d="M80 12 A33 33 0 0 1 80 78" fill="none" stroke="#d97706" stroke-width="8" opacity=".35"/>
+  <g stroke-width="3" fill="#fff"><circle cx="47" cy="45" r="11" stroke="#2563eb"/><circle cx="113" cy="45" r="11" stroke="#d97706"/><circle cx="80" cy="12" r="8" stroke="#d97706"/><circle cx="80" cy="78" r="8" stroke="#2563eb"/></g>
+  <text x="47" y="49" font-size="10" text-anchor="middle" fill="#2563eb" font-weight="bold" font-family="sans-serif">2n</text><text x="113" y="49" font-size="10" text-anchor="middle" fill="#d97706" font-weight="bold" font-family="sans-serif">n</text>`,
+"sims/mitosis-root-tip/": `
+  <rect x="8" y="14" width="68" height="62" fill="#f3e3c8" stroke="#8a6a3a" stroke-width="2"/><rect x="84" y="14" width="68" height="62" fill="#f3e3c8" stroke="#8a6a3a" stroke-width="2"/>
+  <g stroke-width="4" stroke-linecap="round"><path d="M42 26 v8 M42 40 v8 M42 54 v8" stroke="#2563eb"/><path d="M38 30 l8 0 M38 44 l8 0 M38 58 l8 0" stroke="#dc2626"/></g>
+  <line x1="118" y1="16" x2="118" y2="74" stroke="#8a6a3a" stroke-width="3"/><ellipse cx="101" cy="45" rx="11" ry="10" fill="#e6c9a0" stroke="#7a4f2a"/><ellipse cx="135" cy="45" rx="11" ry="10" fill="#e6c9a0" stroke="#7a4f2a"/>`,
+"sims/mendel-genetics/": `
+  <g stroke="#0f766e" stroke-width="1.5" fill="#fff"><rect x="40" y="10" width="40" height="35"/><rect x="80" y="10" width="40" height="35"/><rect x="40" y="45" width="40" height="35"/><rect x="80" y="45" width="40" height="35"/></g>
+  <g font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937"><text x="60" y="32">PP</text><text x="100" y="32">Pp</text><text x="60" y="67">Pp</text><text x="100" y="67">pp</text></g>
+  <g fill="#7e3fa8"><circle cx="18" cy="30" r="6"/><circle cx="142" cy="30" r="6"/></g><g fill="#f4f0e8" stroke="#555"><circle cx="142" cy="62" r="6"/></g><circle cx="18" cy="62" r="6" fill="#7e3fa8"/>`,
+"sims/meristems-growth/": `
+  <rect x="0" y="66" width="160" height="24" fill="#c9b28a"/><line x1="0" y1="34" x2="160" y2="34" stroke="#9ca3af" stroke-dasharray="4 3"/>
+  <line x1="45" y1="66" x2="45" y2="18" stroke="#5f8f2f" stroke-width="4"/><g fill="#7cb342"><ellipse cx="35" cy="30" rx="10" ry="3.5"/><ellipse cx="55" cy="44" rx="10" ry="3.5"/><ellipse cx="35" cy="56" rx="10" ry="3.5"/></g>
+  <circle cx="45" cy="18" r="4" fill="#dc2626"/><g fill="#f59e0b"><circle cx="49" cy="30" r="2.5"/><circle cx="41" cy="44" r="2.5"/></g>
+  <g fill="#4d8a2f"><path d="M110 66 L104 26 L114 66Z"/><path d="M114 66 L122 30 L118 66Z"/><path d="M118 66 L132 36 L121 66Z"/></g><g fill="#7c3aed"><circle cx="110" cy="62" r="2.5"/><circle cx="117" cy="62" r="2.5"/></g>`,
+"sims/land-plant-evolution/": `
+  <g stroke="#1f2937" stroke-width="3" stroke-linecap="round" fill="none"><path d="M14 82 L146 30"/><path d="M30 76 L22 12"/><path d="M58 65 L50 12"/><path d="M86 54 L80 12"/><path d="M112 44 L108 12"/><path d="M138 33 L138 12"/></g>
+  <g fill="#c2410c"><circle cx="44" cy="70" r="4"/><circle cx="72" cy="59" r="4"/><circle cx="99" cy="49" r="4"/><circle cx="125" cy="38" r="4"/></g>
+  <path d="M136 10 q-6 -6 0 -8 q6 2 0 8" fill="#f2a0bd"/>`,
+"sims/flower-to-fruit/": `
+  <line x1="50" y1="88" x2="50" y2="58" stroke="#4d7c2a" stroke-width="4"/><path d="M50 58 C20 46 22 22 38 24 Z" fill="#f2a0bd"/><path d="M50 58 C80 46 78 22 62 24 Z" fill="#f2a0bd"/>
+  <ellipse cx="50" cy="50" rx="10" ry="12" fill="#9acd6a" stroke="#4d7c2a"/><rect x="47" y="18" width="6" height="22" fill="#9acd6a"/><ellipse cx="50" cy="18" rx="9" ry="4" fill="#6a9f3a"/>
+  <path d="M74 45 h16 m-5 -5 l5 5 l-5 5" stroke="#6b7280" stroke-width="2.5" fill="none"/><circle cx="122" cy="46" r="24" fill="#d9483b"/><g fill="#5b3a1e"><ellipse cx="114" cy="40" rx="3" ry="2"/><ellipse cx="130" cy="40" rx="3" ry="2"/><ellipse cx="114" cy="52" rx="3" ry="2"/><ellipse cx="130" cy="52" rx="3" ry="2"/></g>`,
+"sims/woody-stem/": `
+  <circle cx="80" cy="45" r="40" fill="#5a3d27"/><circle cx="80" cy="45" r="34" fill="#9c7a4a"/><circle cx="80" cy="45" r="32" fill="#16a34a"/>
+  <g stroke="#7b5a30" stroke-width="1.6" fill="#e9cf9a"><circle cx="80" cy="45" r="31"/><circle cx="80" cy="45" r="26"/><circle cx="80" cy="45" r="22"/><circle cx="80" cy="45" r="20"/><circle cx="80" cy="45" r="18.5"/></g>
+  <circle cx="80" cy="45" r="15" fill="#8a5a2b"/><circle cx="80" cy="45" r="3" fill="#d8c7a0"/>`,
+"sims/root-uptake/": `
+  <rect x="0" y="0" width="34" height="90" fill="#c9b28a"/><rect x="128" y="0" width="32" height="90" fill="#dbeafe"/>
+  <g fill="#eef6e4" stroke="#a6b88a" stroke-width="2.5"><rect x="36" y="6" width="22" height="36" rx="4"/><rect x="60" y="6" width="22" height="36" rx="4"/><rect x="84" y="6" width="22" height="36" rx="4"/><rect x="36" y="48" width="22" height="36" rx="4"/><rect x="60" y="48" width="22" height="36" rx="4"/><rect x="84" y="48" width="22" height="36" rx="4"/></g>
+  <g fill="#e6dcc0" stroke="#a6b88a" stroke-width="2.5"><rect x="108" y="6" width="18" height="36" rx="4"/><rect x="108" y="48" width="18" height="36" rx="4"/></g><rect x="110" y="42" width="14" height="5" fill="#b45309"/>
+  <g fill="#3b82f6"><circle cx="20" cy="24" r="3"/><circle cx="70" cy="24" r="3"/><circle cx="144" cy="40" r="3"/></g><circle cx="94" cy="45" r="3.5" fill="#16a34a"/><circle cx="104" cy="45" r="3.5" fill="#dc2626"/>`,
+"sims/tropisms-auxin/": `
+  <rect x="0" y="72" width="160" height="18" fill="#c9b28a"/><circle cx="138" cy="20" r="11" fill="#fbbf24"/>
+  <path d="M62 72 Q60 40 84 24" fill="none" stroke="#7cb342" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#f59e0b"><circle cx="54" cy="62" r="2.4"/><circle cx="54" cy="52" r="2.4"/><circle cx="56" cy="42" r="2.4"/><circle cx="62" cy="33" r="2.4"/></g>
+  <g stroke="#fbbf24" stroke-dasharray="4 4" stroke-width="1.5"><line x1="124" y1="22" x2="94" y2="28"/><line x1="124" y1="30" x2="94" y2="38"/></g>`,
+"sims/rain-shadow/": `
+  <rect width="160" height="90" fill="#e0f2fe"/><path d="M0 80 L10 80 Q24 56 36 76 L70 76 Q98 70 120 22 L134 58 L160 60 L160 90 L0 90Z" fill="#4f7f3a"/><path d="M120 22 L134 58 L160 60 L160 90 L122 90Z" fill="#c2b48a"/>
+  <g fill="#fff" stroke="#94a3b8"><circle cx="96" cy="26" r="8"/><circle cx="106" cy="22" r="9"/><circle cx="88" cy="30" r="6"/></g><g stroke="#3b82f6" stroke-width="2"><line x1="92" y1="38" x2="90" y2="44"/><line x1="100" y1="38" x2="98" y2="44"/><line x1="108" y1="36" x2="106" y2="42"/></g>
+  <path d="M8 44 h22 m-5 -5 l5 5 l-5 5" stroke="#64748b" stroke-width="2" fill="none"/>`,
+"sims/farm-manager/": `
+  <rect width="160" height="90" fill="#eef6e4"/><g stroke="#c8d6bc"><line x1="20" y1="10" x2="20" y2="76"/><line x1="20" y1="76" x2="150" y2="76"/></g>
+  <polyline points="24,30 44,34 64,40 84,52 104,58 124,62 144,70" fill="none" stroke="#8b5a2b" stroke-width="3"/><polyline points="24,40 44,36 64,32 84,30 104,26 124,24 144,20" fill="none" stroke="#15803d" stroke-width="3"/>
+  <g stroke="#ca8a04" stroke-width="2"><line x1="30" y1="88" x2="30" y2="80"/><line x1="40" y1="88" x2="40" y2="80"/><line x1="50" y1="88" x2="50" y2="80"/><line x1="60" y1="88" x2="60" y2="80"/></g>`,
+"sims/invasion-spread/": `
+  <rect width="160" height="90" fill="#9ab973"/><rect x="0" y="40" width="160" height="10" fill="#9ca3af"/><rect x="108" y="0" width="10" height="90" fill="#9ca3af"/>
+  <g fill="#ca8a04"><rect x="8" y="28" width="12" height="12"/><rect x="20" y="28" width="12" height="12"/><rect x="8" y="50" width="12" height="12"/><rect x="20" y="16" width="12" height="12"/></g>
+  <g fill="#facc15"><rect x="32" y="28" width="12" height="12"/><rect x="56" y="50" width="12" height="12"/><rect x="92" y="28" width="12" height="12"/><rect x="118" y="62" width="12" height="12"/><rect x="32" y="62" width="12" height="12"/></g>`,
+"sims/plants-on-the-move/": `
+  <rect width="160" height="90" fill="#e0f2fe"/><clipPath id="pmc"><path d="M6 88 Q60 70 118 10 L150 88Z"/></clipPath>
+  <g clip-path="url(#pmc)"><rect y="0" width="160" height="26" fill="#c7d0c8"/><rect y="26" width="160" height="16" fill="#7d9b7a"/><rect y="42" width="160" height="16" fill="#2d5a3d"/><rect y="58" width="160" height="16" fill="#4f7f3a"/><rect y="74" width="160" height="16" fill="#c9b458"/></g>
+  <path d="M6 88 Q60 70 118 10 L150 88Z" fill="none" stroke="#3f3a30" stroke-width="1.5"/><path d="M30 50 v-20 m-6 6 l6 -6 l6 6" stroke="#dc2626" stroke-width="3" fill="none"/>`,
 "sims/species-distribution/": `
   <rect x="0" y="0" width="160" height="90" fill="#cfe3ef"/>
   <path d="M46.7 4.9 L75.4 4.9 L75.4 30.5 L112.1 64.6 L112.3 65.5 L115.5 70.9 L113.5 72.5 L112.8 76.6 L111.4 81.7 L111.5 84.1 L95.1 85.7 L94.2 83.9 L94.2 81.7 L93.2 79.6 L91.1 77.6 L89.4 76.3 L87.1 75.7 L86.3 74.0 L85.5 72.8 L83.6 73.2 L80.9 71.9 L78.2 69.8 L75.4 69.3 L72.2 69.3 L71.1 68.3 L71.3 64.6 L69.6 61.2 L66.5 59.0 L62.4 53.5 L62.1 51.4 L63.1 49.3 L61.8 47.9 L59.0 45.9 L58.3 43.3 L58.3 40.9 L56.6 39.9 L54.9 39.0 L54.9 36.5 L52.9 34.3 L50.1 30.9 L49.5 26.6 L49.1 23.2 L47.4 21.1 L45.4 18.2 L46.7 15.5 L47.4 13.4 L47.1 10.0 L46.7 7.0 L46.7 4.9Z" fill="#efe6cf" stroke="#5a5a5a" stroke-width="1.2"/>

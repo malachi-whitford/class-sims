@@ -21,6 +21,20 @@ class-sims/
     ├── soil-cation-exchange/index.html
     ├── soil-ph/index.html
     ├── nutrient-deficiency/index.html
+    ├── experimental-design/index.html
+    ├── alternation-generations/index.html
+    ├── mitosis-root-tip/index.html
+    ├── mendel-genetics/index.html
+    ├── meristems-growth/index.html
+    ├── land-plant-evolution/index.html
+    ├── flower-to-fruit/index.html
+    ├── woody-stem/index.html
+    ├── root-uptake/index.html
+    ├── tropisms-auxin/index.html
+    ├── rain-shadow/index.html
+    ├── farm-manager/index.html
+    ├── invasion-spread/index.html
+    ├── plants-on-the-move/index.html
     ├── competition/index.html
     ├── predator-prey/index.html
     ├── island-biogeography/index.html
@@ -59,7 +73,7 @@ Add the topic id after a `#`:
 
 - https://malachi-whitford.github.io/class-sims/#soils
 - https://malachi-whitford.github.io/class-sims/#community
-- https://malachi-whitford.github.io/class-sims/#plants
+- https://malachi-whitford.github.io/class-sims/#plants (Plant Science, organized by PLS 1 week)
 - https://malachi-whitford.github.io/class-sims/#cells
 - https://malachi-whitford.github.io/class-sims/#field
 - https://malachi-whitford.github.io/class-sims/#atmosphere

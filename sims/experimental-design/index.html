@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Designing a Plant Experiment</title>
+<style>
+:root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
+--hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto}
+.back{margin:0 0 6px;font-size:.85rem}.back a{color:var(--accent)}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 8px}
+p.sub{margin:0 0 14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+canvas{width:100%;max-width:100%;display:block;border-radius:8px;touch-action:manipulation}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.9rem;padding:8px 13px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0b1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{color:#0b1512}}
+button.on,button.active{background:var(--soft);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;text-align:center}
+.read div{background:var(--bg);border-radius:8px;padding:8px;font-size:.85rem;color:var(--muted)}
+.read b{display:block;font-size:1.15rem;color:var(--text)}
+.status{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--accent);min-height:2.6em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+table.data{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:8px}
+table.data th,table.data td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.data th{background:var(--soft)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.panel[hidden]{display:none}
+
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.choice{display:block;width:100%;text-align:left;margin:6px 0}
+.fb{font-size:.88rem;margin-top:6px;min-height:1.2em}
+.chk{display:flex;justify-content:flex-start;gap:8px;align-items:center;margin:4px 0;font-size:.92rem}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.num{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:24px;font-weight:700;margin-right:6px;font-size:.85rem}
+</style>
+<!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../../#plants">&larr; Plant Science simulations</a></p>
+<h1>Designing a Plant Experiment</h1>
+<p class="sub">Does fertilizer make bean plants grow taller? Build a fair test step by step, run it, and decide whether your results support the hypothesis.</p>
+<div class="steps">
+  <div class="card">
+    <h2><span class="num">1</span>Pick a hypothesis</h2>
+    <p class="small muted">A hypothesis is a testable, falsifiable explanation. Which of these is a hypothesis?</p>
+    <button class="choice" data-h="0">Bean plants are amazing and fun to grow.</button>
+    <button class="choice" data-h="1">Fertilizer supplies nutrients that plants use to build new tissue, so it increases growth.</button>
+    <button class="choice" data-h="2">If I add fertilizer, then the plants will be taller after 3 weeks.</button>
+    <div class="fb" id="hfb"></div>
+  </div>
+  <div class="card">
+    <h2><span class="num">2</span>Name your variables</h2>
+    <label for="iv">Independent variable (what you change)</label>
+    <select id="iv"><option value="">Choose…</option><option value="fert">Amount of fertilizer</option><option value="height">Plant height</option><option value="light">Amount of light</option><option value="pot">Type of pot</option></select>
+    <label for="dv">Dependent variable (what you measure)</label>
+    <select id="dv"><option value="">Choose…</option><option value="fert">Amount of fertilizer</option><option value="height">Plant height</option><option value="light">Amount of light</option><option value="pot">Type of pot</option></select>
+    <div class="fb" id="vfb"></div>
+  </div>
+  <div class="card">
+    <h2><span class="num">3</span>Control everything else</h2>
+    <p class="small muted">Controlled variables are kept the same for both groups. Check the ones you will hold constant.</p>
+    <label class="chk"><input type="checkbox" class="ctl" data-k="light" checked>Same light (both trays in the same spot)</label>
+    <label class="chk"><input type="checkbox" class="ctl" data-k="water" checked>Same amount of water</label>
+    <label class="chk"><input type="checkbox" class="ctl" data-k="soil" checked>Same potting soil</label>
+    <label class="chk"><input type="checkbox" class="ctl" data-k="seed" checked>Same bean variety</label>
+    <label class="chk"><input type="checkbox" class="ctl" data-k="temp" checked>Same temperature</label>
+  </div>
+  <div class="card">
+    <h2><span class="num">4</span>Choose your sample size</h2>
+    <label for="reps">Plants in each group (replicates) <b id="repsv"></b></label>
+    <input type="range" id="reps" min="1" max="20" value="3">
+    <p class="small muted">The control group gets no fertilizer. The treatment group gets fertilizer. Everything else follows step 3.</p>
+    <div class="btns"><button class="primary" id="run">Run the experiment (3 weeks)</button><button id="reveal" disabled>Reveal the true effect</button></div>
+  </div>
+</div>
+<div class="card">
+  <canvas id="cv"></canvas>
+  <div class="read"><div>Day<b id="day">0</b></div><div>Control mean<b id="mc">–</b></div><div>Fertilizer mean<b id="mt">–</b></div><div>Difference<b id="md">–</b></div></div>
+  <div class="status" id="status">Complete steps 1–4, then run the experiment.</div>
+</div>
+<div class="card">
+  <h2>Results from every run</h2>
+  <canvas id="cv2"></canvas>
+  <p class="note">Each dot is one plant. Bars show group means. Run the same design several times: notice how much the difference bounces around with few replicates, and how a missing control can create a difference that fertilizer didn't cause.</p>
+</div>
+</div>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function setupCanvas(cv, W, H){
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c;
+}
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, o){ o = o || {}; c.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px system-ui,Arial,sans-serif'; c.fillStyle = o.color || css('--text'); c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); }
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r){ r = r || Math.random; let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+const W = 900, H = 330, W2 = 900, H2 = 230;
+const ctx = setupCanvas($('cv'), W, H), c2 = setupCanvas($('cv2'), W2, H2);
+const TRUE_EFFECT = 4, BASE = 18, SD = 3.5;
+let hyp = null, plants = null, day = 0, running = false, runs = [], revealed = false;
+
+document.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+  hyp = +b.dataset.h;
+  document.querySelectorAll('.choice').forEach(x => x.classList.toggle('on', x === b));
+  $('hfb').innerHTML = [
+    '<span class="bad">Not testable.</span> "Amazing" and "fun" are opinions. No experiment could prove this wrong.',
+    '<span class="good">Yes, this is a hypothesis.</span> It proposes an explanation (a mechanism) that an experiment could support or falsify.',
+    '<span class="bad">Close, but this is a prediction.</span> An if–then statement says what you expect to see. The hypothesis is the explanation behind it.'][hyp];
+});
+function varFb(){
+  const iv = $('iv').value, dv = $('dv').value; let m = '';
+  if (iv && dv){
+    if (iv === 'fert' && dv === 'height') m = '<span class="good">Correct.</span> You change fertilizer and measure height.';
+    else if (iv === dv) m = '<span class="bad">The two variables must be different.</span>';
+    else if (iv === 'height' && dv === 'fert') m = '<span class="bad">Reversed.</span> You control the fertilizer; height is the response you measure.';
+    else m = '<span class="bad">Not quite.</span> The question is about fertilizer and plant height. Anything else should be held constant.';
+  }
+  $('vfb').innerHTML = m;
+}
+$('iv').onchange = varFb; $('dv').onchange = varFb;
+const repsEl = $('reps'); const showReps = () => $('repsv').textContent = repsEl.value; repsEl.oninput = showReps; showReps();
+
+function ready(){
+  if (hyp !== 1) return 'Pick the statement in step 1 that is a true hypothesis.';
+  if ($('iv').value !== 'fert' || $('dv').value !== 'height') return 'Set the independent and dependent variables correctly in step 2.';
+  return '';
+}
+function makePlants(){
+  const n = +repsEl.value, unchecked = [...document.querySelectorAll('.ctl')].filter(x => !x.checked).map(x => x.dataset.k);
+  // Each uncontrolled variable shifts the fertilizer tray by a random amount this run (e.g. it sat by the window).
+  let bias = 0; const notes = [];
+  const what = { light: 'the fertilizer tray happened to sit in brighter light', water: 'the fertilizer tray got watered more often', soil: 'the trays used different potting soil', seed: 'the trays got different bean varieties', temp: 'one tray sat near a heater vent' };
+  unchecked.forEach(k => { const b = (Math.random() < .5 ? -1 : 1) * (2.5 + Math.random() * 4); bias += b; notes.push(what[k]); });
+  const mk = (fert) => Array.from({length: n}, () => ({ final: Math.max(4, BASE + (fert ? TRUE_EFFECT + bias : 0) + gauss() * SD), leaves: 2 + Math.floor(Math.random() * 3) }));
+  return { n, ctrl: mk(false), trt: mk(true), unchecked, notes, bias };
+}
+const mean = a => a.reduce((s, p) => s + p.final, 0) / a.length;
+
+$('run').onclick = () => {
+  const r = ready(); if (r){ $('status').textContent = r; return; }
+  if (running) return;
+  plants = makePlants(); day = 0; running = true; $('run').disabled = true;
+  $('status').textContent = 'Growing… measuring both groups each day.';
+};
+$('reveal').onclick = () => { revealed = true; drawRuns(); $('status').innerHTML = `The real effect built into this simulation is <b>+${TRUE_EFFECT} cm</b> from fertilizer. Compare that to your runs: large samples with every variable controlled land close to it. Small samples scatter widely, and uncontrolled variables push results up or down.`; };
+
+function finish(){
+  running = false; $('run').disabled = false; $('reveal').disabled = false;
+  const mc = mean(plants.ctrl), mt = mean(plants.trt), d = mt - mc;
+  runs.push({ ctrl: plants.ctrl.map(p => p.final), trt: plants.trt.map(p => p.final), n: plants.n, confound: plants.unchecked.length > 0, d });
+  if (runs.length > 6) runs.shift();
+  let msg = `Fertilizer plants were ${d >= 0 ? 'taller' : 'shorter'} by ${Math.abs(d).toFixed(1)} cm on average. `;
+  if (plants.unchecked.length) msg += `<span class="bad">But this test is not fair:</span> ${plants.notes.join('; ')}. You can't tell whether fertilizer or that difference caused the result. `;
+  else if (plants.n < 5) msg += `<span class="bad">With only ${plants.n} plant${plants.n > 1 ? 's' : ''} per group,</span> natural variation between individual plants could easily create or hide a difference. Try more replicates and run it again. `;
+  else msg += d > 1.5 ? '<span class="good">The test was fair and well replicated, so these results support the hypothesis.</span> (Supported, not proven. Science keeps testing.) ' : 'The test was fair, but the difference is small compared with the spread among plants, so the results do not clearly support the hypothesis. ';
+  $('status').innerHTML = msg;
+  drawRuns();
+}
+
+function drawPlant(x, ground, h, leaves, scale){
+  const top = ground - h * scale;
+  ctx.strokeStyle = css('--leaf'); ctx.lineWidth = 3; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, ground); ctx.quadraticCurveTo(x + 4, (ground + top) / 2, x, top); ctx.stroke();
+  ctx.fillStyle = css('--leaf2');
+  const nl = Math.max(1, Math.round(leaves * Math.min(1, h / 18)));
+  for (let i = 0; i < nl; i++){
+    const yy = ground - (h * scale) * (0.35 + 0.6 * (i + 1) / (nl + 1)), s = i % 2 ? 1 : -1;
+    ctx.beginPath(); ctx.ellipse(x + s * 9, yy, 9, 4.5, s * -0.5, 0, 7); ctx.fill();
+  }
+  ctx.beginPath(); ctx.ellipse(x, top, 5, 3.5, 0, 0, 7); ctx.fill();
+}
+function drawTray(x0, w, list, label, frac, fert){
+  const ground = H - 48, scale = 6.2;
+  ctx.fillStyle = css('--soil'); rr(ctx, x0, ground, w, 22, 5); ctx.fill();
+  txt(ctx, label, x0 + w / 2, H - 10, { align: 'center', bold: true, size: 14 });
+  if (fert){ ctx.fillStyle = css('--accent2'); for (let i = 0; i < 14; i++) ctx.fillRect(x0 + 8 + i * (w - 16) / 14, ground + 4 + (i % 3) * 5, 3, 3); }
+  const n = list.length, gap = w / (n + 1);
+  list.forEach((p, i) => drawPlant(x0 + gap * (i + 1), ground, Math.max(0.6, p.final * frac), p.leaves, n > 10 ? scale * 0.98 : scale));
+}
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = css('--sky'); rr(ctx, 0, 0, W, H, 8); ctx.fill();
+  // height scale
+  const ground = H - 48, scale = 6.2;
+  ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
+  for (let cm = 0; cm <= 40; cm += 10){ const y = ground - cm * scale; ctx.beginPath(); ctx.moveTo(48, y); ctx.lineTo(W - 10, y); ctx.stroke(); txt(ctx, cm + ' cm', 44, y + 4, { align: 'right', size: 11, color: css('--muted') }); }
+  if (!plants){ txt(ctx, 'Two trays of bean seedlings will appear here.', W / 2, H / 2, { align: 'center', color: css('--muted'), size: 15 }); return; }
+  const frac = 1 / (1 + Math.exp(-(day - 10) / 3)) / (1 / (1 + Math.exp(-11 / 3)));
+  drawTray(60, 395, plants.ctrl, 'Control: no fertilizer', frac, false);
+  drawTray(485, 395, plants.trt, 'Treatment: fertilizer', frac, true);
+  $('day').textContent = Math.round(day);
+  const done = day >= 21;
+  $('mc').textContent = (mean(plants.ctrl) * frac).toFixed(1) + ' cm';
+  $('mt').textContent = (mean(plants.trt) * frac).toFixed(1) + ' cm';
+  $('md').textContent = done ? (mean(plants.trt) - mean(plants.ctrl)).toFixed(1) + ' cm' : '–';
+}
+function drawRuns(){
+  c2.clearRect(0, 0, W2, H2);
+  if (!runs.length){ txt(c2, 'Your results will be graphed here after each run.', W2 / 2, H2 / 2, { align: 'center', color: css('--muted'), size: 14 }); return; }
+  const y0 = H2 - 34, sc = 4.2, cw = W2 / 6;
+  c2.strokeStyle = css('--line');
+  for (let cm = 0; cm <= 40; cm += 10){ const y = y0 - cm * sc; c2.beginPath(); c2.moveTo(30, y); c2.lineTo(W2, y); c2.stroke(); txt(c2, cm, 24, y + 4, { align: 'right', size: 10, color: css('--muted') }); }
+  runs.forEach((r, i) => {
+    const x = 40 + i * cw;
+    [[r.ctrl, css('--muted'), 0], [r.trt, css('--accent'), 1]].forEach(([arr, col, k]) => {
+      const m = arr.reduce((a, b) => a + b, 0) / arr.length, bx = x + 12 + k * 52;
+      c2.fillStyle = col; c2.globalAlpha = .25; c2.fillRect(bx, y0 - m * sc, 40, m * sc); c2.globalAlpha = 1;
+      c2.fillRect(bx, y0 - m * sc - 1.5, 40, 3);
+      arr.forEach((v, j) => { c2.beginPath(); c2.arc(bx + 8 + (j * 7.3) % 26, y0 - v * sc, 3, 0, 7); c2.fill(); });
+    });
+    txt(c2, `Run ${i + 1}: n=${r.n}`, x + 58, y0 + 15, { align: 'center', size: 11 });
+    txt(c2, (r.d >= 0 ? '+' : '') + r.d.toFixed(1) + ' cm' + (r.confound ? ' ⚠' : ''), x + 58, y0 + 28, { align: 'center', size: 11, bold: true, color: r.confound ? css('--bad') : css('--text') });
+  });
+  if (revealed){ c2.setLineDash([6, 4]); c2.strokeStyle = css('--accent2'); c2.lineWidth = 2; const y = y0 - (BASE + TRUE_EFFECT) * sc; c2.beginPath(); c2.moveTo(30, y); c2.lineTo(W2, y); c2.stroke(); c2.setLineDash([]); c2.lineWidth = 1; txt(c2, 'true fertilizer mean', W2 - 6, y - 5, { align: 'right', size: 11, color: css('--accent2') }); }
+  txt(c2, 'grey = control   teal = fertilizer   ⚠ = uncontrolled variable', 34, 14, { size: 11, color: css('--muted') });
+}
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (running){ day += dt * 3.2; if (day >= 21){ day = 21; finish(); } }
+  draw(); requestAnimationFrame(loop);
+}
+drawRuns(); requestAnimationFrame(loop);
+})();
+</script>
+<!--SIM-NOTICE-->
+<style>
+.sim-notice{max-width:1180px;margin:28px auto 24px;padding:14px 18px 4px;border-top:1px solid rgba(127,127,127,.4);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;box-sizing:border-box}
+.sim-notice p{margin:4px 0 8px}
+.sim-notice a{color:inherit;text-decoration:underline;font-weight:600}
+.sim-notice .ai{font-weight:700}
+.sim-notice button{font:inherit;padding:6px 14px;min-height:36px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sim-notice button[aria-pressed="true"]{background:rgba(127,127,127,.18)}
+html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html *{scroll-behavior:auto!important}}
+</style>
+<footer class="sim-notice" role="contentinfo" aria-label="About this page">
+<p><span class="ai">AI-generated content.</span> This page was created with generative AI (Claude, by Anthropic) under the direction of Dr. Malachi Whitford, Clovis Community College. It is a simplified teaching model and may contain errors or simplifications, so check important facts against your course materials.</p>
+<p>&copy; 2026 Malachi Whitford. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>. You may share and adapt it for non-commercial purposes if you give credit and share your version under the same license.</p>
+<p><button type="button" id="simMotionToggle" aria-pressed="false">Pause all animation</button></p>
+</footer>
+<script>
+(function(){
+  var raw=window.requestAnimationFrame.bind(window),paused=false,queue=[],btn=document.getElementById('simMotionToggle');
+  window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raw(cb)};
+  function set(v){paused=v;document.documentElement.classList.toggle('sim-paused',v);btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'Resume animation':'Pause all animation';
+    if(!v){var q=queue;queue=[];q.forEach(function(cb){raw(cb)})}}
+  btn.addEventListener('click',function(){set(!paused)});
+})();
+</script>
+<!--/SIM-NOTICE-->
+<script>
+window.A11Y = {
+  img: [['#cv', 'Two trays of bean seedlings, a control tray without fertilizer and a treatment tray with fertilizer, growing over 21 days against a height scale in centimeters. The day, group means, and difference are shown below.'],
+        ['#cv2', 'Graph of results from each run: dots for individual plant heights and bars for the mean of the control and fertilizer groups, with the difference labeled under each run.']],
+  live: ['#status', '#hfb', '#vfb']
+};
+</script>
+<!-- ===== Accessibility layer (WCAG 2.1 AA). Page-specific settings are in window.A11Y above. ===== -->
+<style id="a11y-css">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible{outline:3px solid #1557b0!important;outline-offset:2px!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#8ab4f8!important}}
+</style>
+<script>
+(function(){
+  var C = window.A11Y || {};
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clean(s){ return String(s || '').replace(/\s+/g, ' ').replace(/[\s:]+$/, '').trim(); }
+  function matchCfg(map, el, dflt){
+    var out = dflt;
+    if (!map) return out;
+    Object.keys(map).forEach(function(sel){
+      if (el.matches(sel)){ var v = map[sel]; out = (typeof v === 'function') ? v(el, out) : v; }
+    });
+    return out;
+  }
+
+  /* Extra page CSS (contrast fixes, focus styles for custom widgets) */
+  if (C.css){ var st = document.createElement('style'); st.textContent = C.css; document.head.appendChild(st); }
+
+  /* Main landmark */
+  if (!document.querySelector('main,[role="main"]')){
+    var m = document.querySelector(C.main || '.wrap');
+    if (m) m.setAttribute('role', 'main');
+  }
+
+  /* Screen-reader announcer (polite). Only speaks after the user has interacted. */
+  var ann = document.createElement('div');
+  ann.className = 'sr-only'; ann.setAttribute('aria-live', 'polite'); ann.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(ann);
+  var lastAct = -1e9;
+  ['input', 'change', 'click', 'keydown'].forEach(function(e){
+    document.addEventListener(e, function(){ lastAct = performance.now(); }, true);
+  });
+  function say(t){ ann.textContent = ''; setTimeout(function(){ ann.textContent = t; }, 50); }
+  window.A11Y_say = say;
+
+  /* Accessible names and spoken values for sliders, dropdowns and text fields */
+  function labelFor(el){
+    if (el.labels && el.labels.length) return el.labels[0];
+    var p = el.previousElementSibling;
+    while (p){ if (p.tagName === 'LABEL') return p; p = p.previousElementSibling; }
+    return null;
+  }
+  $$('input[type="range"],select,input[type="number"],input[type="text"],input[type="search"],textarea').forEach(function(el){
+    var lab = labelFor(el);
+    var vals = lab ? $$('[id],.val', lab).filter(function(x){ return x !== el && !x.contains(el) && !el.contains(x) && x.tagName !== 'INPUT' && x.tagName !== 'SELECT'; }) : [];
+    var name = null;
+    if (lab){
+      var cl = lab.cloneNode(true);
+      $$('[id],.val,input,select,textarea', cl).forEach(function(x){ x.remove(); });
+      var t = clean(cl.textContent);
+      var associated = el.labels && el.labels.length;
+      if (t && (vals.length || !associated)) name = t;
+    }
+    if (!name && !lab && !el.getAttribute('aria-label') && el.placeholder) name = clean(el.placeholder.replace(/\(.*?\)|…|\.\.\./g, ''));
+    name = matchCfg(C.names, el, name);
+    if (name) el.setAttribute('aria-label', name);
+
+    if (el.type === 'range'){
+      var unit = matchCfg(C.units, el, '');
+      var upd = function(){
+        var t = vals.map(function(v){ return clean(v.textContent); }).filter(Boolean).join(' ');
+        if (!t) t = el.value;
+        if (unit && t.indexOf(unit.trim()) < 0) t += ' ' + unit;
+        if (t && t !== el.value) el.setAttribute('aria-valuetext', t); else el.removeAttribute('aria-valuetext');
+      };
+      vals.forEach(function(v){ new MutationObserver(upd).observe(v, {childList:true, characterData:true, subtree:true}); });
+      el.addEventListener('input', function(){ setTimeout(upd, 0); });
+      upd();
+    }
+  });
+
+  /* Tabs: proper tab roles, selected state, and arrow-key navigation */
+  $$('nav').forEach(function(nav){
+    var btns = $$('button[data-tab]', nav).filter(function(b){ return document.getElementById(b.dataset.tab); });
+    if (btns.length < 2) return;
+    var activeCls = btns.some(function(b){ return b.classList.contains('active'); }) ? 'active' : 'on';
+    nav.setAttribute('role', 'tablist');
+    if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', C.tabsLabel || 'Sections');
+    btns.forEach(function(b){
+      var p = document.getElementById(b.dataset.tab);
+      if (!b.id) b.id = 'tab-' + b.dataset.tab;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+    });
+    var sync = function(){
+      btns.forEach(function(x){ var on = x.classList.contains(activeCls); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    };
+    btns.forEach(function(x){ new MutationObserver(sync).observe(x, {attributes:true, attributeFilter:['class']}); });
+    nav.addEventListener('keydown', function(e){
+      var i = btns.indexOf(document.activeElement); if (i < 0) return;
+      var j = null, n = btns.length;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j !== null){ e.preventDefault(); btns[j].click(); btns[j].focus(); }
+    });
+    sync();
+  });
+
+  /* Toggle buttons: expose on/off state */
+  (C.pressed || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(b){
+      var s = function(){ b.setAttribute('aria-pressed', b.classList.contains(pair[1]) ? 'true' : 'false'); };
+      new MutationObserver(s).observe(b, {attributes:true, attributeFilter:['class']}); s();
+    });
+  });
+
+  /* Text alternatives for canvases and diagrams */
+  (C.img || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el, i){
+      var d = (typeof pair[1] === 'function') ? pair[1](el, i) : pair[1];
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', d);
+    });
+  });
+  (C.groups || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el){ el.setAttribute('role', 'group'); el.setAttribute('aria-label', pair[1]); });
+  });
+  (C.hidden || []).forEach(function(sel){ $$(sel).forEach(function(el){ el.setAttribute('aria-hidden', 'true'); }); });
+
+  /* Announce result text when it changes after the student does something */
+  var regions = [];
+  function txt(el){ return clean(el.innerText !== undefined ? el.innerText : el.textContent); }
+  (C.live || []).forEach(function(sel){ $$(sel).forEach(function(el){ regions.push({el:el, last:txt(el), dirty:false}); }); });
+  var timer = null, first = 0;
+  function flush(){
+    first = 0;
+    var parts = regions.filter(function(r){ return r.dirty && r.el.offsetParent !== null && r.last; }).map(function(r){ return r.last; });
+    regions.forEach(function(r){ r.dirty = false; });
+    if (parts.length) say(parts.join('. '));
+  }
+  function check(){
+    var changed = false;
+    regions.forEach(function(r){ var t = txt(r.el); if (t !== r.last){ r.last = t; r.dirty = true; changed = true; } });
+    if (!changed) return;
+    var now = performance.now();
+    if (now - lastAct > 12000){ regions.forEach(function(r){ r.dirty = false; }); return; }
+    if (!first) first = now;
+    clearTimeout(timer);
+    timer = setTimeout(flush, Math.max(0, Math.min(900, 4000 - (now - first))));
+  }
+  regions.forEach(function(r){ new MutationObserver(check).observe(r.el, {childList:true, characterData:true, subtree:true}); });
+})();
+</script>
+<script src="../mobile.js"></script>
+<script src="../mobile.js"></script>
+</body>
+</html>

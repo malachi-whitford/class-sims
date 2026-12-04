@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>California Rain Shadow</title>
+<style>
+:root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
+--hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto}
+.back{margin:0 0 6px;font-size:.85rem}.back a{color:var(--accent)}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 8px}
+p.sub{margin:0 0 14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+canvas{width:100%;max-width:100%;display:block;border-radius:8px;touch-action:manipulation}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.9rem;padding:8px 13px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0b1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{color:#0b1512}}
+button.on,button.active{background:var(--soft);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;text-align:center}
+.read div{background:var(--bg);border-radius:8px;padding:8px;font-size:.85rem;color:var(--muted)}
+.read b{display:block;font-size:1.15rem;color:var(--text)}
+.status{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--accent);min-height:2.6em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+table.data{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:8px}
+table.data th,table.data td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.data th{background:var(--soft)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.panel[hidden]{display:none}
+
+.ctrls{display:grid;grid-template-columns:1fr;gap:4px}
+</style>
+<!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../../#plants">&larr; Plant Science simulations</a></p>
+<h1>California Rain Shadow</h1>
+<p class="sub">Send a parcel of moist Pacific air east across California. It cools as it climbs, drops its water on the windward slopes, then warms and dries as it sinks into the Owens Valley. Change the air and the mountains to see how plant communities follow.</p>
+<div class="card">
+  <div class="ctrls">
+    <div class="row"><label for="t0">Ocean air temperature <span class="read" id="t0R"></span></label><input type="range" id="t0" min="5" max="25" value="14"></div>
+    <div class="row"><label for="rh">Ocean air humidity <span class="read" id="rhR"></span></label><input type="range" id="rh" min="40" max="100" value="88"></div>
+    <div class="row"><label for="sh">Sierra Nevada crest height <span class="read" id="shR"></span></label><input type="range" id="sh" min="1000" max="4400" step="100" value="4000"></div>
+  </div>
+  <canvas id="cv"></canvas>
+  <div class="btns"><button class="primary" id="go">Send an air parcel</button><label class="small" style="justify-content:flex-start;gap:8px"><input type="checkbox" id="veg" checked> Show plant communities</label></div>
+  <table class="data" id="tab"></table>
+  <div class="status" id="msg"></div>
+  <p class="note">Rates used: unsaturated air cools 10 °C per km of rising and warms 10 °C per km of sinking; saturated (cloudy) air cools only about 6 °C per km because condensation releases heat. Real rainfall for comparison: Fresno ≈ 11 in/yr, Yosemite Valley ≈ 37 in/yr, Bishop ≈ 5 in/yr.</p>
+</div>
+</div>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function setupCanvas(cv, W, H){
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c;
+}
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, o){ o = o || {}; c.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px system-ui,Arial,sans-serif'; c.fillStyle = o.color || css('--text'); c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); }
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r){ r = r || Math.random; let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+const W = 900, H = 490, ctx = setupCanvas($('cv'), W, H);
+const Y0 = 330, ZMAX = 5000, zy = z => Y0 - z / ZMAX * 290;
+let prof = [], par = [], px = -1, anim = false;
+function elev(x){
+  const sh = +$('sh').value, g = (c, w, h) => h * Math.exp(-(((x - c) / w) ** 2));
+  if (x < 60) return 0;
+  let z = g(150, 45, 1100) + 90;                // Coast Ranges
+  if (x > 480 && x <= 700) z = Math.max(z, 90 + (sh - 90) * Math.pow((x - 480) / 220, 1.6)); // gentle west slope
+  if (x > 700) z = Math.max(z, 1250 + (sh - 1250) * Math.exp(-(((x - 700) / 38) ** 2)));     // steep east escarpment
+  if (x > 820) z = Math.max(z, 1250 + g(890, 40, 1600));                                   // White Mountains edge
+  return Math.min(z, 4500);
+}
+const rhOf = (T, Td) => 100 * Math.exp(17.62 * Td / (243.12 + Td) - 17.62 * T / (243.12 + T));
+const tdOf = (T, rh) => { const a = Math.log(rh / 100) + 17.62 * T / (243.12 + T); return 243.12 * a / (17.62 - a); };
+function compute(){
+  prof = []; for (let x = 0; x <= W; x++) prof.push(elev(x));
+  let T = +$('t0').value, Td = tdOf(T, +$('rh').value); par = [];
+  for (let x = 0; x <= W; x++){
+    const dz = x ? prof[x] - prof[x - 1] : 0; let rain = 0;
+    if (dz > 0){
+      const sat = T - Td < .05;
+      if (!sat){ T -= 10 * dz / 1000; Td -= 1.8 * dz / 1000; if (T <= Td){ const m = (Td + T) / 2; T = Td = m; } }
+      else { T -= 6 * dz / 1000; rain = (Td - T) * 1; Td = T; }
+    } else if (dz < 0){ T += 10 * -dz / 1000; Td = Math.min(T, Td + 1.8 * -dz / 1000); }
+    par.push({ T, Td, rain, sat: T - Td < .05, rh: Math.min(100, rhOf(T, Td)) });
+  }
+  // smooth rain into a precipitation curve, plus a little coastal fog drip
+  const raw = par.map(p => p.rain), sm = raw.map((_, i) => { let s = 0; for (let k = -25; k <= 25; k++) s += raw[clamp(i + k, 0, W)] || 0; return s / 51; });
+  par.forEach((p, i) => p.p = sm[i] * 60);
+}
+const PLACES = [['Coast', 70], ['Coast Ranges', 150], ['Fresno (Central Valley)', 380], ['Sierra foothills', 560], ['Sierra crest', 0], ['Bishop (Owens Valley)', 805]];
+function crestX(){ let b = 480; for (let x = 480; x < 820; x++) if (prof[x] > prof[b]) b = x; return b; }
+function zone(x){ const z = prof[x], p = par[x].p;
+  if (x < 60) return null;
+  if (x < 210) return p > 2 || x < 110 ? ['Redwood and coastal forest', '#2f6b3a'] : ['Coastal scrub and oak', '#8aa05a'];
+  if (z < 300) return p > 6 ? ['Valley oak woodland', '#7c9a4a'] : ['Grassland and farmland', '#d8c56a'];
+  if (x < crestX() + 1){ if (z < 1200) return ['Blue oak and foothill woodland', '#a3a55a']; if (z < 2700) return p > 4 ? ['Mixed conifer forest', '#2f6b3a'] : ['Open pine forest', '#5c8a4a']; return ['Subalpine and alpine', '#9aa8a0']; }
+  return p > 6 ? ['Pinyon-juniper woodland', '#7d8f5a'] : ['Sagebrush desert (Great Basin)', '#c2b48a'];
+}
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = css('--sky'); ctx.globalAlpha = .4; ctx.fillRect(0, 0, W, Y0); ctx.globalAlpha = 1;
+  // ocean
+  ctx.fillStyle = '#3b82f6'; ctx.globalAlpha = .55; ctx.fillRect(0, Y0 - 4, 62, 8); ctx.globalAlpha = 1;
+  // terrain with vegetation colors
+  for (let x = 0; x < W; x++){ const z = zone(x); ctx.fillStyle = $('veg').checked && z ? z[1] : '#a0855b'; ctx.fillRect(x, zy(prof[x]), 1.2, Y0 - zy(prof[x]) + 2); }
+  ctx.strokeStyle = '#5b4632'; ctx.lineWidth = 2; ctx.beginPath(); prof.forEach((z, x) => x ? ctx.lineTo(x, zy(z)) : ctx.moveTo(x, zy(z))); ctx.stroke();
+  // elevation axis
+  for (let z = 0; z <= 4000; z += 1000){ txt(ctx, z ? z + ' m' : 'sea level', W - 6, zy(z) - 3, { size: 10, align: 'right', color: css('--muted') }); }
+  // precipitation bars
+  txt(ctx, 'Precipitation ↓', 8, Y0 + 26, { size: 12, bold: true });
+  const mx = Math.max(8, ...par.map(p => p.p));
+  ctx.fillStyle = '#3b82f6'; par.forEach((p, x) => { const h = p.p / mx * 45; if (x % 2 === 0) ctx.fillRect(x, Y0 + 34, 2, h); });
+  // place labels
+  const cX = crestX();
+  PLACES.forEach(([n, x]) => { x = x || cX; ctx.fillStyle = css('--text'); ctx.beginPath(); ctx.arc(x, zy(prof[x]), 3, 0, 7); ctx.fill(); txt(ctx, n, x, zy(prof[x]) - 10, { align: n.startsWith('Bishop') ? 'right' : 'center', size: 11, bold: true }); });
+  txt(ctx, 'WEST  ← Pacific', 8, 18, { size: 12, color: css('--muted') }); txt(ctx, 'EAST →', W - 8, 18, { align: 'right', size: 12, color: css('--muted') });
+  // vegetation legend (only zones present)
+  if ($('veg').checked){ const seen = []; for (let x = 60; x < W; x += 4){ const z = zone(x); if (z && !seen.find(s => s[0] === z[0])) seen.push(z); }
+    seen.forEach((z, i) => { const lx = 10 + (i % 3) * 300, ly = 428 + Math.floor(i / 3) * 18; ctx.fillStyle = z[1]; ctx.fillRect(lx, ly - 9, 12, 10); txt(ctx, z[0], lx + 16, ly, { size: 11 }); }); }
+  // parcel
+  if (px >= 0){ const x = Math.min(W, Math.floor(px)), p = par[x], y = zy(prof[x]) - 40;
+    if (p.sat){ ctx.fillStyle = '#f1f5f9'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; [[-16, 4, 14], [0, -4, 18], [16, 4, 14]].forEach(([dx, dy, r]) => { ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, 7); ctx.fill(); ctx.stroke(); }); ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2; for (let k = -2; k <= 2; k++){ const yy = y + 22 + ((performance.now() / 8 + k * 13) % 26); ctx.beginPath(); ctx.moveTo(x + k * 8, yy); ctx.lineTo(x + k * 8 - 2, yy + 6); ctx.stroke(); } }
+    else { ctx.fillStyle = 'rgba(148,163,184,.25)'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 16, 0, 7); ctx.fill(); ctx.stroke(); }
+    const bx = clamp(x + 26, 10, W - 150), by = clamp(y - 52, 24, 260);
+    ctx.fillStyle = css('--card'); ctx.strokeStyle = css('--line'); rr(ctx, bx, by, 140, 40, 6); ctx.fill(); ctx.stroke();
+    txt(ctx, `Air ${p.T.toFixed(1)} °C`, bx + 8, by + 16, { size: 12, bold: true }); txt(ctx, `Humidity ${p.rh.toFixed(0)}%${p.sat ? ' (cloud)' : ''}`, bx + 8, by + 32, { size: 12 }); }
+}
+function table(){
+  const cX = crestX(), pts = [['Ocean', 0], ['Fresno', 380], ['Sierra crest', cX], ['Bishop', 805]];
+  $('tab').innerHTML = '<tr><th>Place</th><th>Elevation</th><th>Air temperature</th><th>Relative humidity</th><th>Precipitation (relative)</th></tr>' + pts.map(([n, x]) => { const p = par[x]; return `<tr><td>${n}</td><td>${Math.round(prof[x])} m</td><td>${p.T.toFixed(1)} °C</td><td>${p.rh.toFixed(0)}%</td><td>${'●'.repeat(Math.round(clamp(p.p / Math.max(8, ...par.map(q => q.p)) * 5, 0, 5))) || '–'}</td></tr>`; }).join('');
+  const T0 = par[0].T, Tb = par[805].T, crest = par[cX], wet = par.slice(480, cX).reduce((a, p) => a + p.p, 0), dry = par.slice(cX, 860).reduce((a, p) => a + p.p, 0);
+  let m = `The air left the ocean at ${T0.toFixed(0)} °C and reached Bishop at <b>${Tb.toFixed(0)} °C</b> with only <b>${par[805].rh.toFixed(0)}% humidity</b>. `;
+  if (crest.sat || wet > 0) m += 'It dropped most of its water on the western slope of the Sierra, so the east side sits in a <b>rain shadow</b>: warmer, drier air sinking into the Owens Valley, where sagebrush desert replaces forest. ';
+  else m += 'The air never cooled enough to form clouds, so there is almost no rain anywhere. ';
+  if (+$('sh').value < 2000) m += 'With low mountains, the air keeps more moisture, so the rain shadow is weaker.';
+  $('msg').innerHTML = m;
+}
+function update(){ $('t0R').textContent = $('t0').value + ' °C'; $('rhR').textContent = $('rh').value + '%'; $('shR').textContent = (+$('sh').value).toLocaleString() + ' m'; compute(); table(); draw(); }
+['t0', 'rh', 'sh'].forEach(id => $(id).oninput = () => { px = -1; anim = false; update(); });
+$('veg').onchange = draw;
+$('go').onclick = () => { px = 0; anim = true; };
+let last = performance.now();
+function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; if (anim){ px += dt * 130; if (px >= W - 10){ px = W - 10; anim = false; } draw(); } requestAnimationFrame(loop); }
+update(); requestAnimationFrame(loop);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+})();
+</script>
+<!--SIM-NOTICE-->
+<style>
+.sim-notice{max-width:1180px;margin:28px auto 24px;padding:14px 18px 4px;border-top:1px solid rgba(127,127,127,.4);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;box-sizing:border-box}
+.sim-notice p{margin:4px 0 8px}
+.sim-notice a{color:inherit;text-decoration:underline;font-weight:600}
+.sim-notice .ai{font-weight:700}
+.sim-notice button{font:inherit;padding:6px 14px;min-height:36px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sim-notice button[aria-pressed="true"]{background:rgba(127,127,127,.18)}
+html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html *{scroll-behavior:auto!important}}
+</style>
+<footer class="sim-notice" role="contentinfo" aria-label="About this page">
+<p><span class="ai">AI-generated content.</span> This page was created with generative AI (Claude, by Anthropic) under the direction of Dr. Malachi Whitford, Clovis Community College. It is a simplified teaching model and may contain errors or simplifications, so check important facts against your course materials.</p>
+<p>&copy; 2026 Malachi Whitford. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>. You may share and adapt it for non-commercial purposes if you give credit and share your version under the same license.</p>
+<p><button type="button" id="simMotionToggle" aria-pressed="false">Pause all animation</button></p>
+</footer>
+<script>
+(function(){
+  var raw=window.requestAnimationFrame.bind(window),paused=false,queue=[],btn=document.getElementById('simMotionToggle');
+  window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raw(cb)};
+  function set(v){paused=v;document.documentElement.classList.toggle('sim-paused',v);btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'Resume animation':'Pause all animation';
+    if(!v){var q=queue;queue=[];q.forEach(function(cb){raw(cb)})}}
+  btn.addEventListener('click',function(){set(!paused)});
+})();
+</script>
+<!--/SIM-NOTICE-->
+<script>
+window.A11Y = {
+  img: [['#cv', 'West-to-east profile of California from the Pacific Ocean over the Coast Ranges, the flat Central Valley at Fresno, the gradual western slope of the Sierra Nevada up to the crest, and the steep drop to Bishop in the Owens Valley. The land is colored by plant community. Blue bars below show precipitation, highest on the western Sierra slope and near zero east of the crest. An animated air parcel shows its temperature and humidity. The table below lists the values at key places.']],
+  live: ['#msg']
+};
+</script>
+<!-- ===== Accessibility layer (WCAG 2.1 AA). Page-specific settings are in window.A11Y above. ===== -->
+<style id="a11y-css">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible{outline:3px solid #1557b0!important;outline-offset:2px!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#8ab4f8!important}}
+</style>
+<script>
+(function(){
+  var C = window.A11Y || {};
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clean(s){ return String(s || '').replace(/\s+/g, ' ').replace(/[\s:]+$/, '').trim(); }
+  function matchCfg(map, el, dflt){
+    var out = dflt;
+    if (!map) return out;
+    Object.keys(map).forEach(function(sel){
+      if (el.matches(sel)){ var v = map[sel]; out = (typeof v === 'function') ? v(el, out) : v; }
+    });
+    return out;
+  }
+
+  /* Extra page CSS (contrast fixes, focus styles for custom widgets) */
+  if (C.css){ var st = document.createElement('style'); st.textContent = C.css; document.head.appendChild(st); }
+
+  /* Main landmark */
+  if (!document.querySelector('main,[role="main"]')){
+    var m = document.querySelector(C.main || '.wrap');
+    if (m) m.setAttribute('role', 'main');
+  }
+
+  /* Screen-reader announcer (polite). Only speaks after the user has interacted. */
+  var ann = document.createElement('div');
+  ann.className = 'sr-only'; ann.setAttribute('aria-live', 'polite'); ann.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(ann);
+  var lastAct = -1e9;
+  ['input', 'change', 'click', 'keydown'].forEach(function(e){
+    document.addEventListener(e, function(){ lastAct = performance.now(); }, true);
+  });
+  function say(t){ ann.textContent = ''; setTimeout(function(){ ann.textContent = t; }, 50); }
+  window.A11Y_say = say;
+
+  /* Accessible names and spoken values for sliders, dropdowns and text fields */
+  function labelFor(el){
+    if (el.labels && el.labels.length) return el.labels[0];
+    var p = el.previousElementSibling;
+    while (p){ if (p.tagName === 'LABEL') return p; p = p.previousElementSibling; }
+    return null;
+  }
+  $$('input[type="range"],select,input[type="number"],input[type="text"],input[type="search"],textarea').forEach(function(el){
+    var lab = labelFor(el);
+    var vals = lab ? $$('[id],.val', lab).filter(function(x){ return x !== el && !x.contains(el) && !el.contains(x) && x.tagName !== 'INPUT' && x.tagName !== 'SELECT'; }) : [];
+    var name = null;
+    if (lab){
+      var cl = lab.cloneNode(true);
+      $$('[id],.val,input,select,textarea', cl).forEach(function(x){ x.remove(); });
+      var t = clean(cl.textContent);
+      var associated = el.labels && el.labels.length;
+      if (t && (vals.length || !associated)) name = t;
+    }
+    if (!name && !lab && !el.getAttribute('aria-label') && el.placeholder) name = clean(el.placeholder.replace(/\(.*?\)|…|\.\.\./g, ''));
+    name = matchCfg(C.names, el, name);
+    if (name) el.setAttribute('aria-label', name);
+
+    if (el.type === 'range'){
+      var unit = matchCfg(C.units, el, '');
+      var upd = function(){
+        var t = vals.map(function(v){ return clean(v.textContent); }).filter(Boolean).join(' ');
+        if (!t) t = el.value;
+        if (unit && t.indexOf(unit.trim()) < 0) t += ' ' + unit;
+        if (t && t !== el.value) el.setAttribute('aria-valuetext', t); else el.removeAttribute('aria-valuetext');
+      };
+      vals.forEach(function(v){ new MutationObserver(upd).observe(v, {childList:true, characterData:true, subtree:true}); });
+      el.addEventListener('input', function(){ setTimeout(upd, 0); });
+      upd();
+    }
+  });
+
+  /* Tabs: proper tab roles, selected state, and arrow-key navigation */
+  $$('nav').forEach(function(nav){
+    var btns = $$('button[data-tab]', nav).filter(function(b){ return document.getElementById(b.dataset.tab); });
+    if (btns.length < 2) return;
+    var activeCls = btns.some(function(b){ return b.classList.contains('active'); }) ? 'active' : 'on';
+    nav.setAttribute('role', 'tablist');
+    if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', C.tabsLabel || 'Sections');
+    btns.forEach(function(b){
+      var p = document.getElementById(b.dataset.tab);
+      if (!b.id) b.id = 'tab-' + b.dataset.tab;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+    });
+    var sync = function(){
+      btns.forEach(function(x){ var on = x.classList.contains(activeCls); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    };
+    btns.forEach(function(x){ new MutationObserver(sync).observe(x, {attributes:true, attributeFilter:['class']}); });
+    nav.addEventListener('keydown', function(e){
+      var i = btns.indexOf(document.activeElement); if (i < 0) return;
+      var j = null, n = btns.length;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j !== null){ e.preventDefault(); btns[j].click(); btns[j].focus(); }
+    });
+    sync();
+  });
+
+  /* Toggle buttons: expose on/off state */
+  (C.pressed || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(b){
+      var s = function(){ b.setAttribute('aria-pressed', b.classList.contains(pair[1]) ? 'true' : 'false'); };
+      new MutationObserver(s).observe(b, {attributes:true, attributeFilter:['class']}); s();
+    });
+  });
+
+  /* Text alternatives for canvases and diagrams */
+  (C.img || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el, i){
+      var d = (typeof pair[1] === 'function') ? pair[1](el, i) : pair[1];
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', d);
+    });
+  });
+  (C.groups || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el){ el.setAttribute('role', 'group'); el.setAttribute('aria-label', pair[1]); });
+  });
+  (C.hidden || []).forEach(function(sel){ $$(sel).forEach(function(el){ el.setAttribute('aria-hidden', 'true'); }); });
+
+  /* Announce result text when it changes after the student does something */
+  var regions = [];
+  function txt(el){ return clean(el.innerText !== undefined ? el.innerText : el.textContent); }
+  (C.live || []).forEach(function(sel){ $$(sel).forEach(function(el){ regions.push({el:el, last:txt(el), dirty:false}); }); });
+  var timer = null, first = 0;
+  function flush(){
+    first = 0;
+    var parts = regions.filter(function(r){ return r.dirty && r.el.offsetParent !== null && r.last; }).map(function(r){ return r.last; });
+    regions.forEach(function(r){ r.dirty = false; });
+    if (parts.length) say(parts.join('. '));
+  }
+  function check(){
+    var changed = false;
+    regions.forEach(function(r){ var t = txt(r.el); if (t !== r.last){ r.last = t; r.dirty = true; changed = true; } });
+    if (!changed) return;
+    var now = performance.now();
+    if (now - lastAct > 12000){ regions.forEach(function(r){ r.dirty = false; }); return; }
+    if (!first) first = now;
+    clearTimeout(timer);
+    timer = setTimeout(flush, Math.max(0, Math.min(900, 4000 - (now - first))));
+  }
+  regions.forEach(function(r){ new MutationObserver(check).observe(r.el, {childList:true, characterData:true, subtree:true}); });
+})();
+</script>
+<script src="../mobile.js"></script>
+<script src="../mobile.js"></script>
+</body>
+</html>
