@@ -62,20 +62,38 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .stepbox h3{margin:0 0 6px;font-size:1rem}
 .stepbox.locked{opacity:.45;pointer-events:none}
 
-.phasebar{display:flex;gap:4px;margin:6px 0 10px;flex-wrap:wrap}
-.phasebar button{flex:1 1 90px;font-size:.82rem;padding:6px 4px}
-.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.pick button{flex:1 1 110px}
-.fb{min-height:1.4em;margin-top:8px}
 .cellgrid{display:grid;grid-template-columns:3fr 2fr;gap:14px}
 @media(max-width:820px){.cellgrid{grid-template-columns:1fr}}
 .olist{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .olist button{font-size:.78rem;padding:4px 8px;min-height:30px}
 #oName{margin:0 0 6px}
-.idbtns{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.idbtns button{flex:1 1 130px;font-size:.85rem}
+.idbtns,.pick{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.idbtns button,.pick button{flex:1 1 120px;font-size:.88rem}
 .radios{display:flex;flex-wrap:wrap;gap:4px 18px}
 .radios label{justify-content:flex-start;gap:6px}
+.photo{position:relative;line-height:0;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.photo img{width:100%;height:auto;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#fff;border:3px solid #0f766e;color:#0f766e;font-weight:800;font-size:.78rem;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pin.sel{background:#f59e0b;border-color:#b45309;color:#fff}
+.idmode .pin span{visibility:hidden}
+.idmode .pin{opacity:.35}
+.pin.tgt{opacity:1;background:#f59e0b;border-color:#b45309;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.35)}}
+.plab{display:none;position:absolute;transform:translate(18px,-50%);background:rgba(255,255,255,.9);color:#111;font:700 12px/1.2 system-ui,sans-serif;padding:2px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.showlab:not(.idmode) .plab{display:block}
+.whole{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.whole .mini{position:relative;line-height:0}
+.whole .mini img{width:100%;border-radius:6px}
+.whole .mini i{position:absolute;border:2px solid #f59e0b;left:27.2%;top:2.8%;width:25.2%;height:35.8%}
+.ring{position:absolute;width:5.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.ring.cur{border:3px solid #f97316;box-shadow:0 0 0 2px #fff;animation:pulse 1s infinite}
+.ring.done{border:2px solid rgba(21,128,61,.85)}
+.ans{display:none;position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.9);color:#111;font:700 11px/1 system-ui,sans-serif;padding:2px 3px;border-radius:3px;pointer-events:none}
+.answers .ans{display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.gcard{padding:6px;text-align:center;font-size:.85rem}
+.gcard .crop{width:100%;aspect-ratio:1;border-radius:6px;background-image:url(img/onion-root-tip.jpg);background-repeat:no-repeat;margin-bottom:4px}
+.credit{font-size:.78rem;color:var(--muted);margin-top:6px}
 </style>
 <!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
 </head>
@@ -83,11 +101,11 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 <div class="wrap">
 <p class="back"><a href="../../#plants">&larr; Plant Science simulations</a></p>
 <h1>Plant Cells: Organelles, Cell Types, and Mitosis</h1>
-<p class="sub">Explore the organelles inside a plant cell, identify the specialized cell types in stems, leaves, and roots, and watch a cell divide by mitosis.</p>
+<p class="sub">Explore the organelles inside a plant cell, identify tissues in a real stem cross section, and classify dividing cells in a real onion root tip.</p>
 <nav class="tabs" aria-label="Activity">
   <button class="tab active" data-tab="t1">1. Inside a plant cell</button>
-  <button class="tab" data-tab="t2">2. Cell types</button>
-  <button class="tab" data-tab="t3">3. Mitosis</button>
+  <button class="tab" data-tab="t2">2. Cell types in a real stem</button>
+  <button class="tab" data-tab="t3">3. Mitosis in a real root tip</button>
 </nav>
 <section id="t1" class="panel">
   <div class="card">
@@ -108,48 +126,41 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 </section>
 <section id="t2" class="panel" hidden>
   <div class="card">
-    <div class="btns" style="margin-top:0" id="views"></div>
-    <div class="radios" style="margin-top:8px"><label><input type="radio" name="tmode" value="explore" checked> Explore: click a cell</label><label><input type="radio" name="tmode" value="id"> Identify: name the outlined cell</label><label><input type="checkbox" id="tlabels" checked> Show tissue labels</label></div>
+    <div class="whole"><div class="mini"><img src="img/stem-whole.jpg" alt="Whole stem cross section"><i></i></div><p class="small" style="margin:0">A stained cross section of a young eudicot stem. The orange box shows the zoomed area below: from the outside in, the epidermis, the cortex, a ring of vascular bundles, and the pith in the center. The red stain marks lignin, found in sclerenchyma and xylem walls.</p></div>
+    <div class="radios"><label><input type="radio" name="tmode" value="explore" checked> Explore: click a pin</label><label><input type="radio" name="tmode" value="id"> Identify: name the flashing pin</label><label><input type="checkbox" id="tlabels"> Show labels</label></div>
     <div class="cellgrid" style="margin-top:8px">
-      <div><canvas id="cvT"></canvas></div>
+      <div class="photo" id="stemBox"><img src="img/stem-detail.jpg" alt="Zoomed micrograph of the outer stem showing epidermis, collenchyma, cortex, red fiber caps over two vascular bundles, phloem, xylem vessels, and large pith cells."></div>
       <div>
         <div id="idBox" hidden><div class="status" id="idMsg" style="margin-top:0"></div><div class="idbtns" id="idBtns"></div></div>
         <div id="tInfo"></div>
       </div>
     </div>
-    <p class="note">Structure matches function: thick lignified walls for support, hollow tubes for water, kidney-shaped guard cells for opening a pore, small dividing cells for growth.</p>
+    <p class="note">Every cell in the onion root tip photo (tab 3) is a <b>meristematic cell</b>: small, packed tightly, with a large nucleus, and dividing often.</p>
   </div>
 </section>
 <section id="t3" class="panel" hidden>
-<nav class="tabs" aria-label="Activity">
-  <button data-tab="pw" class="stab active">1. Watch mitosis</button>
-  <button data-tab="pc" class="stab">2. Count a root tip</button>
-</nav>
-<section id="pw" class="spanel">
   <div class="card">
-    <div class="phasebar" id="phasebar"></div>
-    <canvas id="cv"></canvas>
-    <div class="btns"><button id="back">&larr; Back</button><button class="primary" id="next">Next phase &rarr;</button><button id="play">Play slowly</button></div>
-    <div class="status" id="pdesc"></div>
-    <div class="legend"><span><i class="sw" style="background:#2563eb"></i>Chromosomes from one parent</span><span><i class="sw" style="background:#dc2626"></i>Matching chromosomes from the other parent</span><span>Each X is one chromosome made of two identical sister chromatids.</span></div>
+    <h2>The phases, in real cells</h2>
+    <p class="small">Each picture is a real cell cut from the onion root tip photo below. Click a phase to read what is happening.</p>
+    <div class="gal" id="gal"></div>
+    <div class="status" id="galText"></div>
   </div>
-</section>
-<section id="pc" class="spanel" hidden>
   <div class="card">
-    <p class="small">This is a squashed, stained onion root tip. The outlined cell is the one to identify. Choose its phase. Your counts estimate how long each phase lasts, because the more time a cell spends in a phase, the more cells you catch in it.</p>
-    <canvas id="cv2"></canvas>
+    <h2>Classify every cell in a root tip</h2>
+    <p class="small">The orange circle marks the next cell. Choose its phase. The more time cells spend in a phase, the more cells you catch in it, so your counts estimate how long each phase lasts (one full cycle takes about 24 hours in onion root tips).</p>
+    <div class="photo" id="onionBox"><img src="img/onion-root-tip.jpg" alt="Squashed, stained onion root tip with many cells in interphase and in every phase of mitosis."></div>
     <div class="pick" id="pick"></div>
-    <div class="fb" id="fb"></div>
+    <div class="status" id="fb"></div>
     <table class="data" id="tally"></table>
-    <div class="btns"><button id="newField">New root tip</button></div>
-    <p class="note">Time in phase ≈ (cells in phase ÷ total cells) × 24 hours, assuming one full cell cycle takes about 24 hours in onion root tips.</p>
+    <div class="btns"><button id="newRun">Start over</button><label class="small" style="justify-content:flex-start;gap:6px"><input type="checkbox" id="showAns"> Show answer key on the photo</label></div>
+    <p class="note">This photo was chosen because it shows many dividing cells. In a typical onion root tip, about 80 to 90 percent of cells are in interphase.</p>
   </div>
-</section>
-<div class="card">
-  <h2>Put the events in order <span class="score" id="pmatS"></span></h2>
-  <p class="small">Mitosis is <b>PMAT</b>: prophase, metaphase, anaphase, telophase, followed by cytokinesis. Sort each event into the phase where it happens.</p>
-  <div id="pmat"></div>
-</div>
+  <div class="card">
+    <h2>Put the events in order <span class="score" id="pmatS"></span></h2>
+    <p class="small">Mitosis is <b>PMAT</b>: prophase, metaphase, anaphase, telophase, followed by cytokinesis. Sort each event into the phase where it happens.</p>
+    <div id="pmat"></div>
+  </div>
+  <p class="credit">Onion root tip photo: Berkshire Community College Bioscience Image Library, CC0, via Wikimedia Commons. Stem cross section photo provided by the instructor.</p>
 </section>
 </div>
 <script>
@@ -322,255 +333,91 @@ setType('leaf'); show(null);
 window.cellRedraw = draw;
 })();
 
-/* ======================= TAB 2: cell types ======================= */
+/* ======================= TAB 2: cell types on a real stem ======================= */
 (() => {
 const CT = {
-  par: ['Parenchyma', 'Thin-walled, versatile, living cells.', 'Photosynthesis, storage, healing, and regeneration.', 'Throughout the plant: leaves, stems, roots, and fruits.', 'Thin walls and a large vacuole.'],
-  col: ['Collenchyma', 'Living cells with unevenly thickened, flexible walls.', 'Support that still allows growth (think celery strings).', 'Just beneath the epidermis in young stems and leaves.', 'Walls thickened at the corners.'],
-  scl: ['Sclerenchyma', 'Very thick, lignified walls; dead at maturity.', 'Rigid structural support and protection.', 'Stems, roots, and seed coats; often capping vascular bundles as fibers.', 'Small cells with very thick walls and a tiny or empty center.'],
-  xyl: ['Xylem (vessel elements and tracheids)', 'Hollow tubes with thick, lignified walls; dead at maturity.', 'Carry water and dissolved minerals up from the roots.', 'In the vascular tissue throughout the plant.', 'Large, empty, round cells with thick walls.'],
-  phl: ['Phloem (sieve tubes and companion cells)', 'Living sieve-tube elements joined end to end by sieve plates, each with a small companion cell.', 'Carry sugars and other products of photosynthesis.', 'In the vascular tissue, toward the outside of the xylem.', 'Medium cells with no nucleus, next to small, dense companion cells.'],
-  pav: ['Pavement cells', 'Ordinary epidermal cells, often irregular in shape.', 'Protect against water loss, pathogens, and damage.', 'The outer surface of leaves, stems, and other above-ground parts.', 'Jigsaw-puzzle shapes in surface view; a flat outer layer in cross section.'],
-  grd: ['Guard cells', 'Paired, kidney-shaped epidermal cells with chloroplasts.', 'Open and close the stoma to control gas exchange and water loss.', 'In the epidermis of leaves and stems.', 'Two bean-shaped cells around a pore.'],
-  tri: ['Trichomes', 'Hair-like outgrowths of the epidermis.', 'Protect against herbivores and water loss; some secrete oils or sticky substances.', 'On the surface of leaves and stems.', 'Hairs sticking out from the surface.'],
-  mer: ['Meristematic cells', 'Small, undifferentiated cells that divide often.', 'Produce new cells for growth.', 'Root tips, shoot tips, and the cambium.', 'Small, tightly packed cells with large nuclei and no big vacuole.'],
-  end: ['Endodermal cells', 'Cells with a Casparian strip (a waxy band) in their walls.', 'Control which water and minerals enter the vascular tissue.', 'The innermost layer of the root cortex, around the vascular cylinder.', 'A single tight ring of cells with a band on their walls.'],
-  oth: ['', '', '', '', '']};
-const VIEWS = { stem: 'Stem cross section', leaf: 'Leaf surface (epidermis peel)', root: 'Root cross section', tip: 'Root tip (lengthwise)' };
-const W = 700, H = 460, ctx = setupCanvas($('cvT'), W, H);
-let view = 'stem', cells = [], sel = -1, mode = 'explore', target = -1, got = 0, asked = 0;
-const R = mulberry(9);
-const rectP = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
-const ellP = (cx, cy, rx, ry, n) => { const p = []; for (let i = 0; i < (n || 18); i++){ const a = i / (n || 18) * 6.283; p.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return p; };
-const jit = (p, j, r) => p.map(([x, y]) => [x + (r() - .5) * j, y + (r() - .5) * j]);
-function build(v){
-  const r = mulberry({ stem: 3, leaf: 5, root: 7, tip: 11 }[v]), C = [];
-  const add = (type, pts, extra) => C.push({ type, pts, ...(extra || {}) });
-  if (v === 'stem'){
-    add('tri', [[114, 41], [128, 41], [124, 18], [121, 2], [118, 18]], { hair: true });
-    for (let x = 0; x < W; x += 34) add('pav', rectP(x + 1, 40, 33, 22));
-    for (let row = 0; row < 3; row++) for (let x = -(row % 2) * 16; x < W; x += 32) add('col', jit(rectP(x + 1, 63 + row * 22, 31, 21), 3, r));
-    for (let row = 0; row < 2; row++) for (let x = -(row % 2) * 22; x < W; x += 44) add('par', ellP(x + 22, 152 + row * 40, 21, 19, 14));
-    // vascular bundle in middle, parenchyma either side
-    for (let row = 0; row < 5; row++) for (let x = -(row % 2) * 22; x < W; x += 44){ const cx = x + 22, cy = 232 + row * 44; if (cx > 190 && cx < 510) continue; add('par', ellP(cx, cy, 21, 20, 14)); }
-    for (let row = 0; row < 3; row++) for (let x = 200; x < 500; x += 15) add('scl', jit(rectP(x + (row % 2) * 7, 214 + row * 14, 14, 13), 2, r));
-    for (let x = 205; x < 495; x += 36){ add('phl', ellP(x + 14, 278, 13, 12, 12)); add('phl', ellP(x + 30, 270, 5, 5, 10), { comp: true }); add('phl', ellP(x + 30, 290, 5, 5, 10), { comp: true }); }
-    for (let x = 200; x < 500; x += 12) add('mer', rectP(x, 300, 11, 8));
-    [[230, 340, 22], [290, 330, 26], [350, 345, 30], [410, 330, 26], [470, 340, 22], [260, 395, 16], [320, 392, 18], [380, 395, 18], [440, 392, 16]].forEach(([x, y, rr2]) => add('xyl', ellP(x, y, rr2, rr2, 20)));
-  }
-  if (v === 'leaf'){
-    const sto = new Set(['1,1', '3,2', '0,3', '4,0', '2,4']);
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++){ const x = 14 + i * 114, y = 10 + j * 90, key = i + ',' + j;
-      if (sto.has(key)){ add('pav', wavy(x, y, 110, 86, r, 1)); const cx = x + 55, cy = y + 43; add('grd', kidney(cx - 9, cy, -1)); add('grd', kidney(cx + 9, cy, 1)); }
-      else if (key === '5,2'){ add('pav', wavy(x, y, 110, 86, r)); add('tri', star(x + 55, y + 43), { hair: true }); }
-      else add('pav', wavy(x, y, 110, 86, r)); }
-  }
-  if (v === 'root'){
-    // curved bands: outside (left) to center (right)
-    for (let y = 0; y < H; y += 24) add('oth', rectP(0, y, 26, 23), { name: 'Root epidermis', note: 'The root\'s outer layer. Some cells grow long root hairs that absorb water.' });
-    add('oth', [[0, 118], [0, 132], [-60, 128]].map(([x, y]) => [x + 40, y]), { name: 'Root hair', note: 'A long extension of a root epidermal cell that increases surface area for absorbing water.' });
-    for (let c = 0; c < 5; c++) for (let y = -(c % 2) * 22; y < H; y += 44) add('par', ellP(52 + c * 44, y + 22, 21, 20, 14));
-    for (let y = 0; y < H; y += 30) add('end', rectP(272, y + 1, 30, 28), { casp: true });
-    for (let y = 0; y < H; y += 26) add('oth', rectP(304, y + 1, 22, 24), { name: 'Pericycle', note: 'A layer just inside the endodermis. Its cells can divide to start new branch roots.' });
-    [[400, 90, 30], [470, 230, 34], [400, 370, 30], [560, 230, 26], [620, 120, 22], [620, 340, 22]].forEach(([x, y, rr2]) => add('xyl', ellP(x, y, rr2, rr2, 20)));
-    [[380, 230], [470, 100], [470, 360], [560, 110], [560, 350]].forEach(([x, y]) => { add('phl', ellP(x, y, 14, 13, 12)); add('phl', ellP(x + 18, y - 8, 5, 5, 10), { comp: true }); });
-    for (let i = 0; i < 26; i++){ const x = 340 + (i * 53) % 340, y = 20 + (i * 97) % 420; if (C.some(c => c.type !== 'oth' && c.type !== 'end' && c.pts && Math.hypot(cent(c.pts)[0] - x, cent(c.pts)[1] - y) < 44)) continue; add('par', ellP(x, y, 15, 14, 12)); }
-  }
-  if (v === 'tip'){
-    // root cap at bottom, meristem above, elongation zone at top
-    for (let i = 0; i < 14; i++){ const a = Math.PI * (i / 13), x = 350 - Math.cos(a) * 150, y = 395 + Math.sin(a) * 50; add('oth', ellP(x, y, 22, 14, 12), { name: 'Root cap', note: 'Loose cells that protect the meristem as the root pushes through soil. They wear off and are replaced.' }); }
-    for (let row = 0; row < 8; row++) for (let x = 220; x < 480; x += 20) add('mer', rectP(x, 225 + row * 20, 19, 19));
-    for (let x = 220; x < 480; x += 26) add('par', rectP(x, 40, 25, 180), { tall: true });
-  }
-  return C;
-}
-function wavy(x, y, w, h, r, small){ const p = [], n = 8, amp = small ? 2 : 7; const ph = r() * 6;
-  for (let i = 0; i < n; i++) p.push([x + w * i / n, y + Math.sin(i * 1.7 + ph) * amp]);
-  for (let i = 0; i < n; i++) p.push([x + w + Math.sin(i * 1.3 + ph) * amp, y + h * i / n]);
-  for (let i = n; i > 0; i--) p.push([x + w * i / n, y + h + Math.sin(i * 1.9 + ph) * amp]);
-  for (let i = n; i > 0; i--) p.push([x + Math.sin(i * 1.1 + ph) * amp, y + h * i / n]); return p; }
-function kidney(cx, cy, s){ const p = []; for (let i = 0; i <= 16; i++){ const a = -Math.PI / 2 + Math.PI * i / 16; p.push([cx + s * Math.cos(a) * 11, cy + Math.sin(a) * 24]); } for (let i = 16; i >= 0; i--){ const a = -Math.PI / 2 + Math.PI * i / 16; p.push([cx + s * (Math.cos(a) * 3 - 3), cy + Math.sin(a) * 18]); } return p; }
-function star(cx, cy){ const p = []; for (let i = 0; i < 10; i++){ const a = i / 10 * 6.283, rr2 = i % 2 ? 6 : 26; p.push([cx + Math.cos(a) * rr2, cy + Math.sin(a) * rr2]); } return p; }
-const cent = p => [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length];
-const shrink = (p, f) => { const [cx, cy] = cent(p); return p.map(([x, y]) => [cx + (x - cx) * f, cy + (y - cy) * f]); };
-function path(p){ ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }
-function inPoly(p, x, y){ let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++){ const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
-const STY = { par: ['#9fbf6a', .92, '#eef6dc'], col: ['#7fa24c', .74, '#e8f3d2'], scl: ['#7a5a2a', .38, '#f2e6c8'], xyl: ['#8a5a2a', .78, '#f5fbff'], phl: ['#7d9a56', .86, '#f3f8e4'], pav: ['#8fb36a', .9, '#f4faea'], grd: ['#3f7f2f', .82, '#a7d98a'], tri: ['#4d7c2a', .8, '#cfe8b0'], mer: ['#7d9a56', .82, '#e2d6f0'], end: ['#8a6a2a', .84, '#efe6c8'], oth: ['#a3a38a', .9, '#f1f1e4'] };
-function draw(){
-  ctx.clearRect(0, 0, W, H); ctx.fillStyle = view === 'leaf' ? '#e7f1d9' : '#d6e4c0'; ctx.fillRect(0, 0, W, H);
-  if (view === 'stem'){ ctx.fillStyle = css('--sky'); ctx.fillRect(0, 0, W, 40); }
-  cells.forEach((c, i) => {
-    const [wc, f, inner] = STY[c.type], on = i === sel || i === target, rnd = mulberry(i + 3);
-    ctx.fillStyle = c.comp ? '#5f7f3a' : wc; path(c.pts); ctx.fill();
-    let ip = shrink(c.pts, c.comp ? .7 : c.hair ? .75 : f);
-    if (c.type === 'col'){ const [cx, cy] = cent(c.pts); ip = c.pts.map(([x, y]) => [cx + (x - cx) * .9, cy + (y - cy) * .88]); const o = []; ip.forEach((q, k) => { const n2 = ip[(k + 1) % ip.length]; o.push([lerp(q[0], n2[0], .3), lerp(q[1], n2[1], .3)], [lerp(q[0], n2[0], .7), lerp(q[1], n2[1], .7)]); }); ip = o; }
-    ctx.fillStyle = c.comp ? '#c9dfa4' : inner; path(ip); ctx.fill();
-    const [cx, cy] = cent(c.pts);
-    if (['par', 'col', 'pav', 'mer', 'end', 'oth'].includes(c.type) || c.comp){ ctx.fillStyle = c.type === 'mer' ? '#7c3aed' : '#8b6fb0'; ctx.beginPath(); ctx.arc(cx + (c.type === 'mer' || c.comp ? 0 : 4), cy + (c.type === 'mer' ? 0 : -3), c.type === 'mer' ? 5 : c.comp ? 2 : 3, 0, 7); ctx.fill(); }
-    if (c.type === 'par' && view !== 'leaf'){ ctx.fillStyle = '#4ade80'; for (let k = 0; k < 3; k++){ ctx.beginPath(); ctx.ellipse(cx - 9 + k * 7, cy + 8 - (k % 2) * 14, 3, 2, 0, 0, 7); ctx.fill(); } }
-    if (c.type === 'phl' && !c.comp){ ctx.fillStyle = '#7d9a56'; for (let k = -2; k <= 2; k++){ ctx.beginPath(); ctx.arc(cx + k * 4, cy, 1.3, 0, 7); ctx.fill(); } }
-    if (c.type === 'grd'){ ctx.fillStyle = '#15803d'; for (let k = 0; k < 4; k++){ ctx.beginPath(); ctx.arc(cx, cy - 12 + k * 8, 2, 0, 7); ctx.fill(); } }
-    if (c.casp){ ctx.fillStyle = '#dc2626'; ctx.fillRect(c.pts[0][0], c.pts[0][1] + 11, 4, 6); ctx.fillRect(c.pts[1][0] - 4, c.pts[1][1] + 11, 4, 6); }
-    if (c.tall){ ctx.fillStyle = '#dbeefb'; ctx.fillRect(c.pts[0][0] + 4, c.pts[0][1] + 10, 17, 150); }
-  });
-  [sel, target].forEach(i => { if (i >= 0 && cells[i]){ ctx.save(); ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 12; ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 4; path(cells[i].pts); ctx.stroke(); ctx.restore(); } });
-  if (view === 'leaf'){ // stoma pores
-    for (let i = 0; i < cells.length; i++) if (cells[i].type === 'grd' && cells[i + 1] && cells[i + 1].type === 'grd'){ const a = cent(cells[i].pts), b = cent(cells[i + 1].pts); ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.ellipse((a[0] + b[0]) / 2, a[1], 3, 15, 0, 0, 7); ctx.fill(); i++; } }
-  const lab = { stem: [['epidermis', 52], ['collenchyma', 96], ['cortex', 172], ['vascular bundle', 300], ['pith', 420]], root: [], leaf: [], tip: [['elongation zone', 130], ['meristem', 300], ['root cap', 420]] }[view];
-  if ($('tlabels').checked) lab.forEach(([t, y]) => { ctx.font = 'bold 12px system-ui,sans-serif'; const w = ctx.measureText(t).width + 10; ctx.fillStyle = 'rgba(255,255,255,.85)'; rr(ctx, W - w - 6, y - 12, w, 18, 5); ctx.fill(); txt(ctx, t, W - 11, y + 1, { align: 'right', bold: true, size: 12, color: '#1f2937' }); });
-  if (view === 'root' && $('tlabels').checked){ [['cortex', 130], ['endodermis', 287], ['vascular cylinder', 480]].forEach(([t, x]) => { ctx.font = 'bold 12px system-ui,sans-serif'; const w = ctx.measureText(t).width + 10; ctx.fillStyle = 'rgba(255,255,255,.85)'; rr(ctx, x - w / 2, 6, w, 18, 5); ctx.fill(); txt(ctx, t, x, 19, { align: 'center', bold: true, size: 12, color: '#1f2937' }); }); }
-}
-function setView(v){ view = v; cells = build(v); sel = -1; target = -1; document.querySelectorAll('#views button').forEach(b => b.classList.toggle('active', b.dataset.v === v)); info(-1); if (mode === 'id') pickTarget(); draw(); }
-function info(i){ const box = $('tInfo'); if (i < 0){ box.innerHTML = mode === 'id' ? '' : '<p class="muted">Click any cell to see its type.</p>'; return; } const c = cells[i];
-  if (c.type === 'oth'){ box.innerHTML = `<h3 style="margin:0">${c.name}</h3><p>${c.note}</p>`; return; }
-  const t = CT[c.type]; box.innerHTML = `<h3 style="margin:0 0 6px">${t[0]}${c.comp ? ' (companion cell)' : c.type === 'phl' ? ' (sieve-tube element)' : ''}</h3><table class="data"><tr><th>Traits</th><td style="text-align:left">${t[1]}</td></tr><tr><th>Function</th><td style="text-align:left">${t[2]}</td></tr><tr><th>Location</th><td style="text-align:left">${t[3]}</td></tr><tr><th>How to spot it</th><td style="text-align:left">${t[4]}</td></tr></table>`; }
-function cellAt(e){ const r = $('cvT').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H; for (let i = cells.length - 1; i >= 0; i--) if (inPoly(cells[i].pts, x, y)) return i; return -1; }
-$('cvT').addEventListener('click', e => { if (mode !== 'explore') return; sel = cellAt(e); info(sel); draw(); });
-$('cvT').addEventListener('mousemove', e => { $('cvT').style.cursor = mode === 'explore' && cellAt(e) >= 0 ? 'pointer' : 'default'; });
-$('views').innerHTML = Object.keys(VIEWS).map(k => `<button data-v="${k}">${VIEWS[k]}</button>`).join('');
-document.querySelectorAll('#views button').forEach(b => b.onclick = () => setView(b.dataset.v));
-$('idBtns').innerHTML = Object.keys(CT).filter(k => k !== 'oth').map(k => `<button data-c="${k}">${CT[k][0].replace(/ \(.*\)/, '')}</button>`).join('');
-function pickTarget(){ const ok = cells.map((c, i) => i).filter(i => cells[i].type !== 'oth' && !cells[i].comp), types = [...new Set(ok.map(i => cells[i].type))], ty = types[Math.floor(Math.random() * types.length)], pool = ok.filter(i => cells[i].type === ty); target = pool[Math.floor(Math.random() * pool.length)]; $('idMsg').innerHTML = `What type of cell is outlined in orange? <span class="muted small">(${got} of ${asked} correct so far)</span>`; draw(); }
-document.querySelectorAll('#idBtns button').forEach(b => b.onclick = () => { if (target < 0) return; const c = cells[target], ok = b.dataset.c === c.type; asked++; if (ok) got++;
-  $('idMsg').innerHTML = (ok ? '<span class="good">Correct: ' : '<span class="bad">No, that is ') + CT[c.type][0].toLowerCase() + '.</span> ' + CT[c.type][4] + ` <span class="muted small">(${got} of ${asked} correct)</span>`;
-  const t = target; target = -1; sel = t; draw(); setTimeout(() => { sel = -1; const vs = Object.keys(VIEWS); if (asked % 4 === 0) setView(vs[(vs.indexOf(view) + 1) % vs.length]); else pickTarget(); }, 1600); });
-document.querySelectorAll('[name=tmode]').forEach(x => x.onchange = () => { mode = document.querySelector('[name=tmode]:checked').value; $('idBox').hidden = mode !== 'id'; sel = -1; target = -1; info(-1); if (mode === 'id') pickTarget(); else draw(); });
-$('tlabels').onchange = draw;
-setView('stem');
-window.typesRedraw = draw;
+  pav: ['Epidermis (pavement cells)', 'Ordinary epidermal cells; a single, tightly packed outer layer.', 'Protect against water loss, pathogens, and damage.', 'The outer surface of leaves, stems, and other above-ground parts.', 'The single outermost row of small cells.'],
+  col: ['Collenchyma', 'Living cells with unevenly thickened, flexible walls.', 'Support that still allows growth (think celery strings).', 'Just beneath the epidermis in young stems and leaves.', 'Several rows of small, thick-cornered cells right under the epidermis.'],
+  par: ['Parenchyma', 'Thin-walled, versatile, living cells.', 'Photosynthesis, storage, healing, and regeneration.', 'Throughout the plant; here in the cortex and the pith.', 'Large, rounded cells with thin walls. The whole center of this stem (the pith) is parenchyma.'],
+  scl: ['Sclerenchyma (fibers)', 'Very thick, lignified walls; dead at maturity.', 'Rigid structural support and protection.', 'Stems, roots, and seed coats; here as caps on the outside of each vascular bundle.', 'Stained red because lignin picks up the stain. Tiny cells with walls so thick there is almost no space inside.'],
+  phl: ['Phloem', 'Living sieve-tube elements with small companion cells.', 'Carries sugars and other products of photosynthesis.', 'In each vascular bundle, just inside the fiber cap (toward the outside of the xylem).', 'A patch of very small, densely packed cells (speckled gray here) between the red cap and the xylem.'],
+  xyl: ['Xylem (vessel elements)', 'Hollow tubes with thick, lignified walls; dead at maturity.', 'Carries water and dissolved minerals up from the roots.', 'In each vascular bundle, on the inner side, toward the pith.', 'The largest round, empty-looking cells in the bundle, with red-stained (lignified) walls.']};
+// pins on the detail photo (650 x 520 px)
+const PINS = [['pav', 300, 46], ['col', 205, 132], ['par', 315, 108], ['scl', 360, 138], ['scl', 500, 100], ['phl', 362, 175], ['phl', 500, 165], ['xyl', 372, 242], ['xyl', 512, 235], ['par', 300, 460], ['par', 520, 420]];
+const PW = 650, PH = 520;
+let mode = 'explore', target = -1, got = 0, asked = 0;
+const box = $('stemBox');
+box.insertAdjacentHTML('beforeend', PINS.map((p, i) => `<button class="pin" data-i="${i}" style="left:${p[1] / PW * 100}%;top:${p[2] / PH * 100}%" aria-label="Tissue ${i + 1}"><span>${i + 1}</span></button><span class="plab" data-i="${i}" style="left:${p[1] / PW * 100}%;top:${p[2] / PH * 100}%">${CT[p[0]][0].replace(/ \(.*\)/, '')}</span>`).join(''));
+function info(i){ if (i < 0){ $('tInfo').innerHTML = mode === 'explore' ? '<p class="muted">Click a numbered pin to identify that tissue.</p>' : ''; return; } const t = CT[PINS[i][0]];
+  $('tInfo').innerHTML = `<h3 style="margin:0 0 6px">${t[0]}</h3><table class="data"><tr><th>Traits</th><td style="text-align:left">${t[1]}</td></tr><tr><th>Function</th><td style="text-align:left">${t[2]}</td></tr><tr><th>Location</th><td style="text-align:left">${t[3]}</td></tr><tr><th>How to spot it here</th><td style="text-align:left">${t[4]}</td></tr></table>`; }
+function mark(i, cls){ document.querySelectorAll('.pin').forEach((b, k) => { b.classList.toggle('sel', k === i && cls === 'sel'); b.classList.toggle('tgt', k === i && cls === 'tgt'); }); }
+document.querySelectorAll('.pin').forEach(b => b.onclick = () => { if (mode !== 'explore') return; const i = +b.dataset.i; mark(i, 'sel'); info(i); });
+$('idBtns').innerHTML = Object.keys(CT).map(k => `<button data-c="${k}">${CT[k][0].replace(/ \(.*\)/, '')}</button>`).join('');
+let order = [];
+function pick(){ if (!order.length) order = PINS.map((p, i) => i).sort(() => Math.random() - .5); target = order.shift(); mark(target, 'tgt'); $('idMsg').innerHTML = `What tissue is at the flashing pin? <span class="muted small">(${got} of ${asked} correct)</span>`; info(-1); }
+document.querySelectorAll('#idBtns button').forEach(b => b.onclick = () => { if (target < 0) return; const k = PINS[target][0], ok = b.dataset.c === k; asked++; if (ok) got++;
+  $('idMsg').innerHTML = (ok ? '<span class="good">Correct: ' : '<span class="bad">No, that is ') + CT[k][0].toLowerCase() + '.</span> ' + CT[k][4] + ` <span class="muted small">(${got} of ${asked} correct)</span>`; const t = target; target = -1; mark(t, 'sel'); setTimeout(pick, 2200); });
+document.querySelectorAll('[name=tmode]').forEach(x => x.onchange = () => { mode = document.querySelector('[name=tmode]:checked').value; $('idBox').hidden = mode !== 'id'; box.classList.toggle('idmode', mode === 'id'); mark(-1); target = -1; info(-1); if (mode === 'id') pick(); });
+$('tlabels').onchange = () => box.classList.toggle('showlab', $('tlabels').checked);
+info(-1);
 })();
 
-/* ======================= TAB 3: mitosis ======================= */
+/* ======================= TAB 3: mitosis with real onion cells ======================= */
 (() => {
-const PH = ['Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Cytokinesis'];
-const DESC = [
-  '<b>Interphase.</b> The cell grows and copies its DNA (S phase). Chromosomes are long and loose (chromatin), so you see a nucleus with a nucleolus but no distinct chromosomes. Most cells are in interphase.',
-  '<b>Prophase.</b> Chromosomes condense into visible X shapes. Each X is two identical sister chromatids joined at a centromere. The nuclear envelope breaks down and spindle fibers start to form.',
-  '<b>Metaphase.</b> Spindle fibers line the chromosomes up across the middle of the cell (the metaphase plate).',
-  '<b>Anaphase.</b> Sister chromatids separate and are pulled to opposite ends of the cell. Each one is now its own chromosome.',
-  '<b>Telophase.</b> A full set of chromosomes reaches each end. Nuclear envelopes re-form, and the chromosomes loosen.',
-  '<b>Cytokinesis.</b> Plant cells can\'t pinch in because of their rigid cell wall. Instead, vesicles build a <b>cell plate</b> across the middle that becomes a new wall, leaving two identical daughter cells.'];
-const COLS = ['#2563eb', '#dc2626', '#2563eb', '#dc2626'], LEN = [26, 26, 15, 15];
-
-// ---------- shared cell drawing ----------
-function drawCell(c, x, y, w, h, ph, t, s, seed){
-  // x,y top-left; s = scale for strokes; t = progress within phase (0-1)
-  const r = mulberry(seed || 7), cx = x + w / 2, cy = y + h / 2;
-  c.fillStyle = '#f3e3c8'; c.strokeStyle = '#8a6a3a'; c.lineWidth = 2 * s;
-  c.fillRect(x, y, w, h); c.strokeRect(x, y, w, h);
-  const nuc = (nx, ny, rad, alpha) => { c.globalAlpha = alpha; c.fillStyle = '#e6c9a0'; c.strokeStyle = '#7a4f2a'; c.lineWidth = 1.5 * s; c.beginPath(); c.ellipse(nx, ny, rad, rad * .85, 0, 0, 7); c.fill(); c.stroke(); c.globalAlpha = 1; };
-  const chromatin = (nx, ny, rad) => { c.strokeStyle = '#7a2e5a'; c.lineWidth = 1.2 * s; for (let i = 0; i < 9; i++){ c.beginPath(); let px = nx + (r() - .5) * rad, py = ny + (r() - .5) * rad * .8; c.moveTo(px, py); for (let k = 0; k < 4; k++){ px += (r() - .5) * rad * .5; py += (r() - .5) * rad * .5; c.lineTo(clamp(px, nx - rad * .8, nx + rad * .8), clamp(py, ny - rad * .7, ny + rad * .7)); } c.stroke(); } c.fillStyle = '#5b2245'; c.beginPath(); c.arc(nx + rad * .25, ny - rad * .1, rad * .2, 0, 7); c.fill(); };
-  const X = (px, py, i, rot, sep) => { // chromosome as two sister chromatids
-    const L = LEN[i] * s * (w / 300), col = COLS[i]; c.strokeStyle = col; c.lineWidth = 4.2 * s * (w / 300); c.lineCap = 'round';
-    c.save(); c.translate(px, py); c.rotate(rot);
-    c.beginPath(); c.moveTo(-L / 2, -sep - 3 * s); c.quadraticCurveTo(0, sep * .2, L / 2, -sep - 3 * s); c.stroke();
-    c.beginPath(); c.moveTo(-L / 2, sep + 3 * s); c.quadraticCurveTo(0, -sep * .2, L / 2, sep + 3 * s); c.stroke();
-    c.restore(); };
-  const V = (px, py, i, dir) => { const L = LEN[i] * s * (w / 300); c.strokeStyle = COLS[i]; c.lineWidth = 4.2 * s * (w / 300); c.lineCap = 'round'; c.beginPath(); c.moveTo(px - dir * L * .6, py - L * .45); c.lineTo(px, py); c.lineTo(px - dir * L * .6, py + L * .45); c.stroke(); };
-  const spindle = (alpha, targets) => { c.globalAlpha = alpha * .55; c.strokeStyle = '#6b7280'; c.lineWidth = 1 * s; const pl = [x + w * .08, cy], pr = [x + w * .92, cy]; targets.forEach(([tx, ty]) => { [pl, pr].forEach(p => { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(tx, ty); c.stroke(); }); }); c.globalAlpha = 1; };
-  const nr = Math.min(w, h) * .28;
-  if (ph === 0){ nuc(cx, cy, nr, 1); chromatin(cx, cy, nr); return; }
-  const slots = [-.27, -.09, .09, .27].map(f => cy + f * h * .9);
-  if (ph === 1){
-    nuc(cx, cy, nr, 1 - t * .85);
-    for (let i = 0; i < 4; i++){ const a = i * 1.6 + 0.4, px = cx + Math.cos(a) * nr * .45, py = cy + Math.sin(a) * nr * .45; X(px, py, i, a + 1.2, 2 * s * (w / 300)); }
-    if (t > .5) spindle((t - .5) * 2, [[cx, cy - nr * .6], [cx, cy + nr * .6]]);
-    return;
-  }
-  if (ph === 2){
-    const tg = []; for (let i = 0; i < 4; i++){ const a = i * 1.6 + 0.4, px0 = cx + Math.cos(a) * nr * .45, py0 = cy + Math.sin(a) * nr * .45, k = Math.min(1, t * 1.6); const px = lerp(px0, cx, k), py = lerp(py0, slots[i], k); tg.push([px, py]); }
-    spindle(1, tg); tg.forEach(([px, py], i) => X(px, py, i, lerp(i * 1.6 + 1.6, Math.PI / 2, Math.min(1, t * 1.6)), 2 * s * (w / 300)));
-    if (t > .6){ c.setLineDash([4 * s, 4 * s]); c.strokeStyle = '#9ca3af'; c.lineWidth = 1 * s; c.beginPath(); c.moveTo(cx, y + 6 * s); c.lineTo(cx, y + h - 6 * s); c.stroke(); c.setLineDash([]); }
-    return;
-  }
-  if (ph === 3){
-    const d = lerp(6 * s, w * .3, t), tg = [];
-    for (let i = 0; i < 4; i++){ tg.push([cx - d, slots[i]], [cx + d, slots[i]]); }
-    spindle(1, tg);
-    for (let i = 0; i < 4; i++){ V(cx - d, slots[i], i, -1); V(cx + d, slots[i], i, 1); }
-    return;
-  }
-  // telophase & cytokinesis: two nuclei
-  const off = w * .3, alpha = ph === 4 ? t : 1;
-  [cx - off, cx + off].forEach((nx, k) => {
-    if (ph === 5){ nuc(nx, cy, nr * .78, 1); chromatin(nx, cy, nr * .7); }
-    else { nuc(nx, cy, nr * .8, alpha * .9); for (let i = 0; i < 4; i++) V(nx, cy + (i - 1.5) * nr * .4, i, k ? 1 : -1); }
-  });
-  // cell plate grows from the middle outward
-  const frac = ph === 4 ? t * .6 : .6 + Math.min(1, t * 1.5) * .4, hh = h * frac / 2;
-  c.strokeStyle = '#8a6a3a'; c.lineWidth = (ph === 5 ? 2.5 : 3) * s; if (ph === 4){ c.setLineDash([3 * s, 3 * s]); }
-  c.beginPath(); c.moveTo(cx, cy - hh); c.lineTo(cx, cy + hh); c.stroke(); c.setLineDash([]);
-}
-
-// ---------- Watch tab ----------
-const W = 900, H = 380, ctx = setupCanvas($('cv'), W, H);
-let ph = 0, t = 1, playing = false;
-$('phasebar').innerHTML = PH.map((p, i) => `<button data-p="${i}">${p}</button>`).join('');
-document.querySelectorAll('#phasebar button').forEach(b => b.onclick = () => setPh(+b.dataset.p));
-function setPh(i){ ph = (i + 6) % 6; t = 0; document.querySelectorAll('#phasebar button').forEach((b, k) => b.classList.toggle('active', k === ph)); $('pdesc').innerHTML = DESC[ph]; }
-$('next').onclick = () => setPh(ph + 1); $('back').onclick = () => setPh(ph - 1);
-$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play slowly'; $('play').classList.toggle('on', playing); };
-function drawWatch(){
-  ctx.clearRect(0, 0, W, H); ctx.fillStyle = css('--card'); ctx.fillRect(0, 0, W, H);
-  drawCell(ctx, W / 2 - 230, 40, 460, 300, ph, Math.min(1, t), 1.5, 11);
-  txt(ctx, PH[ph], W / 2, 28, { align: 'center', bold: true, size: 17 });
-  if (ph === 5){ txt(ctx, 'cell plate → new cell wall', W / 2, 362, { align: 'center', size: 13, color: css('--muted') }); }
-  if (ph === 2) txt(ctx, 'metaphase plate', W / 2 + 120, 362, { align: 'center', size: 13, color: css('--muted') });
-  if (ph === 3){ txt(ctx, '← to pole', W / 2 - 150, 362, { align: 'center', size: 13, color: css('--muted') }); txt(ctx, 'to pole →', W / 2 + 150, 362, { align: 'center', size: 13, color: css('--muted') }); }
-}
-
-// ---------- Count tab ----------
-const W2 = 900, H2 = 420, c2 = setupCanvas($('cv2'), W2, H2);
-const COLSN = 9, ROWS = 6, CW = W2 / COLSN, CH = H2 / ROWS;
-const FREQ = [0.80, 0.10, 0.035, 0.03, 0.035, 0]; // cytokinesis counted with telophase in squashes
-let field = [], cur = 0, tally = [0, 0, 0, 0, 0], tries = 0, right = 0;
-function newField(){
-  const r = Math.random; field = [];
-  for (let i = 0; i < COLSN * ROWS; i++){ let u = r(), p = 0, acc = 0; for (let k = 0; k < 5; k++){ acc += FREQ[k]; if (u < acc){ p = k; break; } p = 4; } field.push({ p, t: .3 + r() * .6, seed: 1 + Math.floor(r() * 1e6), done: false, ok: null }); }
-  // make sure at least one of each dividing phase shows up
-  [1, 2, 3, 4].forEach((p, k) => { const i = 5 + k * 11; field[i].p = p; });
-  cur = 0; tally = [0, 0, 0, 0, 0]; tries = 0; right = 0; $('fb').textContent = ''; drawCount(); table();
-}
-$('pick').innerHTML = PH.slice(0, 5).map((p, i) => `<button data-a="${i}">${p}</button>`).join('');
-document.querySelectorAll('#pick button').forEach(b => b.onclick = () => answer(+b.dataset.a));
-function answer(a){
-  if (cur >= field.length) return;
-  const f = field[cur]; tries++;
-  if (a === f.p){ right++; f.done = true; f.ok = true; tally[f.p]++; $('fb').innerHTML = `<span class="good">Correct: ${PH[f.p]}.</span>`; cur++; }
-  else { $('fb').innerHTML = `<span class="bad">Not ${PH[a]}.</span> ${hint(f.p)}`; }
-  if (cur >= field.length) $('fb').innerHTML += ' <b>Done! Look at your table.</b>';
-  drawCount(); table();
-}
-function hint(p){ return ['Look for a round nucleus with no distinct chromosomes.', 'Chromosomes are visible as X shapes, scattered in a fading nucleus.', 'Chromosomes are lined up across the middle.', 'Two groups of chromosomes are moving apart toward the ends.', 'Two clusters at the ends, with a new cell plate forming between them.'][p] + ' Try again.'; }
-function drawCount(){
-  c2.clearRect(0, 0, W2, H2);
-  field.forEach((f, i) => { const col = i % COLSN, row = Math.floor(i / COLSN), x = col * CW + (row % 2 ? 0 : 0), y = row * CH; drawCell(c2, x + 2, y + 2, CW - 4, CH - 4, f.p, f.t, .55, f.seed); if (f.done){ c2.fillStyle = 'rgba(21,128,61,.18)'; c2.fillRect(x + 2, y + 2, CW - 4, CH - 4); } });
-  if (cur < field.length){ const col = cur % COLSN, row = Math.floor(cur / COLSN); c2.strokeStyle = css('--accent2'); c2.lineWidth = 4; c2.strokeRect(col * CW + 1, row * CH + 1, CW - 2, CH - 2); }
-}
-function table(){
-  const n = tally.reduce((a, b) => a + b, 0);
-  $('tally').innerHTML = '<tr><th>Phase</th><th>Cells</th><th>% of cells</th><th>Estimated time (h)</th></tr>' + PH.slice(0, 5).map((p, i) => `<tr><td>${p}${i === 4 ? ' + cytokinesis' : ''}</td><td>${tally[i]}</td><td>${n ? (tally[i] / n * 100).toFixed(0) + '%' : '–'}</td><td>${n ? (tally[i] / n * 24).toFixed(1) : '–'}</td></tr>`).join('') + `<tr><th>Total</th><th>${n} of ${field.length}</th><th colspan="2">${tries ? 'First-try accuracy so far: ' + Math.round(right / tries * 100) + '%' : ''}</th></tr>`;
-}
-$('newField').onclick = newField;
-// tabs
-document.querySelectorAll('.stab').forEach(b => b.onclick = () => { document.querySelectorAll('.stab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.spanel').forEach(p => p.hidden = p.id !== b.dataset.tab); if (b.dataset.tab === 'pc') drawCount(); });
-
-let last = performance.now(), pt = 0;
-function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; t = Math.min(1.0001, t + dt / 2.8); if (playing){ pt += dt; if (pt > 5.2){ pt = 0; setPh(ph + 1); } } drawWatch(); requestAnimationFrame(loop); }
-setPh(0); newField(); requestAnimationFrame(loop);
+const PH = ['Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase'];
+const IW = 965, IH = 482;
+// gallery: [phase title, x, y, half-size, text]
+const GAL = [
+  ['Interphase', 220, 112, 34, 'A round nucleus with a darker nucleolus. The chromosomes are long and loose (chromatin), so you can\'t see them separately. During interphase the cell grows (G1), copies its DNA (S), and gets ready to divide (G2). Most cells are in interphase.'],
+  ['Prophase', 318, 120, 34, 'The chromosomes condense into visible threads inside the nucleus. Next, the nuclear envelope breaks down and spindle fibers form.'],
+  ['Metaphase', 188, 57, 34, 'The condensed chromosomes line up across the middle of the cell (the metaphase plate). From the side, they look like a dark band.'],
+  ['Anaphase', 160, 113, 34, 'Sister chromatids separate and are pulled toward opposite ends of the cell. You see two groups of V-shaped chromosomes moving apart.'],
+  ['Telophase', 317, 57, 34, 'A full set of chromosomes has reached each end of the cell. New nuclear envelopes form and the chromosomes start to loosen.'],
+  ['Cytokinesis', 303, 302, 48, 'A cell plate forms between the two new nuclei and becomes a new cell wall, leaving two identical daughter cells side by side.']];
+$('gal').innerHTML = GAL.map((g, i) => { const h = g[3], bx = (g[1] - h) / (IW - 2 * h) * 100, by = (g[2] - h) / (IH - 2 * h) * 100; return `<button class="gcard${i ? '' : ' active'}" data-i="${i}"><div class="crop" role="img" aria-label="Real onion root tip cell in ${g[0].toLowerCase()}" style="background-size:${IW / (2 * h) * 100}% ${IH / (2 * h) * 100}%;background-position:${bx}% ${by}%"></div><b>${i + 1}. ${g[0]}</b></button>`; }).join('');
+function showG(i){ document.querySelectorAll('.gcard').forEach((b, k) => b.classList.toggle('active', k === i)); $('galText').innerHTML = `<b>${GAL[i][0]}.</b> ${GAL[i][4]}`; }
+document.querySelectorAll('.gcard').forEach(b => b.onclick = () => showG(+b.dataset.i)); showG(0);
+// every identifiable cell in the photo: [x, y, accepted phases]
+const I = 0, P = 1, M = 2, A = 3, T = 4;
+const CELLS = [
+  [37,65,[I]],[82,63,[I]],[132,63,[I]],[355,52,[I]],[420,52,[I]],[17,120,[I]],[85,120,[I]],[220,110,[I]],[370,118,[I]],[25,175,[I]],[105,207,[I]],[255,197,[I]],[322,192,[I]],[470,225,[I]],[280,247,[I]],[140,265,[I]],[222,263,[I]],[418,293,[I]],[112,320,[I]],[60,388,[I]],[140,378,[I]],[192,378,[I]],[278,375,[I]],[360,368,[I]],[478,365,[I]],[40,460,[I]],[130,458,[I]],[225,458,[I]],[305,445,[I]],
+  [580,45,[I]],[647,35,[I]],[715,32,[I]],[769,34,[I]],[831,30,[I]],[912,20,[I]],[506,112,[I]],[557,110,[I]],[719,102,[I]],[788,95,[I]],[491,177,[I]],[572,167,[I]],[677,157,[I]],[790,155,[I]],[870,150,[I]],[556,222,[I]],[632,215,[I]],[730,207,[I]],[507,290,[I]],[591,284,[I]],[657,275,[I]],[837,275,[I]],[895,327,[I]],[947,325,[I]],[592,357,[I]],[529,425,[I]],[836,400,[I]],
+  [318,120,[P]],[188,205,[P]],[55,270,[P]],[422,370,[P]],[380,430,[P]],[535,367,[P]],[630,105,[P]],[730,275,[P]],[770,415,[P]],[917,412,[P]],[817,207,[P,M]],[692,415,[P,M]],
+  [188,57,[M]],[435,118,[M]],[40,322,[M]],[492,48,[M]],[607,415,[M]],
+  [160,113,[A]],[400,190,[A]],[200,315,[A]],[460,438,[A]],[857,90,[A]],
+  [317,57,[T]],[303,302,[T]],[827,330,[T]],[378,245,[A,T]],[667,345,[A,T]],[912,198,[A,T]]];
+const box = $('onionBox');
+box.insertAdjacentHTML('beforeend', CELLS.map((c, i) => `<span class="ring" data-i="${i}" style="left:${c[0] / IW * 100}%;top:${c[1] / IH * 100}%"></span>`).join(''));
+let queue = [], cur = -1, tally = [0, 0, 0, 0, 0], tries = 0, first = 0, firstTry = true, done = new Set();
+function newRun(){ queue = CELLS.map((c, i) => i).sort(() => Math.random() - .5); tally = [0, 0, 0, 0, 0]; tries = 0; first = 0; done = new Set(); document.querySelectorAll('.ring').forEach(r => r.className = 'ring'); next(); table(); }
+function next(){ cur = queue.shift() ?? -1; document.querySelectorAll('.ring').forEach((r, i) => r.classList.toggle('cur', i === cur)); firstTry = true;
+  $('fb').innerHTML = cur < 0 ? '<b>All cells classified!</b> Compare your table with the time estimates.' : `Cell ${done.size + 1} of ${CELLS.length}: what phase is the cell in the orange circle?`; }
+$('pick').innerHTML = PH.map((p, i) => `<button data-a="${i}">${p}</button>`).join('');
+const HINT = ['Look for a round nucleus with no separate chromosomes.', 'Threads are visible, but they are still in a roughly round nucleus.', 'Chromosomes form a single band across the middle.', 'Two groups of chromosomes are moving apart.', 'Two tight clusters at the ends, or two new nuclei with a wall forming between them.'];
+document.querySelectorAll('#pick button').forEach(b => b.onclick = () => { if (cur < 0) return; const a = +b.dataset.a, ok = CELLS[cur][2]; tries++;
+  if (ok.includes(a)){ if (firstTry) first++; tally[a]++; done.add(cur); const r = document.querySelector(`.ring[data-i="${cur}"]`); r.classList.add('done'); r.dataset.p = PH[a][0];
+    $('fb').innerHTML = `<span class="good">Yes, ${PH[a].toLowerCase()}.</span>${ok.length > 1 ? ' (This one is on the border between ' + ok.map(k => PH[k].toLowerCase()).join(' and ') + '; either answer counts.)' : ''}`; table(); setTimeout(next, 900); }
+  else { firstTry = false; $('fb').innerHTML = `<span class="bad">Not ${PH[a].toLowerCase()}.</span> ${HINT[ok[0]]}`; } });
+function table(){ const n = tally.reduce((a, b) => a + b, 0);
+  $('tally').innerHTML = '<tr><th>Phase</th><th>Cells</th><th>% of cells</th><th>Estimated time (hours)</th></tr>' + PH.map((p, i) => `<tr><td>${p}${i === 4 ? ' + cytokinesis' : ''}</td><td>${tally[i]}</td><td>${n ? (tally[i] / n * 100).toFixed(0) + '%' : '–'}</td><td>${n ? (tally[i] / n * 24).toFixed(1) : '–'}</td></tr>`).join('') + `<tr><th>Total</th><th>${n} of ${CELLS.length}</th><th colspan="2">${n ? 'First-try accuracy: ' + Math.round(first / n * 100) + '%' : ''}</th></tr>`; }
+$('newRun').onclick = newRun;
+$('showAns').onchange = () => box.classList.toggle('answers', $('showAns').checked);
+box.insertAdjacentHTML('beforeend', CELLS.map(c => `<span class="ans" style="left:${c[0] / IW * 100}%;top:${c[1] / IH * 100}%">${c[2].map(k => PH[k][0]).join('/')}</span>`).join(''));
+newRun();
 })();
+
 makeSorter($('pmat'), [
+  { t: 'DNA is copied, making two sister chromatids per chromosome.', c: 0, e: 'This happens in the S phase of interphase, before mitosis begins.' },
   { t: 'Chromosomes condense and become visible.', c: 1, e: 'Condensing makes them compact enough to move without tangling.' },
   { t: 'The nuclear envelope breaks down.', c: 1, e: 'This frees the chromosomes so spindle fibers can reach them.' },
   { t: 'Spindle fibers form.', c: 1, e: 'Spindle fibers will pull the chromosomes into position.' },
   { t: 'Chromosomes line up at the equator of the cell.', c: 2, e: 'The metaphase plate.' },
   { t: 'Sister chromatids separate and move to opposite poles.', c: 3, e: 'Each chromatid is now its own chromosome.' },
   { t: 'The nuclear envelope re-forms around each set of chromosomes.', c: 4, e: 'Two new nuclei form, and the chromosomes loosen.' },
-  { t: 'A cell plate grows across the middle of the cell.', c: 5, e: 'In plants, cytokinesis builds a new wall from the middle out.' },
-  { t: 'DNA is copied, making two sister chromatids per chromosome.', c: 0, e: 'This happens in the S phase of interphase, before mitosis begins.' }],
+  { t: 'A cell plate grows across the middle of the cell.', c: 5, e: 'In plants, cytokinesis builds a new wall from the middle out.' }],
   ['Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Cytokinesis'], $('pmatS'));
 document.querySelectorAll('nav.tabs .tab').forEach(b => b.onclick = () => { document.querySelectorAll('nav.tabs .tab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== b.dataset.tab); });
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { window.cellRedraw(); window.typesRedraw(); });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => window.cellRedraw());
 })();
 </script>
 <!--SIM-NOTICE-->
@@ -601,11 +448,8 @@ html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-p
 <!--/SIM-NOTICE-->
 <script>
 window.A11Y = {
-  img: [['#cvC', 'Detailed drawing of a plant cell: cell wall and middle lamella around the outside, cell membrane, cytoplasm, a large central vacuole, nucleus with nucleolus, rough and smooth endoplasmic reticulum, Golgi apparatus, mitochondria, a peroxisome, ribosomes, cytoskeleton fibers, plasmodesmata through the wall, and plastids that change with the cell type. Use the list of structure buttons to select each one and read what it does.'],
-        ['#cvT', 'Microscope-style drawing of plant tissue made of many cells. Click a cell, or use identify mode, to learn its cell type: parenchyma, collenchyma, sclerenchyma, xylem, phloem, pavement cells, guard cells, trichomes, meristematic cells, or endodermal cells. The panel beside it describes the selected cell.'],
-        ['#cv', 'Animated plant cell going through the selected phase of mitosis.'],
-        ['#cv2', 'Grid of onion root tip cells in different phases. The outlined cell is the one to identify.']],
-  live: ['#oText', '#chalMsg', '#idMsg', '#tInfo', '#pdesc', '#fb'],
+  img: [['#cvC', 'Detailed drawing of a plant cell: cell wall and middle lamella, cell membrane, cytoplasm, a large central vacuole, nucleus, rough and smooth endoplasmic reticulum, Golgi apparatus, mitochondria, a peroxisome, ribosomes, cytoskeleton, plasmodesmata, and plastids that change with the cell type. Use the structure buttons to select each one.']],
+  live: ['#oText', '#chalMsg', '#idMsg', '#tInfo', '#galText', '#fb'],
   tabsLabel: 'Activity'
 };
 </script>

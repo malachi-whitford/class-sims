@@ -104,7 +104,7 @@ const ITEMS = [
     where: ["plants/w3"],
     type: "sim",
     url: "sims/mitosis-root-tip/",
-    desc: "Click through all 17 structures of a plant cell and compare leaf, tomato, and potato plastids. Identify parenchyma, collenchyma, sclerenchyma, xylem, phloem, guard cells, and more in stem, leaf, and root views. Then watch mitosis, count an onion root tip, and sort the events of PMAT.",
+    desc: "Click through all 17 structures of a plant cell, identify tissues on a real stained stem cross section, see each phase of mitosis in real onion cells, then classify every cell in a real root tip photo and estimate how long each phase lasts.",
     tags: ["organelles", "plant cell types", "mitosis", "PMAT"]
   },
   {
