@@ -84,20 +84,20 @@ const ITEMS = [
 
 
   {
-    title: "What Is Plant Science? Science, Plants, and Us",
+    title: "Doing Plant Science: Hypotheses and Experiments",
     where: ["plants/w1"],
     type: "sim",
     url: "sims/experimental-design/",
-    desc: "Sort questions, hypotheses, and predictions; design and run a fertilizer experiment and repeat it 100 times; decide whether kelp, dodder, and lichen are plants; and match jobs to fields of plant science. Ends with a quiz.",
-    tags: ["scientific method", "experimental design", "what is a plant", "quiz"]
+    desc: "Sort questions, hypotheses, and predictions, basic and applied science, and theories and laws. Then design a fertilizer experiment, run it, and repeat it 100 times to see how controls, randomizing, and replicates change the answer.",
+    tags: ["scientific method", "experimental design", "variables", "replicates"]
   },
   {
-    title: "Alternation of Generations",
+    title: "Life on Land: Adaptations and Alternation of Generations",
     where: ["plants/w2"],
     type: "sim",
     url: "sims/alternation-generations/",
-    desc: "Step around the plant life cycle from sporophyte (2n) through meiosis, spores, gametophyte (n), gametes, and fertilization. Compare which generation dominates in mosses, ferns, and flowering plants.",
-    tags: ["life cycle", "meiosis", "haploid", "diploid"]
+    desc: "Move an alga from a pond to a dry hillside and add land adaptations (cuticle, stomata, roots, vascular tissue, apical meristems, sporangia, gametangia) to solve each challenge. Then step through the alternation of generations in mosses, ferns, and flowering plants.",
+    tags: ["land adaptations", "alternation of generations", "bryophytes", "ferns"]
   },
   {
     title: "Mitosis in an Onion Root Tip",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What Is Plant Science? Science, Plants, and Us</title>
+<title>Doing Plant Science: Hypotheses and Experiments</title>
 <style>
 :root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
 --hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
@@ -86,14 +86,11 @@ table.traits td:first-child{text-align:left}
 <body>
 <div class="wrap">
 <p class="back"><a href="../../#plants">&larr; Plant Science simulations</a></p>
-<h1>What Is Plant Science? Science, Plants, and Us</h1>
-<p class="sub">Practice the language of science, design and run a real greenhouse experiment, decide what counts as a plant, and meet the fields of plant science.</p>
+<h1>Doing Plant Science: Hypotheses and Experiments</h1>
+<p class="sub">Practice the language of science, then design, run, and repeat a real greenhouse experiment.</p>
 <nav class="tabs" aria-label="Activity">
   <button class="tab active" data-tab="p1">1. The language of science</button>
   <button class="tab" data-tab="p2">2. Design an experiment</button>
-  <button class="tab" data-tab="p3">3. Is it a plant?</button>
-  <button class="tab" data-tab="p4">4. Plants in our lives</button>
-  <button class="tab" data-tab="p5">5. Check your understanding</button>
 </nav>
 
 <section id="p1" class="panel">
@@ -152,50 +149,6 @@ table.traits td:first-child{text-align:left}
       <div class="status" id="repMsg"></div>
       <p class="note">Change the replicates, the controls, or the pot placement in Step 4 and repeat again. Good design makes the right answer come out almost every time.</p>
     </div>
-  </div>
-</section>
-
-<section id="p3" class="panel" hidden>
-  <div class="card">
-    <h2>Plant or not? <span class="score" id="s4"></span></h2>
-    <p class="small">Pick an organism, decide whether it is a plant, then check its traits. Plants are eukaryotes that are <b>multicellular</b>, have <b>cellulose cell walls</b>, <b>photosynthesize with chlorophyll a and b</b>, are <b>stationary</b>, and have an <b>alternation of generations</b> life cycle. Watch for organisms that break the rules.</p>
-    <div class="orgs" id="orgs"></div>
-  </div>
-  <div class="card" id="orgCard">
-    <div class="two">
-      <div><canvas id="bigOrg"></canvas></div>
-      <div>
-        <h2 id="oName"></h2>
-        <p class="small" id="oDesc"></p>
-        <div class="btns"><button class="primary" id="saysPlant">It's a plant</button><button id="saysNot">It's not a plant</button></div>
-        <div id="oReveal" hidden>
-          <table class="data traits" id="oTraits"></table>
-          <div class="status" id="oMsg"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <h2>Can a trait list find exactly the plants?</h2>
-    <p class="small">Check traits to keep only organisms that have all of them. Try to keep every plant and remove every non-plant.</p>
-    <div class="chkgrid" id="filt"></div>
-    <div class="status" id="filtMsg"></div>
-  </div>
-</section>
-
-<section id="p4" class="panel" hidden>
-  <div class="card">
-    <h2>Which part of plant science is this? <span class="score" id="s5"></span></h2>
-    <p class="small"><b>Horticulture</b> (hortus = garden): intensive care of high-value plants such as fruits, vegetables, nursery plants, ornamentals, and turf. <b>Agriculture and agronomy</b> (agri = field): larger-scale crop production and soil management for food, fuel, and fiber. <b>Forestry</b>: managing, planting, and propagating forests. <b>Botany and environmental science</b>: studying plants and protecting habitats.</p>
-    <div id="sortSec"></div>
-  </div>
-</section>
-
-<section id="p5" class="panel" hidden>
-  <div class="card">
-    <h2>Check your understanding <span class="score" id="qs"></span></h2>
-    <div id="quiz"></div>
-    <div class="btns"><button id="qreset">Start the quiz over</button></div>
   </div>
 </section>
 </div>
@@ -383,96 +336,12 @@ $('rep100').onclick = () => {
 };
 drawHist([]);
 
-/* ======================= TAB 3: is it a plant? ======================= */
-const TR = [['euk', 'Eukaryote (nucleus, organelles)'], ['multi', 'Multicellular'], ['wall', 'Cell walls made of cellulose'], ['photo', 'Photosynthesis with chlorophyll a and b'], ['still', 'Stationary (doesn\'t move around)'], ['alt', 'Alternation of generations']];
-const ORG = [
-  { k: 'oak', n: 'Valley oak', p: 1, kg: 'Plantae', d: 'A large deciduous tree of California valleys and foothills.', t: [1, 1, 1, 1, 1, 1], e: 'It has every plant trait. Its seeds (acorns) feed jays, deer, and once fed many California Native peoples.' },
-  { k: 'moss', n: 'Moss', p: 1, kg: 'Plantae', d: 'A low, green carpet on shady rocks and logs.', t: [1, 1, 1, 1, 1, 1], e: 'Mosses have no vascular tissue or seeds, but they have every defining plant trait.' },
-  { k: 'mush', n: 'Mushroom', p: 0, kg: 'Fungi', d: 'A fruiting body that pops up from soil or wood after rain.', t: [1, 1, 0, 0, 1, 0], e: 'Fungi are stationary and multicellular, but their cell walls are made of chitin, and they absorb food instead of making it. Fungi are more closely related to animals than to plants.' },
-  { k: 'kelp', n: 'Giant kelp', p: 0, kg: 'Protista (brown algae)', d: 'Forms underwater forests off the California coast; can grow 60 cm a day.', t: [1, 1, 1, 0, 1, 1], e: 'Kelp is a big trick question. It is multicellular, photosynthetic, stationary, and even alternates generations, but it uses chlorophyll a and c (not b) and evolved separately from plants. It is a brown alga, not a plant.' },
-  { k: 'cyano', n: 'Cyanobacteria', p: 0, kg: 'Bacteria', d: 'Blue-green "pond scum" that photosynthesizes.', t: [0, 0, 0, 0, 1, 0], e: 'Cyanobacteria photosynthesize (with chlorophyll a), but they are prokaryotes with no nucleus. Long ago, one was swallowed by a eukaryote and became the first chloroplast.' },
-  { k: 'coral', n: 'Coral', p: 0, kg: 'Animalia', d: 'Builds reefs and never moves as an adult.', t: [1, 1, 0, 0, 1, 0], e: 'Coral is a stationary animal. Its cells have no cell walls, and the photosynthesis on a reef is done by algae living inside its tissues.' },
-  { k: 'dodder', n: 'Dodder', p: 1, kg: 'Plantae', d: 'Orange, leafless strings that wrap around other plants and steal their sap.', t: [1, 1, 1, 0, 1, 1], e: 'Dodder is a flowering plant that lost most of its photosynthesis and became a parasite. It breaks the trait list, but it is still a plant by ancestry. This is why the evolutionary definition matters.' },
-  { k: 'fly', n: 'Venus flytrap', p: 1, kg: 'Plantae', d: 'Snaps its leaves shut on insects.', t: [1, 1, 1, 1, 1, 1], e: 'It catches insects for nitrogen in poor soils, but it still makes its own sugar by photosynthesis. It is a plant.' },
-  { k: 'eug', n: 'Euglena', p: 0, kg: 'Protista', d: 'A single cell that swims with a flagellum and has chloroplasts.', t: [1, 0, 0, 1, 0, 0], e: 'Euglena has chlorophyll a and b, but it is a single cell with no wall and it swims. Not a plant.' },
-  { k: 'chara', n: 'Stonewort (Chara)', p: 0, kg: 'Protista (green algae)', d: 'A branched green alga in ponds; the closest living relative of land plants.', t: [1, 1, 1, 1, 1, 0], e: 'So close! Chara has almost every plant trait, but only its zygote is diploid; it has no multicellular sporophyte, so no alternation of generations. Land plants evolved from algae like this.' },
-  { k: 'lichen', n: 'Lichen', p: 0, kg: 'Fungi (with algae partners)', d: 'Crusty or leafy patches on rocks and tree bark.', t: [1, 1, 0, 1, 1, 0], e: 'A lichen is a partnership: a fungus that houses green algae or cyanobacteria. The fungus part makes it a fungus, not a plant.' },
-  { k: 'fern', n: 'Sword fern', p: 1, kg: 'Plantae', d: 'A common fern under redwoods and in shady canyons.', t: [1, 1, 1, 1, 1, 1], e: 'Ferns have every plant trait, including a clear alternation of generations (look for the spores under the fronds).' }];
-function drawOrg(c, k, w, h){
-  const s = Math.min(w / 160, h / 120); c.save(); c.scale(s, s); c.clearRect(0, 0, 160, 120);
-  const G = (x, y, rx, ry, col, rot) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, 7); c.fill(); };
-  if (k === 'oak'){ c.fillStyle = '#6b4f35'; c.fillRect(74, 64, 12, 46); c.beginPath(); c.moveTo(80, 76); c.lineTo(56, 60); c.lineTo(60, 56); c.lineTo(80, 70); c.fill(); [[56, 46, 26], [84, 36, 30], [110, 50, 24], [80, 58, 26], [44, 62, 16], [116, 66, 16]].forEach(([x, y, r]) => G(x, y, r, r * .8, '#4f7f3a')); [[70, 34], [100, 44], [60, 56]].forEach(([x, y]) => G(x, y, 10, 7, '#6a9a48')); c.fillStyle = '#c9b458'; c.fillRect(10, 108, 140, 6); }
-  if (k === 'moss'){ c.fillStyle = '#8a8a8a'; G(80, 104, 70, 18, '#9ca3af'); for (let i = 0; i < 26; i++){ const x = 18 + i * 4.8, hh = 18 + (i * 7 % 11); c.strokeStyle = '#3f8f3f'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 96); c.lineTo(x, 96 - hh); c.stroke(); for (let j = 0; j < hh; j += 4){ G(x - 2, 96 - j, 3, 1.2, '#7cb342', -.6); G(x + 2, 96 - j - 2, 3, 1.2, '#7cb342', .6); } } c.strokeStyle = '#a16207'; c.lineWidth = 1.2; [[40, 70], [76, 66], [108, 72]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 2, y - 30); c.stroke(); G(x + 3, y - 33, 2.5, 4.5, '#92400e', .3); }); }
-  if (k === 'mush'){ c.fillStyle = '#8a6a4a'; c.fillRect(0, 100, 160, 20); c.fillStyle = '#f5efe0'; c.beginPath(); c.moveTo(72, 100); c.lineTo(74, 60); c.lineTo(86, 60); c.lineTo(88, 100); c.fill(); c.fillStyle = '#b45309'; c.beginPath(); c.ellipse(80, 60, 44, 24, 0, Math.PI, 0); c.fill(); c.fillStyle = '#fde68a'; [[64, 48], [86, 44], [100, 54], [74, 56]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); }); c.strokeStyle = '#d6c7a8'; for (let x = 44; x < 118; x += 5){ c.beginPath(); c.moveTo(x, 61); c.lineTo(80, 64); c.stroke(); } c.strokeStyle = '#e7e5e4'; c.lineWidth = 1; for (let i = 0; i < 8; i++){ c.beginPath(); c.moveTo(80, 102); c.quadraticCurveTo(80 + (i - 4) * 10, 108, 80 + (i - 4) * 18, 116); c.stroke(); } }
-  if (k === 'kelp'){ const gr = c.createLinearGradient(0, 0, 0, 120); gr.addColorStop(0, '#7dd3fc'); gr.addColorStop(1, '#1e3a8a'); c.fillStyle = gr; c.fillRect(0, 0, 160, 120); [40, 82, 122].forEach((x, i) => { c.strokeStyle = '#78350f'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 120); c.bezierCurveTo(x - 14, 80, x + 14, 40, x - 4, 4); c.stroke(); for (let y = 108; y > 10; y -= 12){ const xx = x + Math.sin(y / 18 + i) * 7; G(xx + 8, y, 9, 3.5, '#a16207', .5); G(xx + 1, y + 2, 2.5, 2.5, '#ca8a04'); } }); }
-  if (k === 'cyano'){ c.fillStyle = '#ecfeff'; c.fillRect(0, 0, 160, 120); for (let f = 0; f < 4; f++){ for (let i = 0; i < 9; i++){ const x = 14 + i * 15 + f * 3, y = 20 + f * 26 + Math.sin(i / 1.5 + f) * 6; G(x, y, 7.5, 6, '#14b8a6'); c.strokeStyle = '#0f766e'; c.lineWidth = 1; c.beginPath(); c.ellipse(x, y, 7.5, 6, 0, 0, 7); c.stroke(); } } txt(c, 'microscope view', 156, 114, { size: 9, align: 'right', color: '#0f766e' }); }
-  if (k === 'coral'){ c.fillStyle = '#7dd3fc'; c.fillRect(0, 0, 160, 120); c.fillStyle = '#d6c7a8'; c.fillRect(0, 104, 160, 16); const br = (x, y, a, l, d) => { if (d > 4) return; const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; c.strokeStyle = '#fb7185'; c.lineWidth = 9 - d * 1.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); br(x2, y2, a - .45, l * .75, d + 1); br(x2, y2, a + .45, l * .75, d + 1); }; br(56, 106, -Math.PI / 2, 26, 0); br(110, 106, -Math.PI / 2 + .1, 22, 0); }
-  if (k === 'dodder'){ c.strokeStyle = '#3f8f3f'; c.lineWidth = 4; [30, 70, 110, 140].forEach(x => { c.beginPath(); c.moveTo(x, 118); c.lineTo(x + 4, 20); c.stroke(); for (let y = 100; y > 26; y -= 18){ G(x + 12, y, 9, 3, '#7cb342', -.4); } }); c.strokeStyle = '#f59e0b'; c.lineWidth = 1.6; for (let i = 0; i < 14; i++){ c.beginPath(); c.moveTo(10, 30 + i * 6); for (let x = 10; x < 155; x += 6) c.lineTo(x, 30 + i * 6 + Math.sin(x / 9 + i) * 10); c.stroke(); } [[50, 50], [92, 64], [128, 42]].forEach(([x, y]) => G(x, y, 4, 4, '#fef3c7')); }
-  if (k === 'fly'){ c.fillStyle = '#8a6a4a'; c.fillRect(0, 106, 160, 14); [[-0.6, 40], [0, 46], [0.6, 40]].forEach(([a, l], i) => { c.save(); c.translate(80, 106); c.rotate(a - Math.PI / 2); c.strokeStyle = '#4d7c2a'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(l, 0); c.stroke(); c.translate(l + 14, 0); G(0, -7, 15, 8, '#65a30d'); G(0, 7, 15, 8, '#65a30d'); G(0, -5, 11, 5, '#dc2626'); G(0, 5, 11, 5, '#dc2626'); c.strokeStyle = '#65a30d'; c.lineWidth = 1; for (let x = -12; x <= 12; x += 3){ c.beginPath(); c.moveTo(x, -14); c.lineTo(x * 1.1, -19); c.moveTo(x, 14); c.lineTo(x * 1.1, 19); c.stroke(); } c.restore(); }); }
-  if (k === 'eug'){ c.fillStyle = '#ecfdf5'; c.fillRect(0, 0, 160, 120); c.fillStyle = '#86efac'; c.beginPath(); c.ellipse(80, 64, 46, 20, -.2, 0, 7); c.fill(); c.strokeStyle = '#15803d'; c.lineWidth = 1.5; c.stroke(); [[64, 64], [76, 56], [90, 70], [100, 58], [70, 74], [86, 60]].forEach(([x, y]) => G(x, y, 6, 3, '#16a34a', .4)); G(112, 56, 4, 4, '#dc2626'); G(82, 66, 8, 7, '#a78bfa'); c.strokeStyle = '#15803d'; c.beginPath(); c.moveTo(124, 54); c.bezierCurveTo(138, 40, 146, 60, 156, 40); c.stroke(); txt(c, 'single cell', 6, 114, { size: 9, color: '#15803d' }); }
-  if (k === 'chara'){ c.fillStyle = '#bae6fd'; c.fillRect(0, 0, 160, 120); c.strokeStyle = '#16a34a'; c.lineWidth = 2; c.beginPath(); c.moveTo(80, 120); c.lineTo(80, 6); c.stroke(); for (let y = 20; y < 112; y += 22){ for (let i = 0; i < 8; i++){ const a = i / 8 * 6.28; c.beginPath(); c.moveTo(80, y); c.quadraticCurveTo(80 + Math.cos(a) * 18, y + 8, 80 + Math.cos(a) * 30, y + 14 + Math.sin(a) * 4); c.stroke(); } G(80, y, 3, 3, '#f97316'); } }
-  if (k === 'lichen'){ c.fillStyle = '#78716c'; c.fillRect(0, 0, 160, 120); c.fillStyle = '#a8a29e'; [[30, 30, 20], [110, 80, 28], [60, 96, 16]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }); [[60, 40, 26, '#a3e635'], [112, 54, 20, '#facc15'], [40, 86, 18, '#86efac'], [96, 96, 14, '#bef264']].forEach(([x, y, r, col]) => { c.fillStyle = col; c.beginPath(); for (let a = 0; a < 6.3; a += .35){ const rr = r * (.75 + .25 * Math.sin(a * 5)); c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.fill(); }); }
-  if (k === 'fern'){ c.fillStyle = '#8a6a4a'; c.fillRect(0, 108, 160, 12); for (let k2 = -3; k2 <= 3; k2++){ c.save(); c.translate(80, 108); c.rotate(k2 * .3); c.strokeStyle = '#3f8f3f'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(k2 * 4, -50, k2 * 10, -90 + Math.abs(k2) * 10); c.stroke(); for (let y = 8; y < 88 - Math.abs(k2) * 10; y += 6){ const w = 12 * (1 - y / 100); G(-w / 2 + k2 * y / 22, -y, w / 2, 2.2, '#4f9f3f', -.2); G(w / 2 + k2 * y / 22, -y, w / 2, 2.2, '#4f9f3f', .2); } c.restore(); } }
-  c.restore();
-}
-let cur = 0, judged = {}, right3 = 0;
-$('orgs').innerHTML = ORG.map((o, i) => `<button class="org" data-i="${i}"><canvas width="160" height="120" aria-hidden="true"></canvas>${o.n}</button>`).join('');
-document.querySelectorAll('.org').forEach(b => { drawOrg(b.querySelector('canvas').getContext('2d'), ORG[+b.dataset.i].k, 160, 120); b.onclick = () => pick(+b.dataset.i); });
-const big = setupCanvas($('bigOrg'), 400, 300);
-function pick(i){ cur = i; const o = ORG[i]; document.querySelectorAll('.org').forEach((b, k) => b.classList.toggle('cur', k === i)); big.clearRect(0, 0, 400, 300); drawOrg(big, o.k, 400, 300);
-  $('oName').textContent = o.n; $('oDesc').textContent = o.d; $('oReveal').hidden = judged[i] === undefined; if (judged[i] !== undefined) reveal(i, judged[i]);
-  $('saysPlant').disabled = $('saysNot').disabled = judged[i] !== undefined; }
-function reveal(i, said){ const o = ORG[i], ok = said === o.p;
-  $('oTraits').innerHTML = '<tr><th>Trait</th><th>' + o.n + '</th></tr>' + TR.map((t, k) => `<tr><td>${t[1]}</td><td class="${o.t[k] ? 'yes' : 'nob'}">${o.t[k] ? 'yes' : 'no'}</td></tr>`).join('') + `<tr><td><b>Kingdom</b></td><td><b>${o.kg}</b></td></tr>`;
-  $('oMsg').innerHTML = (ok ? '<span class="good">Correct, ' : '<span class="bad">Not quite: ') + (o.p ? 'it is a plant.' : 'it is not a plant.') + '</span> ' + o.e; $('oReveal').hidden = false; }
-function say(v){ if (judged[cur] !== undefined) return; judged[cur] = v; if (v === ORG[cur].p) right3++; $('s4').textContent = right3 + ' of ' + Object.keys(judged).length + ' correct';
-  document.querySelector(`.org[data-i="${cur}"]`).classList.add(v === ORG[cur].p ? 'ok' : 'no'); $('saysPlant').disabled = $('saysNot').disabled = true; reveal(cur, v); }
-$('saysPlant').onclick = () => say(1); $('saysNot').onclick = () => say(0); pick(0); $('s4').textContent = '';
-$('filt').innerHTML = TR.map((t, k) => `<label><input type="checkbox" class="ft" data-k="${k}"> ${t[1]}</label>`).join('');
-document.querySelectorAll('.ft').forEach(x => x.onchange = filt);
-function filt(){ const on = [...document.querySelectorAll('.ft')].filter(x => x.checked).map(x => +x.dataset.k);
-  const keep = ORG.map(o => on.every(k => o.t[k])); document.querySelectorAll('.org').forEach((b, i) => b.classList.toggle('dim', !keep[i]));
-  const lostPlants = ORG.filter((o, i) => o.p && !keep[i]).map(o => o.n), extra = ORG.filter((o, i) => !o.p && keep[i]).map(o => o.n);
-  let m = !on.length ? 'No traits checked, so everything is kept.' : `Kept ${keep.filter(Boolean).length} of ${ORG.length}. `;
-  if (on.length){ if (!lostPlants.length && !extra.length) m += '<span class="good">Exact match!</span> '; if (extra.length) m += `Non-plants still kept: <b>${extra.join(', ')}</b>. `; if (lostPlants.length) m += `Plants you removed: <b>${lostPlants.join(', ')}</b>. `;
-    if (lostPlants.includes('Dodder')) m += 'No trait list catches dodder, a plant that gave up photosynthesis. That is why biologists also use an <b>evolutionary definition</b>: plants are the members of kingdom Plantae, related by common ancestry.'; }
-  $('filtMsg').innerHTML = m; }
-filt();
-
-/* ======================= TAB 4: sectors ======================= */
-const SEC = [
-  { t: 'Growing poinsettias in a greenhouse for the winter holidays.', c: 0, e: 'Intensive care of an ornamental crop.' },
-  { t: 'Planning nitrogen fertilizer rates for 5,000 acres of Fresno County cotton.', c: 1, e: 'Large-scale crop and soil management (agronomy).' },
-  { t: 'Replanting conifer seedlings in the Sierra National Forest after the Creek Fire.', c: 2, e: 'Managing and propagating forests.' },
-  { t: 'Surveying for a rare plant before a new road is approved under CEQA.', c: 3, e: 'Botany used to protect habitat.' },
-  { t: 'Managing the turfgrass on a golf course in Clovis.', c: 0, e: 'Turf is a horticultural specialty.' },
-  { t: 'Breeding a wheat variety that tolerates drought.', c: 1, e: 'Crop improvement for field production is agronomy.' },
-  { t: 'Grafting and pruning trees in a backyard fruit orchard.', c: 0, e: 'Hands-on, high-intensity fruit production is horticulture.' },
-  { t: 'Thinning overcrowded pine stands to reduce wildfire risk.', c: 2, e: 'Forest management.' },
-  { t: 'Studying how blue oaks respond to drought in the Sierra foothills.', c: 3, e: 'Plant ecology research.' },
-  { t: 'Rotating alfalfa and tomatoes to improve soil on a Central Valley farm.', c: 1, e: 'Crop rotation and soil management on a field scale.' }];
-makeSorter($('sortSec'), SEC, ['Horticulture', 'Agriculture & agronomy', 'Forestry', 'Botany & environment'], $('s5'));
-
-/* ======================= TAB 5: quiz ======================= */
-const Q = [
-  { q: 'Which statement is a hypothesis?', a: ['Does shade change leaf size?', 'Leaves grow larger in shade because larger leaves capture more of the limited light.', 'If plants are grown in shade, then their leaves will be larger than plants in full sun.', 'Leaves come in many sizes.'], c: 1, e: 'A hypothesis proposes a testable explanation (a mechanism). The third option is a prediction.' },
-  { q: 'In an experiment testing whether compost increases tomato yield, the dependent variable is:', a: ['Compost or no compost', 'Tomato yield', 'The type of tomato', 'The amount of water'], c: 1, e: 'The dependent variable is what you measure to see an effect.' },
-  { q: 'Why do scientists include a control group?', a: ['To make the experiment bigger', 'To give a baseline for comparison with the treatment', 'To prove the hypothesis', 'To remove the need for replicates'], c: 1, e: 'Without a baseline, you can\'t tell what the treatment changed.' },
-  { q: 'All fertilized pots were placed by a sunny window and all control pots on the shady side. Light is a:', a: ['Dependent variable', 'Controlled variable', 'Confounding variable', 'Placebo'], c: 2, e: 'An uncontrolled variable that differs between groups confounds the result. Randomizing positions or controlling light fixes it.' },
-  { q: 'Why use many replicates (plants) in each group?', a: ['So that one unusual plant doesn\'t decide the result', 'To make the experiment take longer', 'Replicates remove confounding variables', 'To guarantee the hypothesis is supported'], c: 0, e: 'Replicates average out random variation. They cannot fix a confounding variable.' },
-  { q: 'Developing salt-tolerant rice for coastal farms is an example of:', a: ['Basic science', 'Applied science', 'A scientific law', 'A placebo'], c: 1, e: 'It applies knowledge to solve a real-world problem.' },
-  { q: 'Which best describes a scientific theory?', a: ['A guess', 'An explanation of why or how something happens, supported by a large body of evidence', 'A law that has not been proven yet', 'A single experiment'], c: 1, e: 'Theories explain; laws describe. A theory doesn\'t become a law.' },
-  { q: 'Giant kelp is multicellular, photosynthetic, and stationary. Why isn\'t it a plant?', a: ['It lives in water', 'It is too large', 'It is a brown alga that evolved separately and uses chlorophyll c instead of b', 'It has no cells'], c: 2, e: 'Plants are defined by traits and by ancestry. Kelp belongs to a separate lineage.' },
-  { q: 'Which trait do plants have that fungi lack?', a: ['Multicellularity', 'Being stationary', 'Cell walls', 'Photosynthesis with chlorophyll'], c: 3, e: 'Fungi have cell walls (of chitin) and are multicellular and stationary, but they do not photosynthesize.' },
-  { q: 'Thinning pine stands to reduce wildfire risk belongs to which field?', a: ['Horticulture', 'Agronomy', 'Forestry', 'Turfgrass science'], c: 2, e: 'Forestry is the management of forests.' }];
-makeQuiz($('quiz'), Q, $('qs')); $('qreset').onclick = () => makeQuiz($('quiz'), Q, $('qs'));
-
 /* ======================= tabs + loop ======================= */
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== b.dataset.tab); if (b.dataset.tab === 'p2') drawBench(running ? day : plants.length ? 1 : 0); });
 let last = performance.now();
 function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; if (running){ day = Math.min(1, day + dt / 3.2); drawBench(day); if (day >= 1){ running = false; showResults(); } } requestAnimationFrame(loop); }
 drawBench(0); requestAnimationFrame(loop);
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawBench(plants.length ? 1 : 0); pick(cur); });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => drawBench(plants.length ? 1 : 0));
 })();
 </script>
 <!--SIM-NOTICE-->
@@ -504,9 +373,8 @@ html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-p
 <script>
 window.A11Y = {
   img: [['#cv', 'Greenhouse bench with a sunny window on the left. Each pot has a blue tag for fertilizer or a gray tag for no fertilizer. When the experiment runs, the seedlings grow for 21 days. The results below give the mean heights.'],
-        ['#cv2', 'Histogram of the difference in mean height measured in 100 repeats of your experiment, with a red dashed line at the true effect of plus 4 centimeters. The text below summarizes how many repeats supported the hypothesis.'],
-        ['#bigOrg', 'Drawing of the selected organism.']],
-  live: ['#hypFb', '#preFb', '#partFb', '#concl', '#repMsg', '#oMsg', '#filtMsg'],
+        ['#cv2', 'Histogram of the difference in mean height measured in 100 repeats of your experiment, with a red dashed line at the true effect of plus 4 centimeters. The text below summarizes how many repeats supported the hypothesis.']],
+  live: ['#hypFb', '#preFb', '#partFb', '#concl', '#repMsg'],
   tabsLabel: 'Activity'
 };
 </script>
