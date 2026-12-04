@@ -190,7 +190,7 @@ const AD = [
   ['cut', 'Cuticle', 'A waxy layer that slows water loss, but also blocks gas exchange.'],
   ['sto', 'Stomata', 'Pores that open for CO₂ and close to save water.']];
 const LOCS = [
-  { n: 'In a pond', x: 115, d: 'Underwater. Water supports the body, keeps it wet, and carries gametes and spores.' },
+  { n: 'In a pond', x: 115, d: 'Underwater. Water supports the body, keeps it wet, and carries gametes and spores, but land adaptations can work against a plant here.' },
   { n: 'Muddy shoreline', x: 285, d: 'Wet mud, splashed often, but the air can dry it out.' },
   { n: 'Dry ground', x: 470, d: 'Out of the water. The surface dries between rains, so water is mostly in the soil.' },
   { n: 'Hillside far from water', x: 745, d: 'Dry, windy, and crowded with competitors for light. Water is deep in the soil.' }];
@@ -204,11 +204,12 @@ function challenges(){
   const L = loc, A = k => has(k), out = [];
   const add = (n, st, why) => out.push({ n, st, why });
   add('Drying out', L === 0 ? 'ok' : A('cut') ? 'ok' : 'fail', L === 0 ? 'Surrounded by water.' : A('cut') ? 'The cuticle slows water loss.' : 'With no cuticle, its cells dry out in the air.');
-  add('Getting CO₂', L === 0 ? 'ok' : !A('cut') ? 'ok' : A('sto') ? 'ok' : 'warn', L === 0 ? 'CO₂ diffuses in from the water.' : !A('cut') ? 'Gases pass straight through its surface (which is also why it dries out).' : A('sto') ? 'Stomata open to let CO₂ in through the cuticle.' : 'The cuticle blocks CO₂. Without stomata, photosynthesis is slow. (Liverworts get by with tiny air pores.)');
+  add('Getting CO₂', L === 0 ? (A('cut') ? 'warn' : 'ok') : !A('cut') ? 'ok' : A('sto') ? 'ok' : 'warn', L === 0 ? (A('cut') ? 'Underwater, the waxy cuticle blocks dissolved CO₂, and stomata can\'t work in water.' : 'CO₂ diffuses in from the water across its whole surface.') : !A('cut') ? 'Gases pass straight through its surface (which is also why it dries out).' : A('sto') ? 'Stomata open to let CO₂ in through the cuticle.' : 'The cuticle blocks CO₂. Without stomata, photosynthesis is slow. (Liverworts get by with tiny air pores.)');
   add('Getting water', L <= 1 ? 'ok' : L === 2 ? (A('root') ? 'ok' : 'warn') : (A('root') && A('vasc') ? 'ok' : 'fail'),
     L <= 1 ? 'Water is right there.' : L === 2 ? (A('root') ? 'Roots reach water in the soil.' : 'With no roots it only gets water when it rains, so it stays tiny and dormant in dry spells.') : (A('root') && A('vasc') ? 'Roots reach deep water and xylem lifts it to the shoot.' : A('root') ? 'Roots find water, but with no xylem it can\'t move it up to the shoot.' : 'Nothing can reach the deep soil water.'));
   add('Standing up to gravity and wind', L === 0 ? 'ok' : A('vasc') ? 'ok' : L === 3 ? 'fail' : 'warn', L === 0 ? 'Water holds it up.' : A('vasc') ? 'Lignin-stiffened xylem holds it upright.' : L === 3 ? 'It can\'t grow tall, so taller plants shade it out.' : 'Without vascular tissue it can only grow a few centimeters tall.');
   add('Growing toward light and water', A('apex') || L === 0 ? 'ok' : 'fail', A('apex') ? 'Apical meristems keep extending the shoot tips and root tips.' : L === 0 ? 'Light and nutrients reach it from the water all around.' : 'With no apical meristems it can\'t keep extending toward light and water in the soil.');
+  if (L === 0) add('Flooding', A('root') ? 'fail' : 'ok', A('root') ? 'Pond mud is waterlogged and has almost no oxygen. Its roots suffocate and rot, the way flooding kills land plants.' : 'It has no roots that need oxygen from the soil.');
   const rep = [];
   if (L > 0){ if (!A('gam')) rep.push('eggs and sperm dry out without gametangia'); if (!A('spor')) rep.push('spores without tough walls die in the air'); if (!A('alt')) rep.push('there is no protected embryo or spore-making sporophyte'); }
   add('Reproducing', L === 0 ? 'ok' : rep.length ? 'fail' : L === 3 ? 'warn' : 'ok', L === 0 ? 'Gametes and spores travel through water.' : rep.length ? 'On land, ' + rep.join('; ') + '.' : L === 3 ? 'Spores blow away fine, but sperm still have to swim through a film of rainwater to reach the egg.' : 'Gametangia protect gametes, sporangia release tough spores, and the embryo is protected.');
