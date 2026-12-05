@@ -30,10 +30,23 @@
 
 const TOPICS = [
   { id: "soils", label: "Soil",
-    blurb: "How soils hold water and nutrients.",
+    blurb: "One or two simulations for each lecture week of PLS 2: Soils, in course order.",
     sections: [
-      { id: "water",     label: "Soil water" },
-      { id: "chemistry", label: "Soil chemistry" } ] },
+      { id: "w1",  label: "Week 1: Importance of Soil" },
+      { id: "w2",  label: "Week 2: Scientific Method and Chemistry" },
+      { id: "w3",  label: "Week 3: Soil Formation" },
+      { id: "w4",  label: "Week 4: Soil Taxonomy" },
+      { id: "w5",  label: "Week 5: Physical Properties of Soil" },
+      { id: "w7",  label: "Week 7: Soil Chemistry" },
+      { id: "w8",  label: "Week 8: Soil Biology" },
+      { id: "w9",  label: "Week 9: Plant Nutrients" },
+      { id: "w10", label: "Week 10: Nutrient Management and Impacts" },
+      { id: "w11", label: "Week 11: Soil and Water" },
+      { id: "w13", label: "Week 13: Saline, Serpentine, and Other Notable Soils" },
+      { id: "w14", label: "Week 14: Tillage Practices and Sustainable Farming Systems" },
+      { id: "w15", label: "Week 15: Soil Surveys" },
+      { id: "w16", label: "Week 16: Erosion" },
+      { id: "w17", label: "Week 17: Environmental Integrity" } ] },
   { id: "plants", label: "Plant Science",
     blurb: "One simulation for each week of PLS 1, in course order.",
     sections: [
@@ -85,7 +98,7 @@ const ITEMS = [
 
   {
     title: "Doing Plant Science: Hypotheses and Experiments",
-    where: ["plants/w1"],
+    where: ["plants/w1", "soils/w2"],
     type: "sim",
     url: "sims/experimental-design/",
     desc: "Sort questions, hypotheses, and predictions, basic and applied science, and theories and laws. Then design a fertilizer experiment, run it, and repeat it 100 times to see how controls, randomizing, and replicates change the answer.",
@@ -164,8 +177,16 @@ const ITEMS = [
     tags: ["apoplast", "symplast", "Casparian strip", "mycorrhizae"]
   },
   {
+    title: "Soil Water",
+    where: ["soils/w11"],
+    type: "sim",
+    url: "sims/soil-water/",
+    desc: "Explore soil water potential, soil water content, infiltration and permeability, and what happens to redox chemistry when soils flood.",
+    tags: ["soil water", "infiltration", "redox", "water potential"]
+  },
+  {
     title: "Water Potential in Plants",
-    where: ["plants/w11", "soils/water"],
+    where: ["plants/w11", "soils/w11"],
     type: "sim",
     url: "sims/plant-water-potential/",
     desc: "Follow water from the soil into the root, up the xylem, and out through transpiration, using the water potential equation at each step.",
@@ -186,16 +207,88 @@ const ITEMS = [
     tags: ["osmosis", "tonicity", "membranes"]
   },
   {
-    title: "Soil Water",
-    where: ["soils/water"],
+    title: "What's in a Soil?",
+    where: ["soils/w1"],
     type: "sim",
-    url: "sims/soil-water/",
-    desc: "Explore soil water potential, soil water content, infiltration and permeability, and what happens to redox chemistry when soils flood.",
-    tags: ["soil water", "infiltration", "redox", "water potential"]
+    url: "sims/soil-composition/",
+    desc: "Zoom into five soils, from ideal loam to compacted soil and peat, and add water to watch air and water share the pore space. Then explore the six jobs soil does in a landscape.",
+    tags: ["soil composition", "pore space", "soil functions"]
+  },
+  {
+    title: "Grow a Soil Profile",
+    where: ["soils/w3"],
+    type: "sim",
+    url: "sims/soil-formation/",
+    desc: "Set parent material, climate, vegetation, and slope, then run time forward up to 500,000 years. Watch additions, losses, translocations, and transformations build horizons and see which soil order forms.",
+    tags: ["CLORPT", "horizons", "soil-forming processes"]
+  },
+  {
+    title: "Key Out a Soil Order",
+    where: ["soils/w4"],
+    type: "sim",
+    url: "sims/soil-orders/",
+    desc: "Classify 12 real soil profiles, from Delta peat to the San Joaquin series, by answering the Soil Taxonomy key questions in order. Then review all 12 orders and their root words.",
+    tags: ["soil taxonomy", "soil orders", "diagnostic horizons"]
+  },
+  {
+    title: "Soil Texture, Density, and Porosity",
+    where: ["soils/w5"],
+    type: "sim",
+    url: "sims/soil-texture/",
+    desc: "Find any mix of sand, silt, and clay on the USDA texture triangle and in a mason jar. Then compact a soil with a tractor and watch bulk density rise and large pores disappear.",
+    tags: ["texture triangle", "bulk density", "porosity", "compaction"]
+  },
+  {
+    title: "Decomposition and the C:N Ratio",
+    where: ["soils/w8"],
+    type: "sim",
+    url: "sims/decomposition-cn/",
+    desc: "Mix alfalfa, compost, corn stalks, straw, or sawdust into soil and follow the nitrogen a crop could use for 120 days. See when microbes tie up nitrogen and when they release it.",
+    tags: ["decomposition", "C:N ratio", "immobilization", "mineralization"]
+  },
+  {
+    title: "Salty, Sodic, and Serpentine Soils",
+    where: ["soils/w13"],
+    type: "sim",
+    url: "sims/salt-serpentine/",
+    desc: "Raise salinity and sodium to see crop yields drop and clay disperse, then fix the soil with leaching and gypsum. Lower the calcium-to-magnesium ratio to see why serpentine soils have their own plants.",
+    tags: ["saline", "sodic", "gypsum", "serpentine"]
+  },
+  {
+    title: "Tillage and Soil Health Over the Decades",
+    where: ["soils/w14"],
+    type: "sim",
+    url: "sims/tillage-decades/",
+    desc: "Farm a Central Valley field for 30 years with plowing, reduced tillage, or no-till, with or without residue and cover crops. Compare fast changes (structure, erosion) with slow ones (organic matter).",
+    tags: ["tillage", "no-till", "cover crops", "soil organic matter"]
+  },
+  {
+    title: "Be the Soil Surveyor",
+    where: ["soils/w15"],
+    type: "sim",
+    url: "sims/soil-survey/",
+    desc: "Use landscape clues and 18 auger holes to map six real soil series from the valley floor into the Sierra foothills near Fresno. Check your map and find the inclusions.",
+    tags: ["soil survey", "map units", "inclusions", "soil series"]
+  },
+  {
+    title: "Erosion: The Universal Soil Loss Equation",
+    where: ["soils/w16"],
+    type: "sim",
+    url: "sims/erosion-rusle/",
+    desc: "Change rainfall, soil, slope, cover, and practices to see sheet, rill, and gully erosion. Find a combination that keeps soil loss under the tolerable 5 tons per acre per year.",
+    tags: ["USLE", "erosion", "conservation practices"]
+  },
+  {
+    title: "Soil Carbon and Climate",
+    where: ["soils/w17"],
+    type: "sim",
+    url: "sims/soil-carbon/",
+    desc: "Treat soil carbon like a bank account: add deposits with residue, cover crops, and compost, and watch withdrawals rise with plowing and warming. Then thaw permafrost and see the feedback loop.",
+    tags: ["soil carbon", "climate change", "permafrost", "feedback"]
   },
   {
     title: "Soil Cation Exchange Lab",
-    where: ["soils/chemistry"],
+    where: ["soils/w7"],
     type: "sim",
     url: "sims/soil-cation-exchange/",
     desc: "See why some cations are held more tightly than others, build soils with different CEC and base saturation, and watch roots trade H⁺ for nutrients.",
@@ -203,7 +296,7 @@ const ITEMS = [
   },
   {
     title: "Soil pH: Hydrogen Adsorption & Desorption",
-    where: ["soils/chemistry"],
+    where: ["soils/w2", "soils/w7"],
     type: "sim",
     url: "sims/soil-ph/",
     desc: "Compare two soils side by side as pH changes. Add acid or lime and see how H⁺ and Al³⁺ displace base cations and how buffering differs between sandy and clay soils.",
@@ -219,7 +312,7 @@ const ITEMS = [
   },
   {
     title: "Plant Nutrient Deficiencies",
-    where: ["plants/w13", "soils/chemistry"],
+    where: ["plants/w13", "soils/w9"],
     type: "sim",
     url: "sims/nutrient-deficiency/",
     desc: "Starve a plant of any of the 14 essential mineral nutrients and watch the signs develop. See what each nutrient does, whether the plant can move it from old leaves to new growth, and where to look first. Then practice on real photos: mark the signs, pick the nutrient, and get feedback.",
@@ -235,7 +328,7 @@ const ITEMS = [
   },
   {
     title: "Farm Manager: 10 Years on the Farm",
-    where: ["plants/w15"],
+    where: ["plants/w15", "soils/w10"],
     type: "sim",
     url: "sims/farm-manager/",
     desc: "Choose tillage, nitrogen rate, rotation, and pest control for a Central Valley corn field. Track yield, profit, soil organic matter, nitrate leaching, and pest resistance through droughts and outbreaks.",

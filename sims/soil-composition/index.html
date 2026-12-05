@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What's in a Soil?</title>
+<style>
+
+:root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
+--hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto}
+.back{margin:0 0 6px;font-size:.85rem}.back a{color:var(--accent)}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 8px}
+p.sub{margin:0 0 14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+canvas{width:100%;max-width:100%;display:block;border-radius:8px;touch-action:manipulation}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.9rem;padding:8px 13px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0b1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{color:#0b1512}}
+button.on,button.active{background:var(--soft);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;text-align:center}
+.read div{background:var(--bg);border-radius:8px;padding:8px;font-size:.85rem;color:var(--muted)}
+.read b{display:block;font-size:1.15rem;color:var(--text)}
+.status{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--accent);min-height:2.6em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+table.data{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:8px}
+table.data th,table.data td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.data th{background:var(--soft)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.panel[hidden]{display:none}
+
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+.stack{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}
+@media(max-width:720px){.stack{grid-template-columns:1fr}}
+.fn{display:flex;flex-direction:column;gap:6px}
+.fn button{text-align:left}
+</style>
+<!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../../#soils">&larr; Soil simulations</a></p>
+<h1>What's in a Soil?</h1>
+<p class="sub">A soil is about half solid particles and half open space. Water and air share that open space. Change the soil and the amount of water to see how the mix changes, then explore the jobs soil does.</p>
+<nav class="tabs">
+  <button class="on" data-tab="p1">1. What fills a soil</button>
+  <button data-tab="p2">2. What soil does</button>
+</nav>
+
+<section class="panel" id="p1">
+<div class="card">
+  <div class="stack">
+    <div>
+      <canvas id="cv1"></canvas>
+      <p class="note">Zoomed-in view of the soil. Water clings to particle surfaces and fills the smallest spaces first. Air fills whatever space water leaves.</p>
+    </div>
+    <div>
+      <canvas id="bar"></canvas>
+    </div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <div>
+      <label for="soil">Soil</label>
+      <select id="soil">
+        <option value="loam">Ideal loam topsoil</option>
+        <option value="sand">Sandy soil</option>
+        <option value="clay">Clay soil</option>
+        <option value="compact">Compacted soil (under a tractor path)</option>
+        <option value="peat">Peat (organic soil)</option>
+      </select>
+    </div>
+    <div>
+      <label for="wet">Pore space filled with water <span id="wetV"></span></label>
+      <input type="range" id="wet" min="0" max="100" step="1" value="60">
+      <div class="btns" style="margin-top:4px">
+        <button id="bDry">Dry</button>
+        <button id="bFC">After drainage (field capacity)</button>
+        <button id="bSat">Right after a soaking rain</button>
+      </div>
+    </div>
+  </div>
+  <div class="read">
+    <div>Solids<b id="rSol"></b></div>
+    <div>Pore space<b id="rPor"></b></div>
+    <div>Water<b id="rW"></b></div>
+    <div>Air<b id="rA"></b></div>
+  </div>
+  <div class="status" id="msg1"></div>
+</div>
+</section>
+
+<section class="panel" id="p2" hidden>
+<div class="card">
+  <div class="stack">
+    <canvas id="cv2"></canvas>
+    <div class="fn" id="fnList"></div>
+  </div>
+  <div class="status" id="msg2">Pick one of soil's jobs to see where it happens.</div>
+</div>
+</section>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function setupCanvas(cv, W, H){
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c;
+}
+function rr(c, x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, o){ o = o || {}; c.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px system-ui,Arial,sans-serif'; c.fillStyle = o.color || css('--text'); c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); }
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function fmt(v, d){ return Number(v).toLocaleString(undefined, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+/* Simple line chart. series: [{data:[[x,y],...], color, label, dash}] */
+function lineChart(c, box, series, o){
+  o = o || {};
+  const { x, y, w, h } = box;
+  const xmin = o.xmin ?? 0, xmax = o.xmax ?? 1, ymin = o.ymin ?? 0, ymax = o.ymax ?? 1;
+  const X = v => x + (v - xmin) / (xmax - xmin) * w, Y = v => y + h - (v - ymin) / (ymax - ymin) * h;
+  c.strokeStyle = css('--line'); c.lineWidth = 1;
+  const yt = o.yticks || 4;
+  for (let i = 0; i <= yt; i++){ const v = ymin + (ymax - ymin) * i / yt; c.beginPath(); c.moveTo(x, Y(v)); c.lineTo(x + w, Y(v)); c.stroke(); txt(c, fmt(v, o.ydec || 0), x - 6, Y(v) + 4, { size: 11, align: 'right', color: css('--muted') }); }
+  const xt = o.xticks || 5;
+  for (let i = 0; i <= xt; i++){ const v = xmin + (xmax - xmin) * i / xt; txt(c, o.xraw ? String(Math.round(v)) : fmt(v, 0), X(v), y + h + 16, { size: 11, align: 'center', color: css('--muted') }); }
+  c.strokeStyle = css('--muted'); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h); c.lineTo(x + w, y + h); c.stroke();
+  if (o.xlabel) txt(c, o.xlabel, x + w / 2, y + h + 34, { size: 12, align: 'center', color: css('--muted') });
+  if (o.ylabel){ c.save(); c.translate(x - 44, y + h / 2); c.rotate(-Math.PI / 2); txt(c, o.ylabel, 0, 0, { size: 12, align: 'center', color: css('--muted') }); c.restore(); }
+  (o.hlines || []).forEach(hl => { c.save(); c.setLineDash([6, 5]); c.strokeStyle = hl.color; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, Y(hl.y)); c.lineTo(x + w, Y(hl.y)); c.stroke(); c.restore(); txt(c, hl.label, x + w - 4, Y(hl.y) - 5, { size: 11, align: 'right', color: hl.color }); });
+  series.forEach(s => {
+    if (!s.data.length) return;
+    c.save(); c.strokeStyle = s.color; c.lineWidth = s.width || 2.5; if (s.dash) c.setLineDash(s.dash);
+    c.beginPath(); s.data.forEach((p, i) => { const px = X(p[0]), py = Y(clamp(p[1], ymin, ymax)); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); c.restore();
+  });
+  return { X, Y };
+}
+
+
+/* ---------- Tab 1: composition ---------- */
+// Volume fractions of the whole soil (percent). fc = water at field capacity as % of pore space.
+const SOILS = {
+  loam:    { name: 'ideal loam topsoil', min: 45, om: 5,  por: 50, fc: 60, grain: 13, note: 'This is the textbook "ideal" topsoil: about 45% mineral, 5% organic matter, and 50% pore space.' },
+  sand:    { name: 'sandy soil', min: 59, om: 1,  por: 40, fc: 30, grain: 22, note: 'Sand grains are large, so the spaces between them are large. Water drains out fast, and the soil holds little after a rain.' },
+  clay:    { name: 'clay soil', min: 41, om: 4,  por: 55, fc: 75, grain: 6,  note: 'Clay has the most total pore space, but the pores are tiny. They hold water tightly and drain slowly, so clay stays wet long after rain.' },
+  compact: { name: 'compacted soil', min: 64, om: 2,  por: 34, fc: 88, grain: 12, note: 'Heavy equipment squeezed the particles together. Pore space dropped from about 50% to 34%, and the big pores that hold air were lost first.' },
+  peat:    { name: 'peat', min: 3,  om: 12, por: 85, fc: 70, grain: 9,  note: 'Peat forms where soils stay waterlogged, so dead plants pile up faster than they decay. It is mostly pore space and organic matter.' }
+};
+const W1 = 560, H1 = 380, ctx = setupCanvas($('cv1'), W1, H1);
+const WB = 340, HB = 380, bctx = setupCanvas($('bar'), WB, HB);
+let soil = SOILS.loam, grains = [], blobs = [];
+
+function makeGrains(){
+  const r = mulberry(7 + soil.grain), R = soil.grain;
+  grains = []; blobs = [];
+  // Fill until the solid area matches the solid fraction (approximately).
+  const target = (soil.min) / 100 * W1 * H1, omTarget = soil.om / 100 * W1 * H1;
+  let area = 0, tries = 0;
+  while (area < target && tries < 60000){
+    tries++;
+    const rad = R * (0.6 + r() * 0.8), x = r() * W1, y = r() * H1;
+    let ok = true;
+    for (const g of grains){ const dx = g.x - x, dy = g.y - y; if (dx * dx + dy * dy < Math.pow((g.r + rad) * 0.93, 2)){ ok = false; break; } }
+    if (ok){ grains.push({ x, y, r: rad, shade: r() }); area += Math.PI * rad * rad; }
+  }
+  let oa = 0; tries = 0;
+  while (oa < omTarget && tries < 4000){
+    tries++;
+    const rad = Math.max(4, R * (0.4 + r() * 0.5)), x = r() * W1, y = r() * H1;
+    let ok = true;
+    for (const g of grains){ const dx = g.x - x, dy = g.y - y; if (dx * dx + dy * dy < Math.pow(g.r + rad * 0.6, 2)){ ok = false; break; } }
+    if (ok){ blobs.push({ x, y, r: rad, a: r() * 6 }); oa += Math.PI * rad * rad * 0.8; }
+  }
+  // Distance from sample points in the pore space to the nearest solid surface.
+  // Water of a given amount = a film of thickness d where that share of pore points lie within d.
+  poreD = [];
+  const solids = grains.concat(blobs);
+  for (let i = 0; i < 5000; i++){
+    const x = r() * W1, y = r() * H1; let d = 1e9;
+    for (const g of solids){ const dd = Math.hypot(g.x - x, g.y - y) - g.r; if (dd < d) d = dd; }
+    if (d > 0) poreD.push(d);
+  }
+  poreD.sort((a, b) => a - b);
+}
+let poreD = [];
+function filmFor(wet){ if (!poreD.length) return 0; if (wet >= 0.995) return 1e9; return poreD[Math.min(poreD.length - 1, Math.floor(wet * poreD.length))]; }
+function draw1(){
+  const wet = +$('wet').value / 100;
+  const water = soil.por * wet, air = soil.por - water;
+  ctx.clearRect(0, 0, W1, H1);
+  ctx.save(); rr(ctx, 0, 0, W1, H1, 10); ctx.clip();
+  // pore space = air
+  ctx.fillStyle = css('--air'); ctx.fillRect(0, 0, W1, H1);
+  // water films around solids: thickness grows with wetness; neighbors' films merge in small gaps first
+  if (wet > 0){
+    const film = filmFor(wet);
+    ctx.fillStyle = css('--water');
+    grains.forEach(g => { ctx.beginPath(); ctx.arc(g.x, g.y, g.r + film, 0, 7); ctx.fill(); });
+    blobs.forEach(b => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r + film, 0, 7); ctx.fill(); });
+    if (wet >= 0.995){ ctx.fillRect(0, 0, W1, H1); }
+  }
+  // organic matter
+  blobs.forEach(b => { ctx.fillStyle = css('--om'); ctx.beginPath(); for (let k = 0; k < 7; k++){ const a = b.a + k / 7 * Math.PI * 2, rr2 = b.r * (0.75 + 0.25 * Math.sin(k * 2.3 + b.a)); const px = b.x + Math.cos(a) * rr2, py = b.y + Math.sin(a) * rr2; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); ctx.fill(); });
+  // mineral grains
+  grains.forEach(g => { ctx.fillStyle = g.shade < 0.33 ? css('--min1') : g.shade < 0.66 ? css('--min2') : css('--min3'); ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 7); ctx.fill(); });
+  // a root running through the pores
+  const airPct = air;
+  const stressed = airPct < 10;
+  ctx.strokeStyle = stressed ? '#8f8a7c' : '#f3e6c4'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-10, 40); ctx.bezierCurveTo(160, 90, 260, 150, 420, 210); ctx.bezierCurveTo(480, 232, 530, 270, 575, 300); ctx.stroke();
+  ctx.lineWidth = 2; for (let i = 1; i < 9; i++){ const t = i / 9, x = lerp(20, 540, t), y = 50 + t * 240; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (i % 2 ? 10 : -6), y + (i % 2 ? -14 : 14)); ctx.stroke(); }
+  ctx.restore();
+  ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; rr(ctx, 0.5, 0.5, W1 - 1, H1 - 1, 10); ctx.stroke();
+  // scale label
+  rr(ctx, 10, H1 - 30, 180, 22, 6); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fill();
+  txt(ctx, stressed ? 'Root: short on oxygen' : 'Root: getting enough air', 18, H1 - 15, { size: 12, color: '#fff', bold: true });
+  drawBar(soil.min, soil.om, water, air);
+  $('wetV').textContent = Math.round(wet * 100) + '%';
+  $('rSol').textContent = (soil.min + soil.om) + '%';
+  $('rPor').textContent = soil.por + '%';
+  $('rW').textContent = Math.round(water) + '%';
+  $('rA').textContent = Math.round(air) + '%';
+  let s = `<b>${soil.name[0].toUpperCase() + soil.name.slice(1)}:</b> ${soil.note} `;
+  const fcW = soil.fc / 100;
+  if (wet >= 0.99) s += 'Every pore is full of water (saturated). With no air, roots and most soil organisms cannot get oxygen. Within a day or two, gravity drains water out of the larger pores.';
+  else if (wet <= 0.06) s += 'The soil is very dry. Only a thin film of water clings tightly to particle surfaces, too tightly for roots to pull it away.';
+  else if (Math.abs(wet - fcW) < 0.04) s += `This is about <b>field capacity</b> for this soil, the water left after gravity drains the large pores. Water is ${Math.round(water)}% and air is ${Math.round(air)}% of the soil volume.`;
+  else if (wet > fcW) s += 'There is more water than this soil can hold against gravity, so the extra will drain down through the larger pores.';
+  else s += 'Water has been used by plants or evaporated, so air has moved into more of the pores.';
+  if (stressed && wet < 0.99) s += ' <b>Air is below 10% of the soil volume</b>, which is about where roots start running short of oxygen.';
+  $('msg1').innerHTML = s;
+}
+function drawBar(mn, om, w, a){
+  bctx.clearRect(0, 0, WB, HB);
+  const x = 30, y = 20, bw = 90, bh = HB - 50;
+  const parts = [['Air', a, css('--air'), css('--text')], ['Water', w, css('--water'), '#fff'], ['Organic matter', om, css('--om'), '#fff'], ['Mineral', mn, css('--min2'), '#1c2620']];
+  let yy = y;
+  parts.forEach(p => {
+    const hh = bh * p[1] / 100;
+    bctx.fillStyle = p[2]; bctx.fillRect(x, yy, bw, hh);
+    if (hh > 0.5){
+      const mid = yy + hh / 2;
+      bctx.strokeStyle = css('--muted'); bctx.lineWidth = 1; bctx.beginPath(); bctx.moveTo(x + bw + 2, mid); bctx.lineTo(x + bw + 18, mid); bctx.stroke();
+      txt(bctx, `${p[0]}: ${Math.round(p[1])}%`, x + bw + 22, mid + 4, { size: 13, bold: true });
+    }
+    yy += hh;
+  });
+  bctx.strokeStyle = css('--text'); bctx.lineWidth = 1.5; bctx.strokeRect(x, y, bw, bh);
+  // brackets for pore space vs solids
+  const pTop = y, pBot = y + bh * soil.por / 100;
+  bctx.strokeStyle = css('--accent'); bctx.lineWidth = 2;
+  bctx.beginPath(); bctx.moveTo(x - 8, pTop + 2); bctx.lineTo(x - 14, pTop + 2); bctx.lineTo(x - 14, pBot - 2); bctx.lineTo(x - 8, pBot - 2); bctx.stroke();
+  bctx.save(); bctx.translate(x - 20, (pTop + pBot) / 2); bctx.rotate(-Math.PI / 2); txt(bctx, 'pore space', 0, 0, { size: 11, align: 'center', color: css('--accent'), bold: true }); bctx.restore();
+  txt(bctx, '% of soil volume', x + bw / 2, HB - 10, { size: 12, align: 'center', color: css('--muted') });
+}
+function setSoil(){ soil = SOILS[$('soil').value]; makeGrains(); $('wet').value = soil.fc; draw1(); }
+$('soil').onchange = setSoil;
+$('wet').oninput = draw1;
+$('bDry').onclick = () => { $('wet').value = 4; draw1(); };
+$('bFC').onclick = () => { $('wet').value = soil.fc; draw1(); };
+$('bSat').onclick = () => { $('wet').value = 100; draw1(); };
+
+/* ---------- Tab 2: functions ---------- */
+const W2 = 620, H2 = 400, c2 = setupCanvas($('cv2'), W2, H2), GY = 210;
+const FNS = [
+  { id: 'plants', name: 'Grows plants', x: 120, y: 175, r: 70,
+    t: 'Soil anchors roots and supplies plants with water, nutrients, and air. The FAO estimates that about 95% of our food is grown, directly or indirectly, in soil.' },
+  { id: 'water', name: 'Stores and cleans water', x: 300, y: 300, r: 80,
+    t: 'Rain soaks into soil instead of running off, which reduces flooding. Soil stores water for plants, and as water moves down to the groundwater, soil particles and microbes filter out and break down many pollutants.' },
+  { id: 'recycle', name: 'Recycles nutrients and wastes', x: 470, y: 228, r: 50,
+    t: 'Fungi, bacteria, earthworms, and other decomposers break down fallen leaves, roots, and manure. That releases nitrogen, phosphorus, and other nutrients that plants take up again.' },
+  { id: 'habitat', name: 'Habitat for organisms', x: 200, y: 262, r: 46,
+    t: 'Soil is one of the most crowded habitats on Earth. A single gram of healthy topsoil can hold hundreds of millions of bacteria, plus fungi, protists, nematodes, mites, insects, and earthworms.' },
+  { id: 'build', name: 'Supports buildings and roads', x: 540, y: 170, r: 62,
+    t: 'Houses, roads, and pipelines all sit on soil. Engineers test soils first, because clays that shrink when dry and swell when wet can crack foundations, and soft, wet soils can settle or slide.' },
+  { id: 'carbon', name: 'Stores carbon', x: 300, y: 248, r: 60,
+    t: 'Soil organic matter is about half carbon. The world\'s soils store more carbon than the atmosphere and all plants combined, so how we manage soil affects the climate.' }
+];
+let sel = null, pulse = 0;
+FNS.forEach(f => { const b = document.createElement('button'); b.textContent = f.name; b.dataset.fn = f.id; b.onclick = () => { sel = f; [...$('fnList').children].forEach(x => x.classList.toggle('on', x === b)); $('msg2').innerHTML = `<b>${f.name}.</b> ${f.t}`; draw2(); }; $('fnList').appendChild(b); });
+function draw2(){
+  const c = c2; c.clearRect(0, 0, W2, H2);
+  c.save(); rr(c, 0, 0, W2, H2, 10); c.clip();
+  c.fillStyle = css('--sky'); c.fillRect(0, 0, W2, GY);
+  // cloud and rain
+  c.fillStyle = '#c7d1db'; [[300, 40, 26], [326, 34, 30], [356, 42, 24], [280, 46, 18]].forEach(p => { c.beginPath(); c.arc(p[0], p[1], p[2], 0, 7); c.fill(); });
+  c.strokeStyle = css('--water'); c.lineWidth = 2; for (let i = 0; i < 8; i++){ const x = 272 + i * 12; c.beginPath(); c.moveTo(x, 66); c.lineTo(x - 5, 84); c.stroke(); }
+  // soil horizons
+  c.fillStyle = css('--hA'); c.fillRect(0, GY, W2, 60);
+  c.fillStyle = css('--hB'); c.fillRect(0, GY + 60, W2, 70);
+  c.fillStyle = css('--hC'); c.fillRect(0, GY + 130, W2, 40);
+  c.fillStyle = css('--water'); c.globalAlpha = .55; c.fillRect(0, GY + 170, W2, H2 - GY - 170); c.globalAlpha = 1;
+  txt(c, 'groundwater', 12, H2 - 10, { size: 11, color: '#fff', bold: true });
+  // leaf litter
+  c.fillStyle = '#9a6b2f'; for (let i = 0; i < 40; i++){ c.fillRect(380 + (i * 37 % 160), GY - 3 + (i % 3), 7, 3); }
+  // crops with roots
+  for (let i = 0; i < 4; i++){ const x = 60 + i * 40; c.strokeStyle = '#3f8f3f'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, GY); c.lineTo(x, GY - 60); c.stroke(); c.fillStyle = '#6fbf5a'; [[-1, 20], [1, 34], [-1, 46]].forEach(l => { c.beginPath(); c.ellipse(x + l[0] * 9, GY - l[1], 10, 4, l[0] * .5, 0, 7); c.fill(); }); c.fillStyle = '#e0b84a'; c.beginPath(); c.ellipse(x, GY - 64, 4, 8, 0, 0, 7); c.fill();
+    c.strokeStyle = '#f3e6c4'; c.lineWidth = 1.5; for (let k = -2; k <= 2; k++){ c.beginPath(); c.moveTo(x, GY); c.quadraticCurveTo(x + k * 6, GY + 30, x + k * 10, GY + 55 + Math.abs(k) * -6); c.stroke(); } }
+  // tree
+  c.fillStyle = '#6b4a2b'; c.fillRect(462, GY - 70, 12, 70); c.fillStyle = '#2f7d3a'; c.beginPath(); c.arc(468, GY - 92, 36, 0, 7); c.fill();
+  // house on foundation
+  c.fillStyle = '#d7c6a8'; c.fillRect(505, GY - 64, 80, 64); c.fillStyle = '#8b3a2e'; c.beginPath(); c.moveTo(498, GY - 64); c.lineTo(545, GY - 102); c.lineTo(592, GY - 64); c.fill();
+  c.fillStyle = '#6b6b6b'; c.fillRect(500, GY, 90, 14); c.fillStyle = '#5a4a3a'; c.fillRect(536, GY - 36, 16, 36);
+  // road
+  c.fillStyle = '#555'; c.fillRect(600, GY - 4, 30, 6);
+  // earthworm and microbes
+  c.strokeStyle = '#c2667a'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(178, 262); c.bezierCurveTo(192, 250, 206, 276, 222, 262); c.stroke();
+  c.fillStyle = '#f1f1f1'; for (let i = 0; i < 14; i++){ c.beginPath(); c.arc(440 + (i * 23 % 70), 222 + (i * 13 % 26), 2, 0, 7); c.fill(); }
+  // water arrows down
+  c.strokeStyle = '#1d4ed8'; c.lineWidth = 2; [[300, 220], [330, 240], [270, 250]].forEach(p => { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0], p[1] + 70); c.stroke(); c.beginPath(); c.moveTo(p[0] - 5, p[1] + 62); c.lineTo(p[0], p[1] + 70); c.lineTo(p[0] + 5, p[1] + 62); c.stroke(); });
+  // carbon dots (dark organic matter) in A horizon
+  c.fillStyle = 'rgba(30,20,10,.55)'; for (let i = 0; i < 30; i++){ c.beginPath(); c.arc(250 + (i * 29 % 110), GY + 8 + (i * 17 % 46), 3, 0, 7); c.fill(); }
+  txt(c, 'Topsoil (A horizon)', W2 - 8, GY + 50, { size: 11, align: 'right', color: '#fff', bold: true });
+  txt(c, 'Subsoil (B horizon)', W2 - 8, GY + 120, { size: 11, align: 'right', color: '#fff', bold: true });
+  c.restore();
+  if (sel){
+    const a = 0.55 + 0.35 * Math.sin(pulse);
+    c.save(); c.strokeStyle = css('--accent2'); c.lineWidth = 4; c.globalAlpha = a; c.setLineDash([10, 6]);
+    c.beginPath(); c.arc(sel.x, sel.y, sel.r, 0, 7); c.stroke(); c.restore();
+    rr(c, 10, 10, 230, 28, 8); c.fillStyle = 'rgba(0,0,0,.6)'; c.fill();
+    txt(c, sel.name, 20, 29, { size: 14, color: '#fff', bold: true });
+  }
+}
+let t0 = performance.now();
+function loop(now){ const dt = (now - t0) / 1000; t0 = now; if (sel && !$('p2').hidden){ pulse += dt * 2.2; draw2(); } requestAnimationFrame(loop); }
+
+/* ---------- tabs and theme ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== b.dataset.tab);
+  if (b.dataset.tab === 'p2') draw2(); else draw1();
+});
+function themeVars(){
+  const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const r = document.documentElement.style;
+  r.setProperty('--air', dark ? '#3a4650' : '#eef3f7');
+  r.setProperty('--water', dark ? '#2f7fc4' : '#4a9fe0');
+  r.setProperty('--om', dark ? '#4a3420' : '#3b2a1a');
+  r.setProperty('--min1', '#c9a979'); r.setProperty('--min2', '#d9bf94'); r.setProperty('--min3', '#b8946a');
+  r.setProperty('--hA', '#4a3523'); r.setProperty('--hB', '#8a6440'); r.setProperty('--hC', '#a88a68');
+}
+themeVars();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { themeVars(); draw1(); draw2(); });
+setSoil(); draw2(); requestAnimationFrame(loop);
+})();
+</script>
+<script>
+window.A11Y = {
+  img: [
+    ['#cv1', 'Zoomed-in view of soil: tan mineral grains and dark organic matter, with the pore space between them shown blue where filled with water and pale where filled with air. A root runs through the pores. The numbers below the picture give the percent solids, pore space, water, and air.'],
+    ['#bar', 'A bar showing the soil volume split into mineral, organic matter, water, and air, with each percent labeled.'],
+    ['#cv2', 'A landscape cross section with crops, a tree, a house, rain, topsoil, subsoil, and groundwater. The selected soil function is circled; its explanation appears in the text box below.']
+  ],
+  live: ['#msg1', '#msg2'],
+  pressed: [['#fnList button', 'on']]
+};
+</script>
+<!--SIM-NOTICE-->
+<style>
+.sim-notice{max-width:1180px;margin:28px auto 24px;padding:14px 18px 4px;border-top:1px solid rgba(127,127,127,.4);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;box-sizing:border-box}
+.sim-notice p{margin:4px 0 8px}
+.sim-notice a{color:inherit;text-decoration:underline;font-weight:600}
+.sim-notice .ai{font-weight:700}
+.sim-notice button{font:inherit;padding:6px 14px;min-height:36px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sim-notice button[aria-pressed="true"]{background:rgba(127,127,127,.18)}
+html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html *{scroll-behavior:auto!important}}
+</style>
+<footer class="sim-notice" role="contentinfo" aria-label="About this page">
+<p><span class="ai">AI-generated content.</span> This page was created with generative AI (Claude, by Anthropic) under the direction of Dr. Malachi Whitford, Clovis Community College. It is a simplified teaching model and may contain errors or simplifications, so check important facts against your course materials.</p>
+<p>&copy; 2026 Malachi Whitford. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>. You may share and adapt it for non-commercial purposes if you give credit and share your version under the same license.</p>
+<p><button type="button" id="simMotionToggle" aria-pressed="false">Pause all animation</button></p>
+</footer>
+<script>
+(function(){
+  var raw=window.requestAnimationFrame.bind(window),paused=false,queue=[],btn=document.getElementById('simMotionToggle');
+  window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raw(cb)};
+  function set(v){paused=v;document.documentElement.classList.toggle('sim-paused',v);btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'Resume animation':'Pause all animation';
+    if(!v){var q=queue;queue=[];q.forEach(function(cb){raw(cb)})}}
+  btn.addEventListener('click',function(){set(!paused)});
+})();
+</script>
+<!--/SIM-NOTICE-->
+<!-- ===== Accessibility layer (WCAG 2.1 AA). Page-specific settings are in window.A11Y above. ===== -->
+<style id="a11y-css">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible{outline:3px solid #1557b0!important;outline-offset:2px!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#8ab4f8!important}}
+</style>
+<script>
+(function(){
+  var C = window.A11Y || {};
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clean(s){ return String(s || '').replace(/\s+/g, ' ').replace(/[\s:]+$/, '').trim(); }
+  function matchCfg(map, el, dflt){
+    var out = dflt;
+    if (!map) return out;
+    Object.keys(map).forEach(function(sel){
+      if (el.matches(sel)){ var v = map[sel]; out = (typeof v === 'function') ? v(el, out) : v; }
+    });
+    return out;
+  }
+
+  /* Extra page CSS (contrast fixes, focus styles for custom widgets) */
+  if (C.css){ var st = document.createElement('style'); st.textContent = C.css; document.head.appendChild(st); }
+
+  /* Main landmark */
+  if (!document.querySelector('main,[role="main"]')){
+    var m = document.querySelector(C.main || '.wrap');
+    if (m) m.setAttribute('role', 'main');
+  }
+
+  /* Screen-reader announcer (polite). Only speaks after the user has interacted. */
+  var ann = document.createElement('div');
+  ann.className = 'sr-only'; ann.setAttribute('aria-live', 'polite'); ann.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(ann);
+  var lastAct = -1e9;
+  ['input', 'change', 'click', 'keydown'].forEach(function(e){
+    document.addEventListener(e, function(){ lastAct = performance.now(); }, true);
+  });
+  function say(t){ ann.textContent = ''; setTimeout(function(){ ann.textContent = t; }, 50); }
+  window.A11Y_say = say;
+
+  /* Accessible names and spoken values for sliders, dropdowns and text fields */
+  function labelFor(el){
+    if (el.labels && el.labels.length) return el.labels[0];
+    var p = el.previousElementSibling;
+    while (p){ if (p.tagName === 'LABEL') return p; p = p.previousElementSibling; }
+    return null;
+  }
+  $$('input[type="range"],select,input[type="number"],input[type="text"],input[type="search"],textarea').forEach(function(el){
+    var lab = labelFor(el);
+    var vals = lab ? $$('[id],.val', lab).filter(function(x){ return x !== el && !x.contains(el) && !el.contains(x) && x.tagName !== 'INPUT' && x.tagName !== 'SELECT'; }) : [];
+    var name = null;
+    if (lab){
+      var cl = lab.cloneNode(true);
+      $$('[id],.val,input,select,textarea', cl).forEach(function(x){ x.remove(); });
+      var t = clean(cl.textContent);
+      var associated = el.labels && el.labels.length;
+      if (t && (vals.length || !associated)) name = t;
+    }
+    if (!name && !lab && !el.getAttribute('aria-label') && el.placeholder) name = clean(el.placeholder.replace(/\(.*?\)|…|\.\.\./g, ''));
+    name = matchCfg(C.names, el, name);
+    if (name) el.setAttribute('aria-label', name);
+
+    if (el.type === 'range'){
+      var unit = matchCfg(C.units, el, '');
+      var upd = function(){
+        var t = vals.map(function(v){ return clean(v.textContent); }).filter(Boolean).join(' ');
+        if (!t) t = el.value;
+        if (unit && t.indexOf(unit.trim()) < 0) t += ' ' + unit;
+        if (t && t !== el.value) el.setAttribute('aria-valuetext', t); else el.removeAttribute('aria-valuetext');
+      };
+      vals.forEach(function(v){ new MutationObserver(upd).observe(v, {childList:true, characterData:true, subtree:true}); });
+      el.addEventListener('input', function(){ setTimeout(upd, 0); });
+      upd();
+    }
+  });
+
+  /* Tabs: proper tab roles, selected state, and arrow-key navigation */
+  $$('nav').forEach(function(nav){
+    var btns = $$('button[data-tab]', nav).filter(function(b){ return document.getElementById(b.dataset.tab); });
+    if (btns.length < 2) return;
+    var activeCls = btns.some(function(b){ return b.classList.contains('active'); }) ? 'active' : 'on';
+    nav.setAttribute('role', 'tablist');
+    if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', C.tabsLabel || 'Sections');
+    btns.forEach(function(b){
+      var p = document.getElementById(b.dataset.tab);
+      if (!b.id) b.id = 'tab-' + b.dataset.tab;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+    });
+    var sync = function(){
+      btns.forEach(function(x){ var on = x.classList.contains(activeCls); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    };
+    btns.forEach(function(x){ new MutationObserver(sync).observe(x, {attributes:true, attributeFilter:['class']}); });
+    nav.addEventListener('keydown', function(e){
+      var i = btns.indexOf(document.activeElement); if (i < 0) return;
+      var j = null, n = btns.length;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j !== null){ e.preventDefault(); btns[j].click(); btns[j].focus(); }
+    });
+    sync();
+  });
+
+  /* Toggle buttons: expose on/off state */
+  (C.pressed || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(b){
+      var s = function(){ b.setAttribute('aria-pressed', b.classList.contains(pair[1]) ? 'true' : 'false'); };
+      new MutationObserver(s).observe(b, {attributes:true, attributeFilter:['class']}); s();
+    });
+  });
+
+  /* Text alternatives for canvases and diagrams */
+  (C.img || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el, i){
+      var d = (typeof pair[1] === 'function') ? pair[1](el, i) : pair[1];
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', d);
+    });
+  });
+  (C.groups || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el){ el.setAttribute('role', 'group'); el.setAttribute('aria-label', pair[1]); });
+  });
+  (C.hidden || []).forEach(function(sel){ $$(sel).forEach(function(el){ el.setAttribute('aria-hidden', 'true'); }); });
+
+  /* Announce result text when it changes after the student does something */
+  var regions = [];
+  function txt(el){ return clean(el.innerText !== undefined ? el.innerText : el.textContent); }
+  (C.live || []).forEach(function(sel){ $$(sel).forEach(function(el){ regions.push({el:el, last:txt(el), dirty:false}); }); });
+  var timer = null, first = 0;
+  function flush(){
+    first = 0;
+    var parts = regions.filter(function(r){ return r.dirty && r.el.offsetParent !== null && r.last; }).map(function(r){ return r.last; });
+    regions.forEach(function(r){ r.dirty = false; });
+    if (parts.length) say(parts.join('. '));
+  }
+  function check(){
+    var changed = false;
+    regions.forEach(function(r){ var t = txt(r.el); if (t !== r.last){ r.last = t; r.dirty = true; changed = true; } });
+    if (!changed) return;
+    var now = performance.now();
+    if (now - lastAct > 12000){ regions.forEach(function(r){ r.dirty = false; }); return; }
+    if (!first) first = now;
+    clearTimeout(timer);
+    timer = setTimeout(flush, Math.max(0, Math.min(900, 4000 - (now - first))));
+  }
+  regions.forEach(function(r){ new MutationObserver(check).observe(r.el, {childList:true, characterData:true, subtree:true}); });
+})();
+</script>
+<script src="../mobile.js"></script>
+
+</body>
+</html>

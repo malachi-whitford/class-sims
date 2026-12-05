@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grow a Soil Profile</title>
+<style>
+
+:root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
+--hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto}
+.back{margin:0 0 6px;font-size:.85rem}.back a{color:var(--accent)}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 8px}
+p.sub{margin:0 0 14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+canvas{width:100%;max-width:100%;display:block;border-radius:8px;touch-action:manipulation}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.9rem;padding:8px 13px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0b1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{color:#0b1512}}
+button.on,button.active{background:var(--soft);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;text-align:center}
+.read div{background:var(--bg);border-radius:8px;padding:8px;font-size:.85rem;color:var(--muted)}
+.read b{display:block;font-size:1.15rem;color:var(--text)}
+.status{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--accent);min-height:2.6em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+table.data{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:8px}
+table.data th,table.data td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.data th{background:var(--soft)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.panel[hidden]{display:none}
+
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+.ctrls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:820px){.ctrls{grid-template-columns:1fr 1fr}}
+.ctrls label{display:block;margin:0 0 4px}
+.ctrls select{width:100%}
+.order{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] .order{color:#0b1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .order{color:#0b1512}}
+.procs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:720px){.procs{grid-template-columns:1fr 1fr}}
+.procs>div{background:var(--bg);border-radius:8px;padding:8px;font-size:.84rem}
+.procs b{display:block;font-size:.9rem;margin-bottom:2px}
+.meter{height:7px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+</style>
+<!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../../#soils">&larr; Soil simulations</a></p>
+<h1>Grow a Soil Profile</h1>
+<p class="sub">Soils form from five factors: <b>climate, organisms, relief (slope), parent material, and time</b>. Set the first four, then run time forward and watch horizons develop.</p>
+<div class="card">
+  <div class="ctrls">
+    <div><label for="pm">Parent material</label>
+      <select id="pm"><option value="granite">Granite bedrock (Sierra foothills)</option><option value="alluvium">River sediment (valley floor)</option><option value="ash">Volcanic ash (Cascades)</option></select></div>
+    <div><label for="cl">Climate</label>
+      <select id="cl"><option value="med">Hot, dry summers and wet winters (Fresno)</option><option value="desert">Desert (Mojave)</option><option value="wet">Cool and very wet (North Coast)</option></select></div>
+    <div><label for="veg">Organisms (vegetation)</label>
+      <select id="veg"><option value="grass">Grassland</option><option value="shrub">Sparse desert shrubs</option><option value="forest">Conifer forest</option></select></div>
+    <div><label for="slope">Relief (slope)</label>
+      <select id="slope"><option value="flat">Flat</option><option value="gentle">Gentle slope</option><option value="steep">Steep slope</option></select></div>
+  </div>
+  <label for="time" style="margin-top:12px">Time since the soil started forming <span id="timeV"></span></label>
+  <input type="range" id="time" min="0" max="100" step="0.5" value="0">
+  <div class="btns">
+    <button class="primary" id="play">Run time forward</button>
+    <button id="reset">Back to time zero</button>
+  </div>
+  <canvas id="cv" style="margin-top:10px"></canvas>
+  <div class="procs" id="procs"></div>
+  <div class="status" id="msg"></div>
+</div>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function setupCanvas(cv, W, H){
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c;
+}
+function rr(c, x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, o){ o = o || {}; c.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px system-ui,Arial,sans-serif'; c.fillStyle = o.color || css('--text'); c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); }
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function fmt(v, d){ return Number(v).toLocaleString(undefined, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+/* Simple line chart. series: [{data:[[x,y],...], color, label, dash}] */
+function lineChart(c, box, series, o){
+  o = o || {};
+  const { x, y, w, h } = box;
+  const xmin = o.xmin ?? 0, xmax = o.xmax ?? 1, ymin = o.ymin ?? 0, ymax = o.ymax ?? 1;
+  const X = v => x + (v - xmin) / (xmax - xmin) * w, Y = v => y + h - (v - ymin) / (ymax - ymin) * h;
+  c.strokeStyle = css('--line'); c.lineWidth = 1;
+  const yt = o.yticks || 4;
+  for (let i = 0; i <= yt; i++){ const v = ymin + (ymax - ymin) * i / yt; c.beginPath(); c.moveTo(x, Y(v)); c.lineTo(x + w, Y(v)); c.stroke(); txt(c, fmt(v, o.ydec || 0), x - 6, Y(v) + 4, { size: 11, align: 'right', color: css('--muted') }); }
+  const xt = o.xticks || 5;
+  for (let i = 0; i <= xt; i++){ const v = xmin + (xmax - xmin) * i / xt; txt(c, o.xraw ? String(Math.round(v)) : fmt(v, 0), X(v), y + h + 16, { size: 11, align: 'center', color: css('--muted') }); }
+  c.strokeStyle = css('--muted'); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h); c.lineTo(x + w, y + h); c.stroke();
+  if (o.xlabel) txt(c, o.xlabel, x + w / 2, y + h + 34, { size: 12, align: 'center', color: css('--muted') });
+  if (o.ylabel){ c.save(); c.translate(x - 44, y + h / 2); c.rotate(-Math.PI / 2); txt(c, o.ylabel, 0, 0, { size: 12, align: 'center', color: css('--muted') }); c.restore(); }
+  (o.hlines || []).forEach(hl => { c.save(); c.setLineDash([6, 5]); c.strokeStyle = hl.color; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, Y(hl.y)); c.lineTo(x + w, Y(hl.y)); c.stroke(); c.restore(); txt(c, hl.label, x + w - 4, Y(hl.y) - 5, { size: 11, align: 'right', color: hl.color }); });
+  series.forEach(s => {
+    if (!s.data.length) return;
+    c.save(); c.strokeStyle = s.color; c.lineWidth = s.width || 2.5; if (s.dash) c.setLineDash(s.dash);
+    c.beginPath(); s.data.forEach((p, i) => { const px = X(p[0]), py = Y(clamp(p[1], ymin, ymax)); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); c.restore();
+  });
+  return { X, Y };
+}
+
+const W = 920, H = 520, ctx = setupCanvas($('cv'), W, H);
+const PX = 330, PW = 200, PTOP = 150, CM = 1.75; // profile x, width, ground y, px per cm
+const CLIM = { med: { wet: 0.5, warm: 0.8, name: 'Mediterranean' }, desert: { wet: 0.1, warm: 1.0, name: 'desert' }, wet: { wet: 1.0, warm: 0.45, name: 'cool, wet' } };
+const PM = { granite: { dmax: 150, rate: 1.0, rock: true, name: 'granite' }, alluvium: { dmax: 210, rate: 2.5, rock: false, name: 'river sediment' }, ash: { dmax: 180, rate: 2.0, rock: true, name: 'volcanic ash' } };
+const SLOPE = { flat: { f: 1, name: 'flat' }, gentle: { f: 0.75, name: 'gentle slope' }, steep: { f: 0.35, name: 'steep slope' } };
+const timeOf = v => v <= 0 ? 0 : Math.pow(10, v * 0.057) - 1; // 0 .. ~500,000 years
+const sat = (t, tau) => 1 - Math.exp(-t / tau);
+let playing = false, flow = 0;
+
+function model(){
+  const c = CLIM[$('cl').value], p = PM[$('pm').value], s = SLOPE[$('slope').value], veg = $('veg').value;
+  const t = timeOf(+$('time').value);
+  const W_ = c.wet * (0.45 + 0.55 * c.warm); // weathering intensity
+  const tau = 26000 / (p.rate * (0.25 + W_));
+  const depth = p.dmax * sat(t, tau) * s.f + (p.rock ? 0 : 0);
+  const H = []; // horizons top to bottom: {k, label, cm, color, desc}
+  const vegF = veg === 'grass' ? 1 : veg === 'forest' ? 0.5 : 0.15;
+  const moist = c.wet;
+  // O horizon: forest litter
+  if (veg === 'forest' && t > 150) H.push({ k: 'O', cm: (moist > 0.7 ? 6 : 4) * sat(t, 400), color: '#2b1d12', desc: 'leaf and needle litter' });
+  // A horizon: organic matter mixed into mineral soil
+  // Grass builds the thickest A, but hot summers burn organic matter off fast (foothill grasslands near Fresno have thinner, lighter A horizons than cool coastal prairies).
+  const GRASS_A = { wet: 45, med: 22, desert: 6 };
+  let Aeq = veg === 'grass' ? GRASS_A[$('cl').value] : veg === 'forest' ? 12 : 4;
+  if ($('cl').value === 'desert') Aeq = Math.min(Aeq, 6);
+  let A = Aeq * sat(t, 1500) * (0.55 + 0.45 * s.f);
+  const dark = clamp(vegF * (0.4 + moist) * (1.2 - 0.5 * c.warm), 0, 1) * sat(t, 3000);
+  if (t > 30) H.push({ k: 'A', cm: A, color: mix('#a08060', '#2e2116', dark), desc: 'topsoil darkened by organic matter' });
+  // E horizon (forest, wet): bleached by acids from conifer litter
+  // Spodosols need acidic litter plus sandy, acidic parent material (weathered granite), and lots of water
+  const podz = veg === 'forest' && moist > 0.7 && $('pm').value === 'granite' && t > 2000;
+  if (podz) H.push({ k: 'E', cm: 14 * sat(t - 2000, 6000) * s.f, color: '#d8cfc0', desc: 'pale, leached zone' });
+  if (podz) H.push({ k: 'Bs', cm: 22 * sat(t - 2000, 8000) * s.f, color: '#9a4f1e', desc: 'iron, aluminum, and humus washed down from the E' });
+  // Bw (color/structure change only)
+  const young = t > 1500 ? 28 * sat(t - 1500, 6000) * s.f : 0;
+  // Bt (clay accumulation) needs water moving through and long time
+  const btStart = moist >= 0.5 ? 9000 : 80000;
+  // Erosion on slopes keeps stripping the top, so clay never accumulates much there (s.f squared)
+  const Bt = (t > btStart && !podz) ? 65 * sat(t - btStart, 40000) * s.f * s.f * (moist >= 0.5 ? 1 : 0.35) : 0;
+  const strongBt = Bt > 12;
+  const ash = $('pm').value === 'ash';
+  if (young > 1 && !strongBt && !podz) H.push({ k: 'Bw', cm: young, color: ash ? '#7a5a3a' : '#b07a48', desc: ash ? 'weathered ash with low-density, glassy minerals' : 'slightly reddened and blocky, little clay added' });
+  if (strongBt) H.push({ k: 'Bt', cm: Bt + (podz ? 0 : young * 0.5), color: moist >= 1 && t > 150000 ? '#a3401f' : '#9c5a2e', desc: 'clay washed down from above and coated on peds' });
+  // Bk (carbonates): where water does not leach all the way through
+  const bkStart = moist <= 0.15 ? 4000 : moist <= 0.5 && veg === 'grass' ? 30000 : 1e12;
+  const Bk = t > bkStart ? (moist <= 0.15 ? 40 : 18) * sat(t - bkStart, 30000) * s.f : 0;
+  if (Bk > 1) H.push({ k: 'Bk', cm: Bk, color: '#e7dfcf', desc: 'white calcium carbonate left where water stops sinking', fleck: true });
+  // Duripan: silica-cemented hardpan, old flat valley terraces in a Mediterranean climate (like the San Joaquin series)
+  const duri = $('pm').value === 'alluvium' && $('cl').value === 'med' && $('slope').value === 'flat' && t > 100000;
+  if (duri) H.push({ k: 'Bqm', cm: 25 * sat(t - 100000, 60000), color: '#8f8a7a', desc: 'hardpan cemented by silica' });
+  // scale everything to fit within the weathered depth; the rest is C
+  let used = H.reduce((a, h) => a + h.cm, 0) - (H[0] && H[0].k === 'O' ? H[0].cm : 0);
+  const room = Math.max(depth, used);
+  const C = Math.max(0, room - used);
+  if (C > 0.5) H.push({ k: 'C', cm: C, color: p.rock ? (ash ? '#8b7d70' : '#c8b9a4') : '#b9a689', desc: p.rock ? 'loosened, weathered parent material' : 'little-changed river sediment' });
+  return { t, depth: room, H, A, Bt, Bk, podz, duri, strongBt, young, ash, c, p, s, veg, moist, dark };
+}
+function mix(a, b, t){ const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16)); return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], t)).toString(16).padStart(2, '0')).join(''); }
+function order(m){
+  const k = m.H.map(h => h.k);
+  if (m.t < 100) return ['No soil yet', 'Fresh parent material. Soil horizons take time to form.'];
+  if (m.podz && m.H.find(h => h.k === 'Bs').cm > 5) return ['Spodosol', 'Acids from conifer litter leach iron, aluminum, and humus out of the E and deposit them in a reddish Bs horizon.'];
+  if (m.ash && m.t > 800 && m.t < 80000 && m.moist >= 0.5) return ['Andisol', 'Weathered volcanic ash makes light, porous soil that holds lots of water and phosphorus.'];
+  if (m.c === CLIM.desert && (m.Bk > 5 || m.strongBt)) return ['Aridisol', 'Too little water to leach the soil, so carbonates (and sometimes clay) build up in the subsoil.'];
+  if (m.strongBt && m.moist >= 1 && m.t > 150000) return ['Ultisol', 'Very old and heavily leached. Most base cations (calcium, magnesium) are gone, leaving an acidic, red clay subsoil.'];
+  if (m.veg === 'grass' && m.A >= 25 && m.dark > 0.55) return ['Mollisol', 'A thick, dark topsoil built by grass roots that die and add organic matter deep into the soil every year.'];
+  if (m.strongBt) return ['Alfisol', 'A clay-enriched Bt horizon, but leaching has not removed most of the base cations.' + (m.duri ? ' California\'s state soil, the San Joaquin series, is this kind of Alfisol.' : '')];
+  if (k.includes('Bw') && m.young > 8) return ['Inceptisol', 'An early-stage B horizon: color and structure have changed, but little clay has moved yet.'];
+  return ['Entisol', 'Very little horizon development so far, usually just an A over C. Common on young river deposits and steep, eroding slopes.'];
+}
+function drawLandscape(m){
+  // sky
+  ctx.fillStyle = css('--sky'); ctx.fillRect(0, 0, W, PTOP);
+  const slope = $('slope').value, ang = slope === 'flat' ? 0 : slope === 'gentle' ? 0.08 : 0.22;
+  // ground surface line across the scene (profile sits at center)
+  const gy = x => PTOP - (x - PX - PW / 2) * ang;
+  // thin band of ground along the surface; below it the page background keeps labels readable
+  ctx.fillStyle = mix('#b7a284', '#4a3523', clamp(m.dark, 0, 1));
+  ctx.beginPath(); ctx.moveTo(0, gy(0)); ctx.lineTo(W, gy(W)); ctx.lineTo(W, gy(W) + 16); ctx.lineTo(0, gy(0) + 16); ctx.fill();
+  ctx.fillStyle = css('--card'); ctx.beginPath(); ctx.moveTo(0, gy(0) + 16); ctx.lineTo(W, gy(W) + 16); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+  // vegetation along the surface (not over the profile window)
+  const veg = m.veg, n = veg === 'forest' ? 7 : veg === 'grass' ? 40 : 9;
+  const r = mulberry(3);
+  for (let i = 0; i < n; i++){
+    const x = 20 + r() * (W - 40); if (x > PX - 30 && x < PX + PW + 30) continue;
+    const y = gy(x);
+    if (veg === 'forest'){ ctx.fillStyle = '#5a3d24'; ctx.fillRect(x - 3, y - 30, 6, 30); ctx.fillStyle = '#245c34'; ctx.beginPath(); ctx.moveTo(x, y - 95); ctx.lineTo(x - 22, y - 26); ctx.lineTo(x + 22, y - 26); ctx.fill(); }
+    else if (veg === 'grass'){ ctx.strokeStyle = m.c === CLIM.desert ? '#b9a25a' : '#6b9a3a'; ctx.lineWidth = 2; for (let k = -2; k <= 2; k++){ ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + k * 3, y - 14 - Math.abs(k)); ctx.stroke(); } }
+    else { ctx.fillStyle = '#8a9a5a'; ctx.beginPath(); ctx.arc(x, y - 8, 9, 0, 7); ctx.fill(); }
+  }
+  // rain or sun icon
+  if (m.moist >= 0.5){ ctx.fillStyle = '#c7d1db'; [[W - 120, 40, 20], [W - 98, 34, 24], [W - 74, 42, 18]].forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], p[2], 0, 7); ctx.fill(); }); ctx.strokeStyle = css('--water'); ctx.lineWidth = 2; const drops = m.moist >= 1 ? 7 : 3; for (let i = 0; i < drops; i++){ ctx.beginPath(); ctx.moveTo(W - 125 + i * 9, 62); ctx.lineTo(W - 129 + i * 9, 76); ctx.stroke(); } }
+  else { ctx.fillStyle = '#f2b632'; ctx.beginPath(); ctx.arc(W - 90, 46, 20, 0, 7); ctx.fill(); }
+  return gy;
+}
+function draw(){
+  const m = model();
+  ctx.clearRect(0, 0, W, H);
+  ctx.save(); rr(ctx, 0, 0, W, H, 10); ctx.clip();
+  drawLandscape(m);
+  // profile pit
+  const top = PTOP; let y = top;
+  ctx.fillStyle = css('--card'); ctx.fillRect(PX - 6, top, PW + 12, H - top);
+  const totalPx = H - top - 18;
+  m.H.forEach(h => {
+    const hp = Math.max(h.cm * CM, h.cm > 0.5 ? 3 : 0);
+    ctx.fillStyle = h.color; ctx.fillRect(PX, y, PW, hp);
+    if (h.fleck){ ctx.fillStyle = '#ffffff'; const r = mulberry(11); for (let i = 0; i < hp * 2; i++) ctx.fillRect(PX + r() * PW, y + r() * hp, 3, 2); }
+    if (h.k === 'C' && m.p.rock){ ctx.fillStyle = 'rgba(0,0,0,.12)'; const r = mulberry(5); for (let i = 0; i < hp / 6; i++){ ctx.beginPath(); ctx.arc(PX + r() * PW, y + r() * hp, 3 + r() * 6, 0, 7); ctx.fill(); } }
+    if (h.k === 'Bqm'){ ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1; for (let xx = PX; xx < PX + PW; xx += 12){ ctx.beginPath(); ctx.moveTo(xx, y); ctx.lineTo(xx + 6, y + hp); ctx.stroke(); } }
+    h.y = y; h.hp = hp; y += hp;
+  });
+  // bedrock or more sediment below
+  if (y < H){
+    if (m.p.rock){ ctx.fillStyle = m.ash ? '#5f5852' : '#9b9188'; ctx.fillRect(PX, y, PW, H - y); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1.5; for (let i = 0; i < 6; i++){ ctx.beginPath(); ctx.moveTo(PX + i * 37, y + 6); ctx.lineTo(PX + i * 37 + 18, H); ctx.stroke(); } m.H.push({ k: 'R', y, hp: H - y, desc: m.ash ? 'volcanic rock below the ash' : 'solid granite bedrock' }); }
+    else { ctx.fillStyle = '#b9a689'; ctx.fillRect(PX, y, PW, H - y); }
+  }
+  ctx.strokeStyle = css('--text'); ctx.lineWidth = 1.5; ctx.strokeRect(PX, top, PW, H - top);
+  // labels: horizon letter left, description right
+  m.H.forEach(h => {
+    if (!h.hp || h.hp < 3) return;
+    const mid = h.y + Math.min(h.hp, H - h.y) / 2;
+    txt(ctx, h.k, PX - 14, mid + 5, { size: 15, bold: true, align: 'right' });
+    if (h.hp >= 9){
+      ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PX + PW + 4, mid); ctx.lineTo(PX + PW + 18, mid); ctx.stroke();
+      const cm = h.k === 'R' ? '' : ` (${Math.round(h.cm)} cm)`;
+      txt(ctx, h.desc + cm, PX + PW + 22, mid + 4, { size: 12 });
+    }
+  });
+  // depth ruler
+  ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1;
+  for (let cm = 0; cm * CM < H - top; cm += 50){ const yy = top + cm * CM; ctx.beginPath(); ctx.moveTo(PX - 46, yy); ctx.lineTo(PX - 36, yy); ctx.stroke(); txt(ctx, cm + ' cm', PX - 50, yy + 4, { size: 11, align: 'right', color: css('--muted') }); }
+  // process arrows (animated)
+  drawProcesses(m);
+  ctx.restore();
+  // readouts
+  const [ord, why] = order(m);
+  const tt = m.t;
+  $('timeV').textContent = tt < 1 ? '0 years' : fmt(tt < 100 ? Math.round(tt) : tt < 10000 ? Math.round(tt / 10) * 10 : Math.round(tt / 1000) * 1000) + ' years';
+  procMeters(m);
+  let s = `<span class="order">${ord}</span> ${why} `;
+  s += explain(m);
+  $('msg').innerHTML = s;
+  window.__state = { t: tt, order: ord, horizons: m.H.map(h => h.k).join('-') };
+}
+function procRates(m){
+  const t = m.t;
+  const add = m.veg === 'grass' ? 0.9 * (0.5 + m.moist / 2) : m.veg === 'forest' ? 0.7 : 0.15;
+  const loss = clamp(m.moist * (0.4 + 0.6 * m.c.warm) + ($('slope').value === 'steep' ? 0.35 : 0), 0, 1);
+  const trans = t > 1500 ? clamp(m.moist * 0.9 + (m.c === CLIM.desert ? 0.25 : 0), 0, 1) : 0.05;
+  const form = clamp(m.moist * (0.4 + 0.6 * m.c.warm) * (m.ash ? 1.3 : $('pm').value === 'alluvium' ? 0.8 : 1), 0, 1);
+  return { add, loss, trans, form };
+}
+function procMeters(m){
+  const r = procRates(m);
+  const cards = [
+    ['Additions', r.add, m.veg === 'shrub' ? 'Little organic matter is added; some windblown dust.' : 'Dead roots and leaves add organic matter to the A horizon.'],
+    ['Losses', r.loss, $('slope').value === 'steep' ? 'Erosion strips soil off the steep slope; water also leaches salts out.' : m.moist <= 0.15 ? 'Little water, so few materials leach out of the soil.' : 'Water carries dissolved calcium, carbonates, and nutrients down and out.'],
+    ['Translocations', r.trans, m.podz ? 'Iron, aluminum, and humus move from the E into the Bs.' : m.c === CLIM.desert ? 'Water sinks a short way and leaves carbonates in the Bk.' : 'Clay moves from upper horizons down into the B horizon.'],
+    ['Transformations', r.form, m.ash ? 'Glassy ash weathers quickly into new minerals.' : 'Minerals weather into clay; plant material turns into humus.']
+  ];
+  $('procs').innerHTML = cards.map(c => `<div><b>${c[0]}</b>${c[2]}<div class="meter" aria-hidden="true"><i style="width:${Math.round(c[1] * 100)}%"></i></div></div>`).join('');
+}
+function drawProcesses(m){
+  if (m.t < 50) return;
+  const r = procRates(m), ph = (flow % 1);
+  ctx.save();
+  // additions: green down arrows into the A at the surface
+  for (let i = 0; i < Math.round(r.add * 4); i++){ const x = PX + 30 + i * 45, y0 = PTOP - 18 + ph * 22; arrow(x, y0 - 14, x, y0 + 4, '#3f8f3f'); }
+  // losses: blue arrows leaving the bottom of the profile
+  const bottom = Math.min(H - 20, PTOP + m.depth * CM);
+  for (let i = 0; i < Math.round(r.loss * 4); i++){ const x = PX + 40 + i * 42, y0 = bottom - 14 + ph * 18; arrow(x, y0, x, y0 + 16, css('--water')); }
+  // translocation: brown arrows from upper horizons to B
+  const B = m.H.find(h => /^B/.test(h.k));
+  if (B && r.trans > 0.1){ for (let i = 0; i < 3; i++){ const x = PX + 50 + i * 50, y1 = B.y - 22 + ph * 20; arrow(x, y1, x, y1 + 16, '#7a3f17'); } }
+  ctx.restore();
+}
+function arrow(x1, y1, x2, y2, col){ ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x2, y2 + 3); ctx.lineTo(x2 - 5, y2 - 5); ctx.lineTo(x2 + 5, y2 - 5); ctx.fill(); }
+function explain(m){
+  const t = m.t, cl = $('cl').value, veg = m.veg, sl = $('slope').value;
+  const parts = [];
+  if (t < 100) return 'Run time forward. The first changes are organic matter darkening the surface and roots loosening the parent material.';
+  if (sl === 'steep') parts.push('On the steep slope, erosion removes soil about as fast as it forms, so the profile stays thin. Relief matters as much as time here.');
+  if (cl === 'desert' && veg === 'forest') parts.push('Note: a conifer forest could not actually grow in a desert climate. Climate also controls which organisms are possible.');
+  if (cl === 'desert') parts.push('With so little rain, water only sinks a short way before plants use it or it evaporates, which leaves carbonates behind.');
+  if (m.duri) parts.push('After more than 100,000 years on a flat valley terrace, silica has cemented a hardpan (duripan) that roots and water cannot get through, like the one in the San Joaquin series near Fresno.');
+  if (m.strongBt && cl !== 'desert') parts.push('A clay-rich Bt horizon takes roughly 10,000 years or more to form, because clay moves down only a little with each wet season.');
+  if (veg === 'grass' && cl === 'wet') parts.push('Grass roots die back and regrow every year, and the cool, wet climate slows decay, so organic matter builds a thick, dark A horizon, as in North Coast prairies.');
+  if (veg === 'grass' && cl === 'med') parts.push('Grass roots add organic matter every year, but hot, dry summers break it down quickly, so the A horizon stays thinner and lighter than in cool grasslands. Foothill soils near Fresno, such as the Ahwahnee series, are mostly Alfisols and Inceptisols.');
+  if (veg === 'forest' && !m.podz) parts.push('Forests add most of their organic matter on top as litter (the O horizon), so the A horizon is thinner than under grass.');
+  if (!parts.length) parts.push(m.H.some(h => /^B/.test(h.k)) ? 'Try changing one factor at a time to see which one matters most.' : 'Keep running time to see a B horizon develop.');
+  return parts.slice(0, 2).join(' ');
+}
+function setTime(v){ $('time').value = v; draw(); }
+$('time').oninput = draw;
+['pm', 'cl', 'veg', 'slope'].forEach(id => $(id).onchange = () => {
+  // keep vegetation realistic for the climate by default
+  if (id === 'cl'){ $('veg').value = $('cl').value === 'desert' ? 'shrub' : $('cl').value === 'wet' ? 'forest' : 'grass'; }
+  draw();
+});
+$('play').onclick = () => { if (+$('time').value >= 100) $('time').value = 0; playing = !playing; $('play').textContent = playing ? 'Pause' : 'Run time forward'; $('play').classList.toggle('on', playing); };
+$('reset').onclick = () => { playing = false; $('play').textContent = 'Run time forward'; $('play').classList.remove('on'); setTime(0); };
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  flow += dt * 0.6;
+  if (playing){ const v = Math.min(100, +$('time').value + dt * 5.5); $('time').value = v; if (v >= 100){ playing = false; $('play').textContent = 'Run time forward'; $('play').classList.remove('on'); } }
+  draw();
+  requestAnimationFrame(loop);
+}
+draw(); requestAnimationFrame(loop);
+})();
+</script>
+<script>
+window.A11Y = {
+  img: [['#cv', 'A soil pit showing the profile from the surface down, with each horizon colored and labeled with its letter, a short description, and its thickness in centimeters. Vegetation and the slope of the land are drawn at the surface. Arrows show materials being added at the top, moving down into the B horizon, and leaving the bottom. The soil order and an explanation are in the text below.']],
+  live: ['#msg'],
+  pressed: [['#play', 'on']]
+};
+</script>
+<!--SIM-NOTICE-->
+<style>
+.sim-notice{max-width:1180px;margin:28px auto 24px;padding:14px 18px 4px;border-top:1px solid rgba(127,127,127,.4);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;box-sizing:border-box}
+.sim-notice p{margin:4px 0 8px}
+.sim-notice a{color:inherit;text-decoration:underline;font-weight:600}
+.sim-notice .ai{font-weight:700}
+.sim-notice button{font:inherit;padding:6px 14px;min-height:36px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sim-notice button[aria-pressed="true"]{background:rgba(127,127,127,.18)}
+html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html *{scroll-behavior:auto!important}}
+</style>
+<footer class="sim-notice" role="contentinfo" aria-label="About this page">
+<p><span class="ai">AI-generated content.</span> This page was created with generative AI (Claude, by Anthropic) under the direction of Dr. Malachi Whitford, Clovis Community College. It is a simplified teaching model and may contain errors or simplifications, so check important facts against your course materials.</p>
+<p>&copy; 2026 Malachi Whitford. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>. You may share and adapt it for non-commercial purposes if you give credit and share your version under the same license.</p>
+<p><button type="button" id="simMotionToggle" aria-pressed="false">Pause all animation</button></p>
+</footer>
+<script>
+(function(){
+  var raw=window.requestAnimationFrame.bind(window),paused=false,queue=[],btn=document.getElementById('simMotionToggle');
+  window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raw(cb)};
+  function set(v){paused=v;document.documentElement.classList.toggle('sim-paused',v);btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'Resume animation':'Pause all animation';
+    if(!v){var q=queue;queue=[];q.forEach(function(cb){raw(cb)})}}
+  btn.addEventListener('click',function(){set(!paused)});
+})();
+</script>
+<!--/SIM-NOTICE-->
+<!-- ===== Accessibility layer (WCAG 2.1 AA). Page-specific settings are in window.A11Y above. ===== -->
+<style id="a11y-css">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible{outline:3px solid #1557b0!important;outline-offset:2px!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#8ab4f8!important}}
+</style>
+<script>
+(function(){
+  var C = window.A11Y || {};
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clean(s){ return String(s || '').replace(/\s+/g, ' ').replace(/[\s:]+$/, '').trim(); }
+  function matchCfg(map, el, dflt){
+    var out = dflt;
+    if (!map) return out;
+    Object.keys(map).forEach(function(sel){
+      if (el.matches(sel)){ var v = map[sel]; out = (typeof v === 'function') ? v(el, out) : v; }
+    });
+    return out;
+  }
+
+  /* Extra page CSS (contrast fixes, focus styles for custom widgets) */
+  if (C.css){ var st = document.createElement('style'); st.textContent = C.css; document.head.appendChild(st); }
+
+  /* Main landmark */
+  if (!document.querySelector('main,[role="main"]')){
+    var m = document.querySelector(C.main || '.wrap');
+    if (m) m.setAttribute('role', 'main');
+  }
+
+  /* Screen-reader announcer (polite). Only speaks after the user has interacted. */
+  var ann = document.createElement('div');
+  ann.className = 'sr-only'; ann.setAttribute('aria-live', 'polite'); ann.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(ann);
+  var lastAct = -1e9;
+  ['input', 'change', 'click', 'keydown'].forEach(function(e){
+    document.addEventListener(e, function(){ lastAct = performance.now(); }, true);
+  });
+  function say(t){ ann.textContent = ''; setTimeout(function(){ ann.textContent = t; }, 50); }
+  window.A11Y_say = say;
+
+  /* Accessible names and spoken values for sliders, dropdowns and text fields */
+  function labelFor(el){
+    if (el.labels && el.labels.length) return el.labels[0];
+    var p = el.previousElementSibling;
+    while (p){ if (p.tagName === 'LABEL') return p; p = p.previousElementSibling; }
+    return null;
+  }
+  $$('input[type="range"],select,input[type="number"],input[type="text"],input[type="search"],textarea').forEach(function(el){
+    var lab = labelFor(el);
+    var vals = lab ? $$('[id],.val', lab).filter(function(x){ return x !== el && !x.contains(el) && !el.contains(x) && x.tagName !== 'INPUT' && x.tagName !== 'SELECT'; }) : [];
+    var name = null;
+    if (lab){
+      var cl = lab.cloneNode(true);
+      $$('[id],.val,input,select,textarea', cl).forEach(function(x){ x.remove(); });
+      var t = clean(cl.textContent);
+      var associated = el.labels && el.labels.length;
+      if (t && (vals.length || !associated)) name = t;
+    }
+    if (!name && !lab && !el.getAttribute('aria-label') && el.placeholder) name = clean(el.placeholder.replace(/\(.*?\)|…|\.\.\./g, ''));
+    name = matchCfg(C.names, el, name);
+    if (name) el.setAttribute('aria-label', name);
+
+    if (el.type === 'range'){
+      var unit = matchCfg(C.units, el, '');
+      var upd = function(){
+        var t = vals.map(function(v){ return clean(v.textContent); }).filter(Boolean).join(' ');
+        if (!t) t = el.value;
+        if (unit && t.indexOf(unit.trim()) < 0) t += ' ' + unit;
+        if (t && t !== el.value) el.setAttribute('aria-valuetext', t); else el.removeAttribute('aria-valuetext');
+      };
+      vals.forEach(function(v){ new MutationObserver(upd).observe(v, {childList:true, characterData:true, subtree:true}); });
+      el.addEventListener('input', function(){ setTimeout(upd, 0); });
+      upd();
+    }
+  });
+
+  /* Tabs: proper tab roles, selected state, and arrow-key navigation */
+  $$('nav').forEach(function(nav){
+    var btns = $$('button[data-tab]', nav).filter(function(b){ return document.getElementById(b.dataset.tab); });
+    if (btns.length < 2) return;
+    var activeCls = btns.some(function(b){ return b.classList.contains('active'); }) ? 'active' : 'on';
+    nav.setAttribute('role', 'tablist');
+    if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', C.tabsLabel || 'Sections');
+    btns.forEach(function(b){
+      var p = document.getElementById(b.dataset.tab);
+      if (!b.id) b.id = 'tab-' + b.dataset.tab;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+    });
+    var sync = function(){
+      btns.forEach(function(x){ var on = x.classList.contains(activeCls); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    };
+    btns.forEach(function(x){ new MutationObserver(sync).observe(x, {attributes:true, attributeFilter:['class']}); });
+    nav.addEventListener('keydown', function(e){
+      var i = btns.indexOf(document.activeElement); if (i < 0) return;
+      var j = null, n = btns.length;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j !== null){ e.preventDefault(); btns[j].click(); btns[j].focus(); }
+    });
+    sync();
+  });
+
+  /* Toggle buttons: expose on/off state */
+  (C.pressed || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(b){
+      var s = function(){ b.setAttribute('aria-pressed', b.classList.contains(pair[1]) ? 'true' : 'false'); };
+      new MutationObserver(s).observe(b, {attributes:true, attributeFilter:['class']}); s();
+    });
+  });
+
+  /* Text alternatives for canvases and diagrams */
+  (C.img || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el, i){
+      var d = (typeof pair[1] === 'function') ? pair[1](el, i) : pair[1];
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', d);
+    });
+  });
+  (C.groups || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el){ el.setAttribute('role', 'group'); el.setAttribute('aria-label', pair[1]); });
+  });
+  (C.hidden || []).forEach(function(sel){ $$(sel).forEach(function(el){ el.setAttribute('aria-hidden', 'true'); }); });
+
+  /* Announce result text when it changes after the student does something */
+  var regions = [];
+  function txt(el){ return clean(el.innerText !== undefined ? el.innerText : el.textContent); }
+  (C.live || []).forEach(function(sel){ $$(sel).forEach(function(el){ regions.push({el:el, last:txt(el), dirty:false}); }); });
+  var timer = null, first = 0;
+  function flush(){
+    first = 0;
+    var parts = regions.filter(function(r){ return r.dirty && r.el.offsetParent !== null && r.last; }).map(function(r){ return r.last; });
+    regions.forEach(function(r){ r.dirty = false; });
+    if (parts.length) say(parts.join('. '));
+  }
+  function check(){
+    var changed = false;
+    regions.forEach(function(r){ var t = txt(r.el); if (t !== r.last){ r.last = t; r.dirty = true; changed = true; } });
+    if (!changed) return;
+    var now = performance.now();
+    if (now - lastAct > 12000){ regions.forEach(function(r){ r.dirty = false; }); return; }
+    if (!first) first = now;
+    clearTimeout(timer);
+    timer = setTimeout(flush, Math.max(0, Math.min(900, 4000 - (now - first))));
+  }
+  regions.forEach(function(r){ new MutationObserver(check).observe(r.el, {childList:true, characterData:true, subtree:true}); });
+})();
+</script>
+<script src="../mobile.js"></script>
+
+</body>
+</html>

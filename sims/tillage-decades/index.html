@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tillage and Soil Health Over the Decades</title>
+<style>
+
+:root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
+--hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto}
+.back{margin:0 0 6px;font-size:.85rem}.back a{color:var(--accent)}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 8px}
+p.sub{margin:0 0 14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+canvas{width:100%;max-width:100%;display:block;border-radius:8px;touch-action:manipulation}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.9rem;padding:8px 13px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0b1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{color:#0b1512}}
+button.on,button.active{background:var(--soft);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;text-align:center}
+.read div{background:var(--bg);border-radius:8px;padding:8px;font-size:.85rem;color:var(--muted)}
+.read b{display:block;font-size:1.15rem;color:var(--text)}
+.status{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--accent);min-height:2.6em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+table.data{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:8px}
+table.data th,table.data td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.data th{background:var(--soft)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.panel[hidden]{display:none}
+
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+.ctrls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.ctrls{grid-template-columns:1fr}}
+.ctrls select{width:100%}
+</style>
+<!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../../#soils">&larr; Soil simulations</a></p>
+<h1>Tillage and Soil Health Over the Decades</h1>
+<p class="sub">Farm a Central Valley field for 30 years. Choose how much to till, whether to leave crop residue, and whether to plant a winter cover crop. Some changes show up in a few years; others take decades.</p>
+<div class="card">
+  <div class="ctrls">
+    <div><label for="till">Tillage</label>
+      <select id="till"><option value="conv">Conventional: plow and disk every year</option><option value="red">Reduced: chisel or strip-till</option><option value="nt">No-till: plant straight into last year's residue</option></select></div>
+    <div><label for="res">Crop residue after harvest</label>
+      <select id="res"><option value="left">Left on the field</option><option value="removed">Removed (baled and sold)</option></select></div>
+    <div><label for="cc">Winter cover crop</label>
+      <select id="cc"><option value="none">None (bare in winter)</option><option value="cc">Planted every winter</option></select></div>
+  </div>
+  <div class="btns">
+    <button class="primary" id="run">Run 30 years</button>
+    <button id="yr">Advance 1 year</button>
+    <button id="reset">Start over</button>
+  </div>
+  <p class="note">You can change practices at any time while it runs.</p>
+  <div class="row" style="margin-top:6px">
+    <canvas id="field"></canvas>
+    <canvas id="chart"></canvas>
+  </div>
+  <div class="read">
+    <div>Year<b id="rY"></b></div>
+    <div>Soil organic matter<b id="rSOM"></b></div>
+    <div>Aggregate stability<b id="rAgg"></b></div>
+    <div>Soil lost to erosion this year<b id="rEro"></b></div>
+    <div>Tractor passes per year<b id="rPass"></b></div>
+  </div>
+  <div class="status" id="msg"></div>
+  <p class="note">A simplified model based on typical results from long-term tillage trials. Soil organic matter moves toward a new balance between yearly carbon inputs and decomposition with a time constant of about 40 years. Erosion assumes a 3% slope and falls as surface residue cover rises.</p>
+</div>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function setupCanvas(cv, W, H){
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c;
+}
+function rr(c, x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, o){ o = o || {}; c.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px system-ui,Arial,sans-serif'; c.fillStyle = o.color || css('--text'); c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); }
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function fmt(v, d){ return Number(v).toLocaleString(undefined, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+/* Simple line chart. series: [{data:[[x,y],...], color, label, dash}] */
+function lineChart(c, box, series, o){
+  o = o || {};
+  const { x, y, w, h } = box;
+  const xmin = o.xmin ?? 0, xmax = o.xmax ?? 1, ymin = o.ymin ?? 0, ymax = o.ymax ?? 1;
+  const X = v => x + (v - xmin) / (xmax - xmin) * w, Y = v => y + h - (v - ymin) / (ymax - ymin) * h;
+  c.strokeStyle = css('--line'); c.lineWidth = 1;
+  const yt = o.yticks || 4;
+  for (let i = 0; i <= yt; i++){ const v = ymin + (ymax - ymin) * i / yt; c.beginPath(); c.moveTo(x, Y(v)); c.lineTo(x + w, Y(v)); c.stroke(); txt(c, fmt(v, o.ydec || 0), x - 6, Y(v) + 4, { size: 11, align: 'right', color: css('--muted') }); }
+  const xt = o.xticks || 5;
+  for (let i = 0; i <= xt; i++){ const v = xmin + (xmax - xmin) * i / xt; txt(c, o.xraw ? String(Math.round(v)) : fmt(v, 0), X(v), y + h + 16, { size: 11, align: 'center', color: css('--muted') }); }
+  c.strokeStyle = css('--muted'); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h); c.lineTo(x + w, y + h); c.stroke();
+  if (o.xlabel) txt(c, o.xlabel, x + w / 2, y + h + 34, { size: 12, align: 'center', color: css('--muted') });
+  if (o.ylabel){ c.save(); c.translate(x - 44, y + h / 2); c.rotate(-Math.PI / 2); txt(c, o.ylabel, 0, 0, { size: 12, align: 'center', color: css('--muted') }); c.restore(); }
+  (o.hlines || []).forEach(hl => { c.save(); c.setLineDash([6, 5]); c.strokeStyle = hl.color; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, Y(hl.y)); c.lineTo(x + w, Y(hl.y)); c.stroke(); c.restore(); txt(c, hl.label, x + w - 4, Y(hl.y) - 5, { size: 11, align: 'right', color: hl.color }); });
+  series.forEach(s => {
+    if (!s.data.length) return;
+    c.save(); c.strokeStyle = s.color; c.lineWidth = s.width || 2.5; if (s.dash) c.setLineDash(s.dash);
+    c.beginPath(); s.data.forEach((p, i) => { const px = X(p[0]), py = Y(clamp(p[1], ymin, ymax)); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); c.restore();
+  });
+  return { X, Y };
+}
+
+const TILL = { conv: { k: 1.0, agg: 25, cover: 5, passes: 5, name: 'conventional tillage' }, red: { k: 0.85, agg: 38, cover: 30, passes: 3, name: 'reduced tillage' }, nt: { k: 0.75, agg: 55, cover: 70, passes: 1, name: 'no-till' } };
+const YEARS = 30, TAU = 40;
+let S, hist, ghost, running = false, acc = 0;
+function inputs(resLeft, cc){ return 1.0 + (resLeft ? 0.8 : 0) + (cc ? 0.6 : 0); }
+function eqSOM(till, resLeft, cc){ return 1.5 * (inputs(resLeft, cc) / 1.8) / TILL[till].k; } // 1.5% = current balance under conventional tillage with residue left
+function opts(){ return { till: $('till').value, left: $('res').value === 'left', cc: $('cc').value === 'cc' }; }
+function cover(o){ const t = TILL[o.till]; let c = o.left ? t.cover : t.cover * 0.3; if (o.cc) c += 15; return clamp(c, 0, 95); }
+function step(s, o){
+  const t = TILL[o.till];
+  const eq = eqSOM(o.till, o.left, o.cc);
+  s.som += (eq - s.som) / TAU;
+  const aggEq = clamp(t.agg + (o.cc ? 10 : 0) + (o.left ? 4 : 0) + (s.som - 1.5) * 10, 10, 80);
+  s.agg += (aggEq - s.agg) / 4;
+  s.pan = o.till === 'conv' ? Math.min(1, s.pan + 0.25) : Math.max(0, s.pan - (o.till === 'nt' ? 0.12 : 0.2));
+  const cv = cover(o);
+  s.ero = 8 * Math.exp(-0.04 * cv) * (1.25 - 0.5 * s.agg / 60) * (o.cc ? 0.6 : 1);
+  s.lost += s.ero;
+  // yield: a few slower years after switching to no-till, then gains from better water holding
+  if (o.till !== s.lastTill){ s.switchYr = s.year; s.lastTill = o.till; }
+  const sinceSwitch = s.year - s.switchYr;
+  let y = 100 + (s.som - 1.5) * 8 - s.pan * 4;
+  if (o.till === 'nt' && s.switchYr > -1 && sinceSwitch < 4) y -= 7 * (1 - sinceSwitch / 4);
+  s.yield = y; s.cover = cv; s.passes = TILL[o.till].passes + (o.cc ? 1 : 0);
+  s.year++;
+}
+function fresh(){ return { year: 0, som: 1.5, agg: 25, pan: 1, ero: 0, lost: 0, yield: 100, cover: 5, passes: 5, lastTill: 'conv', switchYr: -1 }; }
+function reset(){
+  S = fresh(); hist = [[0, S.som, S.agg]];
+  // reference: keep farming conventionally with residue left
+  const g = fresh(); ghost = [[0, g.som]]; for (let i = 0; i < YEARS; i++){ step(g, { till: 'conv', left: true, cc: false }); ghost.push([g.year, g.som]); }
+  running = false; $('run').textContent = 'Run 30 years'; $('run').classList.remove('on');
+  const o = opts(); S.cover = cover(o); S.passes = TILL[o.till].passes + (o.cc ? 1 : 0);
+  draw();
+}
+function advance(){ if (S.year >= YEARS) return; step(S, opts()); hist.push([S.year, S.som, S.agg]); draw(); }
+
+const WF = 450, HF = 340, cf = setupCanvas($('field'), WF, HF);
+const WC = 450, HC = 340, cc = setupCanvas($('chart'), WC, HC);
+const R = mulberry(21), CRUMBS = Array.from({ length: 140 }, () => ({ x: R() * WF, y: R(), r: 2 + R() * 4 })), STRAW = Array.from({ length: 90 }, () => ({ x: R() * WF, a: (R() - .5) * 0.6, l: 10 + R() * 14 }));
+function drawField(){
+  const c = cf, o = opts(), GY = 120;
+  c.clearRect(0, 0, WF, HF); c.save(); rr(c, 0, 0, WF, HF, 10); c.clip();
+  c.fillStyle = css('--sky'); c.fillRect(0, 0, WF, GY);
+  // crop rows (summer) or cover crop (winter)
+  for (let i = 0; i < 9; i++){ const x = 25 + i * 50, h = 50 + (S.yield - 90) * 1.2; c.strokeStyle = '#4f8a2f'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, GY); c.lineTo(x, GY - h); c.stroke(); c.fillStyle = '#6fb04a'; for (let k = 0; k < 4; k++){ const y = GY - 12 - k * h / 4.5, sd = k % 2 ? 1 : -1; c.beginPath(); c.ellipse(x + sd * 11, y, 12, 3.5, sd * .4, 0, 7); c.fill(); } }
+  if (o.cc){ c.fillStyle = '#9cc46a'; for (let i = 0; i < 60; i++){ const x = (i * 37) % WF; c.fillRect(x, GY - 8 - (i % 3) * 2, 2, 8 + (i % 3) * 2); } }
+  // topsoil colored by organic matter
+  const dark = clamp((S.som - 0.8) / 2.2, 0, 1);
+  c.fillStyle = mix('#b59a74', '#3f2c1d', dark); c.fillRect(0, GY, WF, 90);
+  c.fillStyle = '#a3825e'; c.fillRect(0, GY + 90, WF, HF - GY - 90);
+  // surface residue
+  const nStraw = Math.round(STRAW.length * S.cover / 95);
+  c.fillStyle = '#e3c97a'; for (let i = 0; i < nStraw; i++){ const s = STRAW[i]; c.save(); c.translate(s.x, GY - 2); c.rotate(s.a); c.fillRect(-s.l / 2, -1.5, s.l, 3); c.restore(); }
+  // aggregates: crumbs when stable, fine dust and surface crust when not
+  const nCr = Math.round(CRUMBS.length * S.agg / 80);
+  for (let i = 0; i < nCr; i++){ const p = CRUMBS[i]; c.fillStyle = mix('#7a5b40', '#2a1d12', dark); c.beginPath(); c.arc(p.x, GY + 10 + p.y * 75, p.r, 0, 7); c.fill(); }
+  if (S.agg < 35){ c.fillStyle = 'rgba(210,195,170,.8)'; c.fillRect(0, GY, WF, 5); }
+  // plow pan
+  if (S.pan > 0.05){ c.globalAlpha = S.pan; c.fillStyle = '#6d6256'; c.fillRect(0, GY + 86, WF, 9); c.globalAlpha = 1; txt(c, 'plow pan (compacted layer)', WF - 8, GY + 108, { size: 11, align: 'right', color: '#fff', bold: true }); }
+  // earthworms: more with less disturbance and more food
+  const worms = Math.round(clamp((S.agg - 20) / 8 + (o.left ? 1 : 0), 0, 8));
+  c.strokeStyle = '#c2667a'; c.lineWidth = 4; c.lineCap = 'round'; for (let i = 0; i < worms; i++){ const x = 30 + i * 52, y = GY + 40 + (i % 3) * 14; c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 8, y - 8, x + 16, y + 8, x + 24, y); c.stroke(); }
+  // roots
+  c.strokeStyle = 'rgba(245,236,215,.8)'; c.lineWidth = 1.5;
+  for (let i = 0; i < 9; i++){ const x = 25 + i * 50, depth = S.pan > 0.5 ? 86 : 150; for (let k = -2; k <= 2; k++){ c.beginPath(); c.moveTo(x, GY); c.quadraticCurveTo(x + k * 6, GY + depth * .5, x + k * (S.pan > 0.5 ? 16 : 8), GY + depth); c.stroke(); } }
+  rr(c, 8, 8, 150, 26, 6); c.fillStyle = 'rgba(0,0,0,.5)'; c.fill(); txt(c, 'Year ' + S.year, 18, 26, { size: 14, color: '#fff', bold: true });
+  txt(c, 'Residue cover ' + Math.round(S.cover) + '%', WF - 10, 26, { size: 12, align: 'right', bold: true });
+  c.restore();
+}
+function mix(a, b, tt){ const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16)); return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], tt)).toString(16).padStart(2, '0')).join(''); }
+function drawChart(){
+  const c = cc; c.clearRect(0, 0, WC, HC);
+  txt(c, 'Soil organic matter (%)', 56, 18, { size: 13, bold: true });
+  lineChart(c, { x: 56, y: 30, w: WC - 76, h: HC - 100 }, [
+    { data: ghost, color: css('--muted'), dash: [6, 5], width: 2 },
+    { data: hist.map(h => [h[0], h[1]]), color: css('--accent'), width: 3 }
+  ], { xmin: 0, xmax: YEARS, ymin: 0.5, ymax: 3, yticks: 5, ydec: 1, xticks: 6, xlabel: 'Years', ylabel: '% organic matter' });
+  const ly = HC - 8;
+  c.strokeStyle = css('--accent'); c.lineWidth = 3; c.beginPath(); c.moveTo(60, ly - 4); c.lineTo(82, ly - 4); c.stroke(); txt(c, 'your field', 86, ly, { size: 11 });
+  c.strokeStyle = css('--muted'); c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(160, ly - 4); c.lineTo(182, ly - 4); c.stroke(); c.setLineDash([]); txt(c, 'kept plowing, residue left', 186, ly, { size: 11 });
+}
+function draw(){
+  drawField(); drawChart();
+  const o = opts();
+  $('rY').textContent = S.year;
+  $('rSOM').textContent = S.som.toFixed(2) + '%';
+  $('rAgg').textContent = Math.round(S.agg) + '%';
+  $('rEro').textContent = S.year ? S.ero.toFixed(1) + ' t/acre' : '—';
+  $('rPass').textContent = S.passes;
+  const lostIn = S.lost / 150; // about 150 tons of soil per acre-inch
+  let m = '';
+  if (S.year === 0) m = `Start: a field that has been plowed every year, with ${S.som.toFixed(1)}% organic matter (typical for the San Joaquin Valley). Pick your practices and run time forward. Predict which numbers will change fastest.`;
+  else {
+    const eq = eqSOM(o.till, o.left, o.cc);
+    m = `After ${S.year} year${S.year > 1 ? 's' : ''} of ${TILL[o.till].name}${o.left ? '' : ' with residue removed'}${o.cc ? ' and winter cover crops' : ''}: `;
+    m += `aggregate stability is ${Math.round(S.agg)}%, and the field has lost about ${lostIn.toFixed(2)} inches of topsoil to erosion in total. `;
+    if (Math.abs(eq - S.som) > 0.05) m += `Organic matter is ${S.som.toFixed(2)}% and still heading toward about ${eq.toFixed(1)}%. It changes slowly because each year adds only a little carbon compared with what is already stored. `;
+    if (o.till === 'nt' && S.switchYr >= 0 && S.year - S.switchYr <= 4) m += 'Yields often dip for a few years after switching to no-till (cooler, wetter seedbeds and a learning curve) before soil improvements catch up. ';
+    if (!o.left) m += 'Removing residue takes away the main carbon input and leaves the surface bare, so organic matter falls and erosion rises. ';
+    if (S.pan > 0.5) m += 'The plow pan below the tillage depth blocks roots and slows drainage. ';
+    if (S.year >= YEARS) m += '<span class="muted">Start over and try a different combination, or switch practices partway through.</span>';
+  }
+  $('msg').innerHTML = m;
+}
+['till', 'res', 'cc'].forEach(id => $(id).onchange = () => { const o = opts(); S.cover = cover(o); S.passes = TILL[o.till].passes + (o.cc ? 1 : 0); draw(); });
+$('run').onclick = () => { if (S.year >= YEARS) reset(); running = !running; $('run').textContent = running ? 'Pause' : 'Run 30 years'; $('run').classList.toggle('on', running); };
+$('yr').onclick = advance; $('reset').onclick = reset;
+let last = performance.now();
+function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; if (running){ acc += dt * 2.5; if (acc >= 1){ acc = 0; advance(); } if (S.year >= YEARS){ running = false; $('run').textContent = 'Run 30 years'; $('run').classList.remove('on'); } } requestAnimationFrame(loop); }
+reset(); requestAnimationFrame(loop);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+})();
+</script>
+<script>
+window.A11Y = {
+  img: [
+    ['#field', 'Cross section of a crop field. The topsoil gets darker as organic matter rises; dark crumbs show stable aggregates; straw on the surface shows residue cover; a gray band shows a plow pan; earthworms and root depth are drawn. The year and residue cover are labeled.'],
+    ['#chart', 'Line graph of soil organic matter percent over 30 years for your field (solid) compared with a field that kept plowing with residue left (dashed).']
+  ],
+  live: ['#msg'],
+  pressed: [['#run', 'on']]
+};
+</script>
+<!--SIM-NOTICE-->
+<style>
+.sim-notice{max-width:1180px;margin:28px auto 24px;padding:14px 18px 4px;border-top:1px solid rgba(127,127,127,.4);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;box-sizing:border-box}
+.sim-notice p{margin:4px 0 8px}
+.sim-notice a{color:inherit;text-decoration:underline;font-weight:600}
+.sim-notice .ai{font-weight:700}
+.sim-notice button{font:inherit;padding:6px 14px;min-height:36px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sim-notice button[aria-pressed="true"]{background:rgba(127,127,127,.18)}
+html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html *{scroll-behavior:auto!important}}
+</style>
+<footer class="sim-notice" role="contentinfo" aria-label="About this page">
+<p><span class="ai">AI-generated content.</span> This page was created with generative AI (Claude, by Anthropic) under the direction of Dr. Malachi Whitford, Clovis Community College. It is a simplified teaching model and may contain errors or simplifications, so check important facts against your course materials.</p>
+<p>&copy; 2026 Malachi Whitford. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>. You may share and adapt it for non-commercial purposes if you give credit and share your version under the same license.</p>
+<p><button type="button" id="simMotionToggle" aria-pressed="false">Pause all animation</button></p>
+</footer>
+<script>
+(function(){
+  var raw=window.requestAnimationFrame.bind(window),paused=false,queue=[],btn=document.getElementById('simMotionToggle');
+  window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raw(cb)};
+  function set(v){paused=v;document.documentElement.classList.toggle('sim-paused',v);btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'Resume animation':'Pause all animation';
+    if(!v){var q=queue;queue=[];q.forEach(function(cb){raw(cb)})}}
+  btn.addEventListener('click',function(){set(!paused)});
+})();
+</script>
+<!--/SIM-NOTICE-->
+<!-- ===== Accessibility layer (WCAG 2.1 AA). Page-specific settings are in window.A11Y above. ===== -->
+<style id="a11y-css">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible{outline:3px solid #1557b0!important;outline-offset:2px!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#8ab4f8!important}}
+</style>
+<script>
+(function(){
+  var C = window.A11Y || {};
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clean(s){ return String(s || '').replace(/\s+/g, ' ').replace(/[\s:]+$/, '').trim(); }
+  function matchCfg(map, el, dflt){
+    var out = dflt;
+    if (!map) return out;
+    Object.keys(map).forEach(function(sel){
+      if (el.matches(sel)){ var v = map[sel]; out = (typeof v === 'function') ? v(el, out) : v; }
+    });
+    return out;
+  }
+
+  /* Extra page CSS (contrast fixes, focus styles for custom widgets) */
+  if (C.css){ var st = document.createElement('style'); st.textContent = C.css; document.head.appendChild(st); }
+
+  /* Main landmark */
+  if (!document.querySelector('main,[role="main"]')){
+    var m = document.querySelector(C.main || '.wrap');
+    if (m) m.setAttribute('role', 'main');
+  }
+
+  /* Screen-reader announcer (polite). Only speaks after the user has interacted. */
+  var ann = document.createElement('div');
+  ann.className = 'sr-only'; ann.setAttribute('aria-live', 'polite'); ann.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(ann);
+  var lastAct = -1e9;
+  ['input', 'change', 'click', 'keydown'].forEach(function(e){
+    document.addEventListener(e, function(){ lastAct = performance.now(); }, true);
+  });
+  function say(t){ ann.textContent = ''; setTimeout(function(){ ann.textContent = t; }, 50); }
+  window.A11Y_say = say;
+
+  /* Accessible names and spoken values for sliders, dropdowns and text fields */
+  function labelFor(el){
+    if (el.labels && el.labels.length) return el.labels[0];
+    var p = el.previousElementSibling;
+    while (p){ if (p.tagName === 'LABEL') return p; p = p.previousElementSibling; }
+    return null;
+  }
+  $$('input[type="range"],select,input[type="number"],input[type="text"],input[type="search"],textarea').forEach(function(el){
+    var lab = labelFor(el);
+    var vals = lab ? $$('[id],.val', lab).filter(function(x){ return x !== el && !x.contains(el) && !el.contains(x) && x.tagName !== 'INPUT' && x.tagName !== 'SELECT'; }) : [];
+    var name = null;
+    if (lab){
+      var cl = lab.cloneNode(true);
+      $$('[id],.val,input,select,textarea', cl).forEach(function(x){ x.remove(); });
+      var t = clean(cl.textContent);
+      var associated = el.labels && el.labels.length;
+      if (t && (vals.length || !associated)) name = t;
+    }
+    if (!name && !lab && !el.getAttribute('aria-label') && el.placeholder) name = clean(el.placeholder.replace(/\(.*?\)|…|\.\.\./g, ''));
+    name = matchCfg(C.names, el, name);
+    if (name) el.setAttribute('aria-label', name);
+
+    if (el.type === 'range'){
+      var unit = matchCfg(C.units, el, '');
+      var upd = function(){
+        var t = vals.map(function(v){ return clean(v.textContent); }).filter(Boolean).join(' ');
+        if (!t) t = el.value;
+        if (unit && t.indexOf(unit.trim()) < 0) t += ' ' + unit;
+        if (t && t !== el.value) el.setAttribute('aria-valuetext', t); else el.removeAttribute('aria-valuetext');
+      };
+      vals.forEach(function(v){ new MutationObserver(upd).observe(v, {childList:true, characterData:true, subtree:true}); });
+      el.addEventListener('input', function(){ setTimeout(upd, 0); });
+      upd();
+    }
+  });
+
+  /* Tabs: proper tab roles, selected state, and arrow-key navigation */
+  $$('nav').forEach(function(nav){
+    var btns = $$('button[data-tab]', nav).filter(function(b){ return document.getElementById(b.dataset.tab); });
+    if (btns.length < 2) return;
+    var activeCls = btns.some(function(b){ return b.classList.contains('active'); }) ? 'active' : 'on';
+    nav.setAttribute('role', 'tablist');
+    if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', C.tabsLabel || 'Sections');
+    btns.forEach(function(b){
+      var p = document.getElementById(b.dataset.tab);
+      if (!b.id) b.id = 'tab-' + b.dataset.tab;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+    });
+    var sync = function(){
+      btns.forEach(function(x){ var on = x.classList.contains(activeCls); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    };
+    btns.forEach(function(x){ new MutationObserver(sync).observe(x, {attributes:true, attributeFilter:['class']}); });
+    nav.addEventListener('keydown', function(e){
+      var i = btns.indexOf(document.activeElement); if (i < 0) return;
+      var j = null, n = btns.length;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j !== null){ e.preventDefault(); btns[j].click(); btns[j].focus(); }
+    });
+    sync();
+  });
+
+  /* Toggle buttons: expose on/off state */
+  (C.pressed || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(b){
+      var s = function(){ b.setAttribute('aria-pressed', b.classList.contains(pair[1]) ? 'true' : 'false'); };
+      new MutationObserver(s).observe(b, {attributes:true, attributeFilter:['class']}); s();
+    });
+  });
+
+  /* Text alternatives for canvases and diagrams */
+  (C.img || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el, i){
+      var d = (typeof pair[1] === 'function') ? pair[1](el, i) : pair[1];
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', d);
+    });
+  });
+  (C.groups || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el){ el.setAttribute('role', 'group'); el.setAttribute('aria-label', pair[1]); });
+  });
+  (C.hidden || []).forEach(function(sel){ $$(sel).forEach(function(el){ el.setAttribute('aria-hidden', 'true'); }); });
+
+  /* Announce result text when it changes after the student does something */
+  var regions = [];
+  function txt(el){ return clean(el.innerText !== undefined ? el.innerText : el.textContent); }
+  (C.live || []).forEach(function(sel){ $$(sel).forEach(function(el){ regions.push({el:el, last:txt(el), dirty:false}); }); });
+  var timer = null, first = 0;
+  function flush(){
+    first = 0;
+    var parts = regions.filter(function(r){ return r.dirty && r.el.offsetParent !== null && r.last; }).map(function(r){ return r.last; });
+    regions.forEach(function(r){ r.dirty = false; });
+    if (parts.length) say(parts.join('. '));
+  }
+  function check(){
+    var changed = false;
+    regions.forEach(function(r){ var t = txt(r.el); if (t !== r.last){ r.last = t; r.dirty = true; changed = true; } });
+    if (!changed) return;
+    var now = performance.now();
+    if (now - lastAct > 12000){ regions.forEach(function(r){ r.dirty = false; }); return; }
+    if (!first) first = now;
+    clearTimeout(timer);
+    timer = setTimeout(flush, Math.max(0, Math.min(900, 4000 - (now - first))));
+  }
+  regions.forEach(function(r){ new MutationObserver(check).observe(r.el, {childList:true, characterData:true, subtree:true}); });
+})();
+</script>
+<script src="../mobile.js"></script>
+
+</body>
+</html>

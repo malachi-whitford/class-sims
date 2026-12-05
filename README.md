@@ -20,6 +20,16 @@ class-sims/
     ├── soil-water/index.html
     ├── soil-cation-exchange/index.html
     ├── soil-ph/index.html
+    ├── soil-composition/index.html
+    ├── soil-formation/index.html
+    ├── soil-orders/index.html
+    ├── soil-texture/index.html
+    ├── decomposition-cn/index.html
+    ├── salt-serpentine/index.html
+    ├── tillage-decades/index.html
+    ├── soil-survey/index.html
+    ├── erosion-rusle/index.html
+    ├── soil-carbon/index.html
     ├── nutrient-deficiency/index.html
     ├── experimental-design/index.html
     ├── alternation-generations/index.html
@@ -71,7 +81,7 @@ Edit the `TOPICS` list at the top of `catalog.js`. The tabs appear in the order 
 
 Add the topic id after a `#`:
 
-- https://malachi-whitford.github.io/class-sims/#soils
+- https://malachi-whitford.github.io/class-sims/#soils (Soil, organized by PLS 2 lecture week)
 - https://malachi-whitford.github.io/class-sims/#community
 - https://malachi-whitford.github.io/class-sims/#plants (Plant Science, organized by PLS 1 week)
 - https://malachi-whitford.github.io/class-sims/#cells

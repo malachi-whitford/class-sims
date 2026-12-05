@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decomposition and the C:N Ratio</title>
+<style>
+
+:root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
+--hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto}
+.back{margin:0 0 6px;font-size:.85rem}.back a{color:var(--accent)}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 8px}
+p.sub{margin:0 0 14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+canvas{width:100%;max-width:100%;display:block;border-radius:8px;touch-action:manipulation}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.9rem;padding:8px 13px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0b1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{color:#0b1512}}
+button.on,button.active{background:var(--soft);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;text-align:center}
+.read div{background:var(--bg);border-radius:8px;padding:8px;font-size:.85rem;color:var(--muted)}
+.read b{display:block;font-size:1.15rem;color:var(--text)}
+.status{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--accent);min-height:2.6em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+table.data{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:8px}
+table.data th,table.data td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.data th{background:var(--soft)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.panel[hidden]{display:none}
+
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+.ctrls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.ctrls{grid-template-columns:1fr}}
+.ctrls select{width:100%}
+</style>
+<!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../../#soils">&larr; Soil simulations</a></p>
+<h1>Decomposition and the C:N Ratio</h1>
+<p class="sub">Soil microbes eat plant residue for energy (carbon), but they also need nitrogen to build their bodies. Mix a residue into the soil and follow what happens to the nitrogen a crop could use.</p>
+<div class="card">
+  <div class="ctrls">
+    <div><label for="res">Residue mixed into the soil (4 tons per acre)</label>
+      <select id="res">
+        <option value="alfalfa">Alfalfa hay (C:N about 13:1)</option>
+        <option value="compost">Finished compost (C:N about 15:1)</option>
+        <option value="corn">Corn stalks (C:N about 60:1)</option>
+        <option value="straw" selected>Wheat straw (C:N about 80:1)</option>
+        <option value="sawdust">Sawdust (C:N about 400:1)</option>
+      </select></div>
+    <div><label for="temp">Soil temperature <span id="tempV"></span></label>
+      <input type="range" id="temp" min="5" max="30" step="1" value="22"></div>
+    <div><label for="fert">Nitrogen fertilizer added with the residue</label>
+      <select id="fert"><option value="0">None</option><option value="30">30 lb N per acre</option><option value="60">60 lb N per acre</option></select></div>
+  </div>
+  <div class="btns">
+    <button class="primary" id="run">Run 120 days</button>
+    <button id="step">Advance 10 days</button>
+    <button id="reset">Start over</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <canvas id="scene"></canvas>
+    <canvas id="chart"></canvas>
+  </div>
+  <div class="read">
+    <div>Day<b id="rDay"></b></div>
+    <div>Residue left<b id="rRes"></b></div>
+    <div>Plant-available N<b id="rN"></b></div>
+    <div>CO₂ released (as C)<b id="rCO2"></b></div>
+  </div>
+  <div class="status" id="msg"></div>
+</div>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function setupCanvas(cv, W, H){
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c;
+}
+function rr(c, x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, o){ o = o || {}; c.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px system-ui,Arial,sans-serif'; c.fillStyle = o.color || css('--text'); c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); }
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function fmt(v, d){ return Number(v).toLocaleString(undefined, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+/* Simple line chart. series: [{data:[[x,y],...], color, label, dash}] */
+function lineChart(c, box, series, o){
+  o = o || {};
+  const { x, y, w, h } = box;
+  const xmin = o.xmin ?? 0, xmax = o.xmax ?? 1, ymin = o.ymin ?? 0, ymax = o.ymax ?? 1;
+  const X = v => x + (v - xmin) / (xmax - xmin) * w, Y = v => y + h - (v - ymin) / (ymax - ymin) * h;
+  c.strokeStyle = css('--line'); c.lineWidth = 1;
+  const yt = o.yticks || 4;
+  for (let i = 0; i <= yt; i++){ const v = ymin + (ymax - ymin) * i / yt; c.beginPath(); c.moveTo(x, Y(v)); c.lineTo(x + w, Y(v)); c.stroke(); txt(c, fmt(v, o.ydec || 0), x - 6, Y(v) + 4, { size: 11, align: 'right', color: css('--muted') }); }
+  const xt = o.xticks || 5;
+  for (let i = 0; i <= xt; i++){ const v = xmin + (xmax - xmin) * i / xt; txt(c, o.xraw ? String(Math.round(v)) : fmt(v, 0), X(v), y + h + 16, { size: 11, align: 'center', color: css('--muted') }); }
+  c.strokeStyle = css('--muted'); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h); c.lineTo(x + w, y + h); c.stroke();
+  if (o.xlabel) txt(c, o.xlabel, x + w / 2, y + h + 34, { size: 12, align: 'center', color: css('--muted') });
+  if (o.ylabel){ c.save(); c.translate(x - 44, y + h / 2); c.rotate(-Math.PI / 2); txt(c, o.ylabel, 0, 0, { size: 12, align: 'center', color: css('--muted') }); c.restore(); }
+  (o.hlines || []).forEach(hl => { c.save(); c.setLineDash([6, 5]); c.strokeStyle = hl.color; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, Y(hl.y)); c.lineTo(x + w, Y(hl.y)); c.stroke(); c.restore(); txt(c, hl.label, x + w - 4, Y(hl.y) - 5, { size: 11, align: 'right', color: hl.color }); });
+  series.forEach(s => {
+    if (!s.data.length) return;
+    c.save(); c.strokeStyle = s.color; c.lineWidth = s.width || 2.5; if (s.dash) c.setLineDash(s.dash);
+    c.beginPath(); s.data.forEach((p, i) => { const px = X(p[0]), py = Y(clamp(p[1], ymin, ymax)); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); c.restore();
+  });
+  return { X, Y };
+}
+
+// Units: lb per acre (kg/ha × 0.892). Residue: 4 tons/acre dry matter at 42% carbon = 3,360 lb C/acre.
+const RES = {
+  alfalfa: { name: 'alfalfa hay', cn: 13, k: 0.030 },
+  compost: { name: 'finished compost', cn: 15, k: 0.003 },
+  corn:    { name: 'corn stalks', cn: 60, k: 0.012 },
+  straw:   { name: 'wheat straw', cn: 80, k: 0.010 },
+  sawdust: { name: 'sawdust', cn: 400, k: 0.006 }
+};
+const C0 = 3360, CUE = 0.40, MCN = 8, KD = 0.03, NATIVE = 0.45, DAYS = 120;
+let S, base, hist, running = false, acc = 0;
+function fresh(withRes){
+  const r = RES[$('res').value], fert = +$('fert').value;
+  return { day: 0, Cr: withRes ? C0 : 0, Nr: withRes ? C0 / r.cn : 0, Cm: 270, Nmin: 27 + fert, co2: 0, cn: r.cn, k: r.k };
+}
+function tf(){ return Math.pow(2, (+$('temp').value - 25) / 10); } // Q10 = 2
+function stepDay(s){
+  const f = tf();
+  // potential decomposition of residue carbon
+  let D = s.k * f * s.Cr;
+  // nitrogen the microbes need to grow on that carbon, minus what the residue supplies
+  const needPerC = CUE / MCN - 1 / s.cn;
+  if (needPerC > 0 && D * needPerC > s.Nmin) D = s.Nmin / needPerC; // short of N: decomposition slows
+  s.Cr -= D;
+  s.Nmin -= D * needPerC;              // + immobilize / - release
+  s.Cm += D * CUE;                      // microbes grow
+  s.co2 += D * (1 - CUE);
+  // microbial turnover: some carbon respired, nitrogen in dead cells returns as ammonium
+  const die = KD * f * Math.max(0, s.Cm - 200);
+  s.Cm -= die; s.co2 += die * 0.6; s.Nmin += die * (1 / MCN - 0.4 / 10);
+  // background mineralization from older soil organic matter
+  s.Nmin += NATIVE * f;
+  s.Nmin = Math.max(0, s.Nmin);
+  s.day++;
+}
+let YMAX = 80;
+function reset(){
+  // run the whole 120 days once in the background so the graph's axis stays fixed while it plays
+  const a = fresh(true), b = fresh(false); let mx = Math.max(a.Nmin, b.Nmin);
+  for (let i = 0; i < DAYS; i++){ stepDay(a); stepDay(b); mx = Math.max(mx, a.Nmin, b.Nmin); }
+  YMAX = Math.max(60, Math.ceil(mx * 1.08 / 20) * 20);
+  S = fresh(true); base = fresh(false); hist = [[0, S.Nmin, base.Nmin, 100]];
+  running = false; $('run').textContent = 'Run 120 days'; $('run').classList.remove('on');
+  draw();
+}
+function advance(n){ for (let i = 0; i < n && S.day < DAYS; i++){ stepDay(S); stepDay(base); hist.push([S.day, S.Nmin, base.Nmin, S.Cr / C0 * 100]); } draw(); }
+
+const WS = 440, HS = 330, cs = setupCanvas($('scene'), WS, HS);
+const WC = 460, HC = 330, cc = setupCanvas($('chart'), WC, HC);
+const rnd = mulberry(9), PIECES = Array.from({ length: 34 }, () => ({ x: 20 + rnd() * 400, y: 70 + rnd() * 120, a: rnd() * 3, l: 18 + rnd() * 16 }));
+const MICRO = Array.from({ length: 160 }, () => ({ x: 14 + rnd() * 412, y: 66 + rnd() * 240, p: rnd() * 6 }));
+const NDOT = Array.from({ length: 80 }, () => ({ x: 14 + rnd() * 412, y: 160 + rnd() * 150 }));
+let tAnim = 0;
+function drawScene(){
+  const c = cs; c.clearRect(0, 0, WS, HS);
+  c.save(); rr(c, 0, 0, WS, HS, 10); c.clip();
+  c.fillStyle = css('--sky'); c.fillRect(0, 0, WS, 56);
+  c.fillStyle = '#5a4130'; c.fillRect(0, 56, WS, HS - 56);
+  // residue pieces (fraction remaining)
+  const frac = S.Cr / C0, col = { alfalfa: '#7da34a', compost: '#3b2a1a', corn: '#d8c07a', straw: '#e6cf86', sawdust: '#e8c99a' }[$('res').value];
+  const nP = Math.round(PIECES.length * frac);
+  for (let i = 0; i < nP; i++){ const p = PIECES[i]; c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.fillStyle = col; c.fillRect(-p.l / 2, -2.5, p.l * (0.4 + 0.6 * frac), 5); c.restore(); }
+  // microbes (number shows microbial biomass)
+  const nM = Math.round(clamp((S.Cm - 150) / 7, 6, MICRO.length));
+  for (let i = 0; i < nM; i++){ const m = MICRO[i]; c.fillStyle = i % 3 ? '#f3efe6' : '#c9e3a0'; c.beginPath(); c.ellipse(m.x + Math.sin(tAnim + m.p) * 1.5, m.y, 3.2, 2, m.p, 0, 7); c.fill(); }
+  // plant-available nitrogen (NH4+ and NO3-)
+  const nN = Math.round(clamp(S.Nmin / 1.5, 0, NDOT.length));
+  for (let i = 0; i < nN; i++){ const d = NDOT[i]; c.fillStyle = '#5ab4f0'; c.beginPath(); c.arc(d.x, d.y, 4, 0, 7); c.fill(); txt(c, 'N', d.x, d.y + 3, { size: 7, align: 'center', color: '#06263d', bold: true }); }
+  // CO2 bubbles rising when decomposition is active
+  const rate = S.day > 0 && hist.length > 1 ? clamp((S.k * tf() * S.Cr) / 40, 0, 1) : 0;
+  for (let i = 0; i < Math.round(rate * 12); i++){ const x = 30 + i * 34, y = 52 - ((tAnim * 18 + i * 13) % 44); c.strokeStyle = '#9aa7b2'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 5, 0, 7); c.stroke(); txt(c, 'CO₂', x + 8, y + 3, { size: 9, color: css('--muted') }); }
+  // legend
+  rr(c, 8, HS - 30, 424, 24, 6); c.fillStyle = 'rgba(0,0,0,.45)'; c.fill();
+  c.fillStyle = col; c.fillRect(16, HS - 21, 14, 5); txt(c, 'residue', 34, HS - 14, { size: 11, color: '#fff' });
+  c.fillStyle = '#f3efe6'; c.beginPath(); c.ellipse(100, HS - 18, 3.2, 2, 0, 0, 7); c.fill(); txt(c, 'microbes', 108, HS - 14, { size: 11, color: '#fff' });
+  c.fillStyle = '#5ab4f0'; c.beginPath(); c.arc(184, HS - 18, 4, 0, 7); c.fill(); txt(c, 'plant-available N (ammonium, nitrate)', 194, HS - 14, { size: 11, color: '#fff' });
+  c.restore();
+}
+function drawChart(){
+  const c = cc; c.clearRect(0, 0, WC, HC);
+  txt(c, 'Plant-available nitrogen in the soil', 60, 18, { size: 13, bold: true });
+  lineChart(c, { x: 60, y: 30, w: WC - 80, h: HC - 104 }, [
+    { data: hist.map(h => [h[0], h[2]]), color: css('--muted'), dash: [6, 5], width: 2 },
+    { data: hist.map(h => [h[0], h[1]]), color: css('--accent'), width: 3 }
+  ], { xmin: 0, xmax: DAYS, ymin: 0, ymax: YMAX, yticks: YMAX / 20 > 8 ? YMAX / 40 : YMAX / 20, xticks: 6, xlabel: 'Days after mixing in the residue', ylabel: 'lb N per acre', hlines: [{ y: 20, label: 'a young crop starts to run short below about 20', color: css('--bad') }] });
+  const ly = HC - 6;
+  c.strokeStyle = css('--accent'); c.lineWidth = 3; c.beginPath(); c.moveTo(70, ly - 4); c.lineTo(92, ly - 4); c.stroke(); txt(c, 'with ' + RES[$('res').value].name, 96, ly, { size: 11 });
+  c.strokeStyle = css('--muted'); c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(260, ly - 4); c.lineTo(282, ly - 4); c.stroke(); c.setLineDash([]); txt(c, 'no residue added', 286, ly, { size: 11 });
+}
+function draw(){
+  drawScene(); drawChart();
+  const r = RES[$('res').value];
+  $('tempV').textContent = $('temp').value + ' °C';
+  $('rDay').textContent = S.day;
+  $('rRes').textContent = Math.round(S.Cr / C0 * 100) + '%';
+  $('rN').textContent = Math.round(S.Nmin) + ' lb/acre';
+  $('rCO2').textContent = fmt(Math.round(S.co2 / 10) * 10) + ' lb/acre';
+  const diff = S.Nmin - base.Nmin, imm = (CUE / MCN - 1 / r.cn) > 0;
+  let s = `<b>${r.name[0].toUpperCase() + r.name.slice(1)}, C:N ${r.cn}:1.</b> `;
+  if (S.day === 0) s += imm ? 'Microbes building their bodies need about 1 unit of nitrogen for every 20 units of residue carbon they eat (the rest of the carbon is breathed out as CO₂). This residue has much less nitrogen than that, so predict what will happen to the soil\'s available nitrogen, then run it.' : 'This residue has more nitrogen than the microbes need to grow on it (more than 1 unit of N per 20 units of carbon). Predict what will happen to the soil\'s available nitrogen, then run it.';
+  else if (imm && diff < -3) s += `<b>Nitrogen immobilization.</b> Microbes are pulling ${Math.round(-diff)} lb N/acre out of the soil to build their own cells, so a crop planted now would find less nitrogen than in soil with no residue.` + (S.Nmin < 20 ? ' Available N is low enough that young plants would turn yellow.' : '');
+  else if (!imm && diff > 3) s += `<b>Net mineralization.</b> As microbes break down this nitrogen-rich residue, they release the extra nitrogen as ammonium. The soil now has ${Math.round(diff)} lb N/acre more than soil with no residue.`;
+  else if (imm && diff >= -3 && S.day > 30) s += 'Most of the easy-to-eat residue is gone and microbes are dying back. As they die, the nitrogen they locked up is released again, so the soil catches up to soil with no residue.';
+  else s += 'Little difference yet. Keep running.';
+  if (S.day > 0 && $('res').value === 'compost') s += ' Finished compost breaks down slowly because the easy-to-eat carbon was already used up in the compost pile.';
+  if (S.day > 0 && +$('temp').value <= 10) s += ' Cold soil slows the microbes, so everything happens more slowly.';
+  if (S.day >= DAYS) s += ' <span class="muted">Try another residue, or add fertilizer with the straw to see how growers offset immobilization.</span>';
+  $('msg').innerHTML = s;
+  window.__state = { day: S.day, N: S.Nmin, base: base.Nmin, res: S.Cr / C0 };
+}
+['res', 'fert'].forEach(id => $(id).onchange = reset);
+$('temp').oninput = () => { if (S.day === 0) reset(); else draw(); };
+$('run').onclick = () => { if (S.day >= DAYS) reset(); running = !running; $('run').textContent = running ? 'Pause' : 'Run 120 days'; $('run').classList.toggle('on', running); };
+$('step').onclick = () => advance(10);
+$('reset').onclick = reset;
+let last = performance.now();
+function loop(now){ const dt = Math.min(0.05, (now - last) / 1000); last = now; tAnim += dt * 3;
+  if (running){ acc += dt * 12; const n = Math.floor(acc); acc -= n; if (n) advance(n); if (S.day >= DAYS){ running = false; $('run').textContent = 'Run 120 days'; $('run').classList.remove('on'); } }
+  drawScene(); requestAnimationFrame(loop); }
+reset(); requestAnimationFrame(loop);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+})();
+</script>
+<script>
+window.A11Y = {
+  img: [
+    ['#scene', 'Cross section of soil with pieces of residue, microbes, and blue dots for plant-available nitrogen. Residue shrinks as it decomposes, microbes multiply when they are feeding, and CO2 bubbles rise. The numbers below give the day, residue left, available nitrogen, and CO2 released.'],
+    ['#chart', 'Line graph of plant-available nitrogen over 120 days for soil with the chosen residue (solid line) and soil with no residue (dashed line), with a red line at 20 pounds per acre where young crops start to run short.']
+  ],
+  live: ['#msg'],
+  pressed: [['#run', 'on']]
+};
+</script>
+<!--SIM-NOTICE-->
+<style>
+.sim-notice{max-width:1180px;margin:28px auto 24px;padding:14px 18px 4px;border-top:1px solid rgba(127,127,127,.4);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;box-sizing:border-box}
+.sim-notice p{margin:4px 0 8px}
+.sim-notice a{color:inherit;text-decoration:underline;font-weight:600}
+.sim-notice .ai{font-weight:700}
+.sim-notice button{font:inherit;padding:6px 14px;min-height:36px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sim-notice button[aria-pressed="true"]{background:rgba(127,127,127,.18)}
+html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html *{scroll-behavior:auto!important}}
+</style>
+<footer class="sim-notice" role="contentinfo" aria-label="About this page">
+<p><span class="ai">AI-generated content.</span> This page was created with generative AI (Claude, by Anthropic) under the direction of Dr. Malachi Whitford, Clovis Community College. It is a simplified teaching model and may contain errors or simplifications, so check important facts against your course materials.</p>
+<p>&copy; 2026 Malachi Whitford. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>. You may share and adapt it for non-commercial purposes if you give credit and share your version under the same license.</p>
+<p><button type="button" id="simMotionToggle" aria-pressed="false">Pause all animation</button></p>
+</footer>
+<script>
+(function(){
+  var raw=window.requestAnimationFrame.bind(window),paused=false,queue=[],btn=document.getElementById('simMotionToggle');
+  window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raw(cb)};
+  function set(v){paused=v;document.documentElement.classList.toggle('sim-paused',v);btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'Resume animation':'Pause all animation';
+    if(!v){var q=queue;queue=[];q.forEach(function(cb){raw(cb)})}}
+  btn.addEventListener('click',function(){set(!paused)});
+})();
+</script>
+<!--/SIM-NOTICE-->
+<!-- ===== Accessibility layer (WCAG 2.1 AA). Page-specific settings are in window.A11Y above. ===== -->
+<style id="a11y-css">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible{outline:3px solid #1557b0!important;outline-offset:2px!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#8ab4f8!important}}
+</style>
+<script>
+(function(){
+  var C = window.A11Y || {};
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clean(s){ return String(s || '').replace(/\s+/g, ' ').replace(/[\s:]+$/, '').trim(); }
+  function matchCfg(map, el, dflt){
+    var out = dflt;
+    if (!map) return out;
+    Object.keys(map).forEach(function(sel){
+      if (el.matches(sel)){ var v = map[sel]; out = (typeof v === 'function') ? v(el, out) : v; }
+    });
+    return out;
+  }
+
+  /* Extra page CSS (contrast fixes, focus styles for custom widgets) */
+  if (C.css){ var st = document.createElement('style'); st.textContent = C.css; document.head.appendChild(st); }
+
+  /* Main landmark */
+  if (!document.querySelector('main,[role="main"]')){
+    var m = document.querySelector(C.main || '.wrap');
+    if (m) m.setAttribute('role', 'main');
+  }
+
+  /* Screen-reader announcer (polite). Only speaks after the user has interacted. */
+  var ann = document.createElement('div');
+  ann.className = 'sr-only'; ann.setAttribute('aria-live', 'polite'); ann.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(ann);
+  var lastAct = -1e9;
+  ['input', 'change', 'click', 'keydown'].forEach(function(e){
+    document.addEventListener(e, function(){ lastAct = performance.now(); }, true);
+  });
+  function say(t){ ann.textContent = ''; setTimeout(function(){ ann.textContent = t; }, 50); }
+  window.A11Y_say = say;
+
+  /* Accessible names and spoken values for sliders, dropdowns and text fields */
+  function labelFor(el){
+    if (el.labels && el.labels.length) return el.labels[0];
+    var p = el.previousElementSibling;
+    while (p){ if (p.tagName === 'LABEL') return p; p = p.previousElementSibling; }
+    return null;
+  }
+  $$('input[type="range"],select,input[type="number"],input[type="text"],input[type="search"],textarea').forEach(function(el){
+    var lab = labelFor(el);
+    var vals = lab ? $$('[id],.val', lab).filter(function(x){ return x !== el && !x.contains(el) && !el.contains(x) && x.tagName !== 'INPUT' && x.tagName !== 'SELECT'; }) : [];
+    var name = null;
+    if (lab){
+      var cl = lab.cloneNode(true);
+      $$('[id],.val,input,select,textarea', cl).forEach(function(x){ x.remove(); });
+      var t = clean(cl.textContent);
+      var associated = el.labels && el.labels.length;
+      if (t && (vals.length || !associated)) name = t;
+    }
+    if (!name && !lab && !el.getAttribute('aria-label') && el.placeholder) name = clean(el.placeholder.replace(/\(.*?\)|…|\.\.\./g, ''));
+    name = matchCfg(C.names, el, name);
+    if (name) el.setAttribute('aria-label', name);
+
+    if (el.type === 'range'){
+      var unit = matchCfg(C.units, el, '');
+      var upd = function(){
+        var t = vals.map(function(v){ return clean(v.textContent); }).filter(Boolean).join(' ');
+        if (!t) t = el.value;
+        if (unit && t.indexOf(unit.trim()) < 0) t += ' ' + unit;
+        if (t && t !== el.value) el.setAttribute('aria-valuetext', t); else el.removeAttribute('aria-valuetext');
+      };
+      vals.forEach(function(v){ new MutationObserver(upd).observe(v, {childList:true, characterData:true, subtree:true}); });
+      el.addEventListener('input', function(){ setTimeout(upd, 0); });
+      upd();
+    }
+  });
+
+  /* Tabs: proper tab roles, selected state, and arrow-key navigation */
+  $$('nav').forEach(function(nav){
+    var btns = $$('button[data-tab]', nav).filter(function(b){ return document.getElementById(b.dataset.tab); });
+    if (btns.length < 2) return;
+    var activeCls = btns.some(function(b){ return b.classList.contains('active'); }) ? 'active' : 'on';
+    nav.setAttribute('role', 'tablist');
+    if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', C.tabsLabel || 'Sections');
+    btns.forEach(function(b){
+      var p = document.getElementById(b.dataset.tab);
+      if (!b.id) b.id = 'tab-' + b.dataset.tab;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+    });
+    var sync = function(){
+      btns.forEach(function(x){ var on = x.classList.contains(activeCls); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    };
+    btns.forEach(function(x){ new MutationObserver(sync).observe(x, {attributes:true, attributeFilter:['class']}); });
+    nav.addEventListener('keydown', function(e){
+      var i = btns.indexOf(document.activeElement); if (i < 0) return;
+      var j = null, n = btns.length;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j !== null){ e.preventDefault(); btns[j].click(); btns[j].focus(); }
+    });
+    sync();
+  });
+
+  /* Toggle buttons: expose on/off state */
+  (C.pressed || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(b){
+      var s = function(){ b.setAttribute('aria-pressed', b.classList.contains(pair[1]) ? 'true' : 'false'); };
+      new MutationObserver(s).observe(b, {attributes:true, attributeFilter:['class']}); s();
+    });
+  });
+
+  /* Text alternatives for canvases and diagrams */
+  (C.img || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el, i){
+      var d = (typeof pair[1] === 'function') ? pair[1](el, i) : pair[1];
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', d);
+    });
+  });
+  (C.groups || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el){ el.setAttribute('role', 'group'); el.setAttribute('aria-label', pair[1]); });
+  });
+  (C.hidden || []).forEach(function(sel){ $$(sel).forEach(function(el){ el.setAttribute('aria-hidden', 'true'); }); });
+
+  /* Announce result text when it changes after the student does something */
+  var regions = [];
+  function txt(el){ return clean(el.innerText !== undefined ? el.innerText : el.textContent); }
+  (C.live || []).forEach(function(sel){ $$(sel).forEach(function(el){ regions.push({el:el, last:txt(el), dirty:false}); }); });
+  var timer = null, first = 0;
+  function flush(){
+    first = 0;
+    var parts = regions.filter(function(r){ return r.dirty && r.el.offsetParent !== null && r.last; }).map(function(r){ return r.last; });
+    regions.forEach(function(r){ r.dirty = false; });
+    if (parts.length) say(parts.join('. '));
+  }
+  function check(){
+    var changed = false;
+    regions.forEach(function(r){ var t = txt(r.el); if (t !== r.last){ r.last = t; r.dirty = true; changed = true; } });
+    if (!changed) return;
+    var now = performance.now();
+    if (now - lastAct > 12000){ regions.forEach(function(r){ r.dirty = false; }); return; }
+    if (!first) first = now;
+    clearTimeout(timer);
+    timer = setTimeout(flush, Math.max(0, Math.min(900, 4000 - (now - first))));
+  }
+  regions.forEach(function(r){ new MutationObserver(check).observe(r.el, {childList:true, characterData:true, subtree:true}); });
+})();
+</script>
+<script src="../mobile.js"></script>
+
+</body>
+</html>

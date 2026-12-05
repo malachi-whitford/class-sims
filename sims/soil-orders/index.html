@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Key Out a Soil Order</title>
+<style>
+
+:root{--bg:#f6f8f6;--card:#fff;--text:#1c2620;--muted:#55635a;--line:#cdd8d0;--accent:#0f766e;--accent2:#b45309;--good:#15803d;--bad:#b91c1c;--soft:#e8f3ef;
+--hap:#d97706;--dip:#2563eb;--leaf:#3f8f3f;--leaf2:#7cb342;--soil:#8a6a4a;--sky:#dcecf7;--water:#4a9fe0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--text:#e5ece7;--muted:#9fb0a6;--line:#34423a;--accent:#4fd1c5;--accent2:#f59e0b;--good:#4ade80;--bad:#f87171;--soft:#1f2d27;--hap:#fbbf24;--dip:#60a5fa;--leaf:#5fb35f;--leaf2:#9ccc65;--soil:#a07e5c;--sky:#1d2b36;--water:#5aaef0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto}
+.back{margin:0 0 6px;font-size:.85rem}.back a{color:var(--accent)}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 8px}
+p.sub{margin:0 0 14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+canvas{width:100%;max-width:100%;display:block;border-radius:8px;touch-action:manipulation}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.9rem;padding:8px 13px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.primary{color:#0b1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.primary{color:#0b1512}}
+button.on,button.active{background:var(--soft);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;text-align:center}
+.read div{background:var(--bg);border-radius:8px;padding:8px;font-size:.85rem;color:var(--muted)}
+.read b{display:block;font-size:1.15rem;color:var(--text)}
+.status{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--accent);min-height:2.6em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+table.data{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:8px}
+table.data th,table.data td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.data th{background:var(--soft)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.panel[hidden]{display:none}
+
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+.keylay{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.keylay{grid-template-columns:1fr}}
+.notes{margin:6px 0 0;padding-left:18px;font-size:.9rem}
+.notes li{margin:3px 0}
+.q{font-size:1.02rem;font-weight:700;margin:4px 0 2px}
+.qhint{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.path{list-style:none;padding:0;margin:10px 0 0;font-size:.86rem}
+.path li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.path .y{color:var(--good);font-weight:700}
+.grid12{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.oc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:10px}
+.mini{width:34px;flex:none;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;height:120px}
+.mini i{display:block}
+.oc h3{margin:0 0 2px;font-size:.98rem}
+.oc p{margin:2px 0;font-size:.82rem}
+.oc .root{color:var(--accent);font-weight:700}
+</style>
+<!--SIM-LICENSE-HEAD--><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><meta name="license" content="CC BY-NC-SA 4.0"><!--/SIM-LICENSE-HEAD-->
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../../#soils">&larr; Soil simulations</a></p>
+<h1>Key Out a Soil Order</h1>
+<p class="sub">Soil scientists classify a soil by the features in its profile, not by its location. Work through the same order of questions the U.S. Soil Taxonomy key uses. The first "yes" is the soil order.</p>
+<nav class="tabs">
+  <button class="on" data-tab="p1">1. Key out a soil</button>
+  <button data-tab="p2">2. The 12 soil orders</button>
+</nav>
+<section class="panel" id="p1">
+<div class="card">
+  <div class="keylay">
+    <div>
+      <label for="pick">Soil to classify</label>
+      <select id="pick" style="width:100%"></select>
+      <canvas id="cv" style="margin-top:8px"></canvas>
+    </div>
+    <div>
+      <h2>Field and lab notes</h2>
+      <ul class="notes" id="notes"></ul>
+      <div class="card" style="margin:12px 0 0;background:var(--soft)">
+        <p class="small muted" id="qnum"></p>
+        <p class="q" id="q"></p>
+        <p class="qhint" id="qhint"></p>
+        <div class="btns" id="ans">
+          <button class="primary" id="yes">Yes</button>
+          <button id="no">No</button>
+          <button id="restart">Start this soil over</button>
+        </div>
+      </div>
+      <ul class="path" id="path"></ul>
+    </div>
+  </div>
+  <div class="status" id="msg"></div>
+</div>
+</section>
+<section class="panel" id="p2" hidden>
+<div class="card">
+  <p class="small muted" style="margin-top:0">The orders are listed in key order. Each name ends in "-sol" (soil) and starts with a root word that hints at its key feature.</p>
+  <div class="grid12" id="grid"></div>
+</div>
+</section>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function setupCanvas(cv, W, H){
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c;
+}
+function rr(c, x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, o){ o = o || {}; c.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px system-ui,Arial,sans-serif'; c.fillStyle = o.color || css('--text'); c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); }
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function fmt(v, d){ return Number(v).toLocaleString(undefined, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+/* Simple line chart. series: [{data:[[x,y],...], color, label, dash}] */
+function lineChart(c, box, series, o){
+  o = o || {};
+  const { x, y, w, h } = box;
+  const xmin = o.xmin ?? 0, xmax = o.xmax ?? 1, ymin = o.ymin ?? 0, ymax = o.ymax ?? 1;
+  const X = v => x + (v - xmin) / (xmax - xmin) * w, Y = v => y + h - (v - ymin) / (ymax - ymin) * h;
+  c.strokeStyle = css('--line'); c.lineWidth = 1;
+  const yt = o.yticks || 4;
+  for (let i = 0; i <= yt; i++){ const v = ymin + (ymax - ymin) * i / yt; c.beginPath(); c.moveTo(x, Y(v)); c.lineTo(x + w, Y(v)); c.stroke(); txt(c, fmt(v, o.ydec || 0), x - 6, Y(v) + 4, { size: 11, align: 'right', color: css('--muted') }); }
+  const xt = o.xticks || 5;
+  for (let i = 0; i <= xt; i++){ const v = xmin + (xmax - xmin) * i / xt; txt(c, o.xraw ? String(Math.round(v)) : fmt(v, 0), X(v), y + h + 16, { size: 11, align: 'center', color: css('--muted') }); }
+  c.strokeStyle = css('--muted'); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h); c.lineTo(x + w, y + h); c.stroke();
+  if (o.xlabel) txt(c, o.xlabel, x + w / 2, y + h + 34, { size: 12, align: 'center', color: css('--muted') });
+  if (o.ylabel){ c.save(); c.translate(x - 44, y + h / 2); c.rotate(-Math.PI / 2); txt(c, o.ylabel, 0, 0, { size: 12, align: 'center', color: css('--muted') }); c.restore(); }
+  (o.hlines || []).forEach(hl => { c.save(); c.setLineDash([6, 5]); c.strokeStyle = hl.color; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, Y(hl.y)); c.lineTo(x + w, Y(hl.y)); c.stroke(); c.restore(); txt(c, hl.label, x + w - 4, Y(hl.y) - 5, { size: 11, align: 'right', color: hl.color }); });
+  series.forEach(s => {
+    if (!s.data.length) return;
+    c.save(); c.strokeStyle = s.color; c.lineWidth = s.width || 2.5; if (s.dash) c.setLineDash(s.dash);
+    c.beginPath(); s.data.forEach((p, i) => { const px = X(p[0]), py = Y(clamp(p[1], ymin, ymax)); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); c.restore();
+  });
+  return { X, Y };
+}
+
+const KEY = [
+  { o: 'Gelisols',    q: 'Is there permafrost (ground frozen for two or more years) within 100 cm of the surface?', h: 'Look for a frozen layer (marked "f") and the climate in the notes.' },
+  { o: 'Histosols',   q: 'Is the upper part of the soil mostly organic material (peat or muck), at least 40 cm thick?', h: 'Organic horizons are labeled O. A thin leaf-litter layer on top does not count.' },
+  { o: 'Spodosols',   q: 'Is there a spodic horizon, a dark reddish or black B horizon where humus, aluminum, and iron have built up, usually below a bleached E?', h: 'Spodic horizons are labeled Bh, Bs, or Bhs.' },
+  { o: 'Andisols',    q: 'Does the soil have andic properties from weathered volcanic ash (very light, fluffy, glassy minerals that hold lots of water and phosphorus)?', h: 'Check the parent material and bulk density in the notes.' },
+  { o: 'Oxisols',     q: 'Is there an oxic horizon, an extremely weathered subsoil made of iron and aluminum oxides and kaolinite with almost no weatherable minerals and a very low CEC?', h: 'Labeled Bo. Found on very old land surfaces in the humid tropics.' },
+  { o: 'Vertisols',   q: 'Is the soil at least 30% clay that shrinks and swells, with deep cracks when dry and slickensides (shiny, grooved surfaces) in the subsoil?', h: 'Labeled Bss. Check the notes for cracks and clay type.' },
+  { o: 'Aridisols',   q: 'Is the soil dry most of the year (an aridic moisture regime) and does it have a developed subsoil horizon, such as one that collects carbonates, gypsum, salts, or clay?', h: 'Check the climate and look for Bk, By, Bz, or Bt horizons.' },
+  { o: 'Ultisols',    q: 'Is there an argillic (clay-enriched Bt) horizon with LOW base saturation (under 35%), meaning most calcium and magnesium have been leached out?', h: 'You need both: a Bt horizon and low base saturation.' },
+  { o: 'Mollisols',   q: 'Is there a mollic epipedon: a thick (roughly 25 cm or more), dark, soft topsoil rich in organic matter with base saturation of 50% or more?', h: 'Look at the A horizon: its thickness, color, and base saturation.' },
+  { o: 'Alfisols',    q: 'Is there an argillic (clay-enriched Bt) horizon with moderate to high base saturation (35% or more)?', h: 'A Bt horizon that was not already keyed out as an Ultisol.' },
+  { o: 'Inceptisols', q: 'Is there a weakly developed B horizon (a cambic Bw) that shows changes in color or structure but little added clay?', h: 'Look for a Bw horizon.' },
+  { o: 'Entisols',    q: 'None of the above. The soil has little or no horizon development (often just A over C). It is an Entisol.', h: '' }
+];
+// Profiles: horizons {k, cm, c (color), tex: 'ice'|'fleck'|'slick'|'pan'|'rock'|'organic'|'strata'}
+const SOILS = [
+  { id: 'gel', name: 'Arctic tundra, North Slope of Alaska', ans: 0,
+    hz: [{k:'Oi',cm:12,c:'#4a3a24',tex:'organic'},{k:'A',cm:10,c:'#3a2c20'},{k:'Bg',cm:28,c:'#6b6a5e'},{k:'Cf',cm:100,c:'#8fa7b3',tex:'ice'}],
+    notes: ['Mean annual temperature about −10 °C; the surface thaws only for a short summer.', 'Below 50 cm the soil stays frozen year after year (Cf = frozen C horizon).', 'Gray (gleyed) colors above the ice show the thawed layer stays waterlogged.'] },
+  { id: 'his', name: 'Sacramento–San Joaquin Delta farmland', ans: 1,
+    hz: [{k:'Oap',cm:30,c:'#1f160f',tex:'organic'},{k:'Oa',cm:100,c:'#2a1d13',tex:'organic'},{k:'Cg',cm:20,c:'#5f6460'}],
+    notes: ['Black, spongy muck more than 120 cm thick, made of partly decayed tule and reed remains.', 'Bulk density about 0.3 g/cm³; more than 40% organic matter.', 'The water table was lowered for farming; the peat now oxidizes and the land surface has sunk many feet.'] },
+  { id: 'spo', name: 'Coastal pygmy forest, Mendocino County, California', ans: 2,
+    hz: [{k:'O',cm:5,c:'#2b1d12',tex:'organic'},{k:'A',cm:5,c:'#3e3a36'},{k:'E',cm:30,c:'#ddd8cf'},{k:'Bhs',cm:15,c:'#3b2216'},{k:'Bs',cm:25,c:'#9a4f1e'},{k:'C',cm:60,c:'#cdbf9e'}],
+    notes: ['Old, sandy marine terrace under pines and cypress; about 100 cm of rain a year.', 'A white, bleached E horizon (looks like ash) over a nearly black Bhs and a rusty red Bs.', 'Very acidic (pH about 4); plants are stunted.'] },
+  { id: 'and', name: 'Forest on the slopes of Mount Shasta, California', ans: 3,
+    hz: [{k:'O',cm:4,c:'#2b1d12',tex:'organic'},{k:'A',cm:28,c:'#2f2620'},{k:'Bw',cm:55,c:'#7a5a3a'},{k:'C',cm:70,c:'#8b7d70',tex:'strata'}],
+    notes: ['Parent material: layers of volcanic ash and pumice.', 'Bulk density under 0.9 g/cm³; the soil feels light and fluffy and smears when wet.', 'Holds a lot of water and binds phosphorus tightly.'] },
+  { id: 'oxi', name: 'Old basalt plateau, Kauai, Hawaii', ans: 4,
+    hz: [{k:'A',cm:18,c:'#6e3a24'},{k:'Bo1',cm:80,c:'#9b3a20'},{k:'Bo2',cm:80,c:'#a8452a'}],
+    notes: ['Warm and very wet for millions of years.', 'Deep, uniform red subsoil (Bo) of iron and aluminum oxides and kaolinite clay.', 'CEC of the clay is very low; almost no weatherable minerals remain. No Oxisols occur in California.'] },
+  { id: 'ver', name: 'Clay basin, Sacramento Valley, California', ans: 5,
+    hz: [{k:'Ap',cm:30,c:'#3d3833'},{k:'Bss1',cm:50,c:'#4a443d',tex:'slick'},{k:'Bss2',cm:40,c:'#5a5247',tex:'slick'},{k:'C',cm:40,c:'#7a6e5d'}],
+    notes: ['About 50% clay, mostly smectite (a shrink-swell clay).', 'In late summer, cracks 2 cm wide open to more than 50 cm deep; winter rain closes them.', 'Shiny, grooved slickensides where clay blocks slide past each other.'] },
+  { id: 'ari', name: 'Mojave Desert, Southern California', ans: 6,
+    hz: [{k:'A',cm:6,c:'#c9b08a'},{k:'Bw',cm:20,c:'#c49a6c'},{k:'Bk',cm:40,c:'#e7dfcf',tex:'fleck'},{k:'C',cm:80,c:'#cdb999',tex:'rock'}],
+    notes: ['About 10 cm of rain a year; the soil is dry most of the year.', 'Light-colored surface with very little organic matter.', 'A white Bk horizon full of calcium carbonate that fizzes with acid.'] },
+  { id: 'ult', name: 'Piedmont forest, Georgia (southeastern U.S.)', ans: 7,
+    hz: [{k:'A',cm:12,c:'#5e4a36'},{k:'E',cm:14,c:'#b89a74'},{k:'Bt1',cm:60,c:'#a5381c'},{k:'Bt2',cm:60,c:'#b4482a'},{k:'C',cm:40,c:'#c98a5a',tex:'rock'}],
+    notes: ['Warm and humid, with about 120 cm of rain a year, on a very old land surface.', 'Thick red clay Bt horizon with clay films on ped faces.', 'Base saturation about 20%: most calcium and magnesium have been leached out.'] },
+  { id: 'mol', name: 'Tallgrass prairie, Iowa', ans: 8,
+    hz: [{k:'A',cm:45,c:'#1f1812'},{k:'Bt',cm:50,c:'#6b4f34'},{k:'C',cm:70,c:'#a88e6a'}],
+    notes: ['Formed under prairie grasses in windblown silt (loess).', 'Black, crumbly A horizon about 45 cm thick, rich in organic matter.', 'Base saturation about 80%; also has a Bt horizon below.'] },
+  { id: 'alf', name: 'Old river terrace near Fresno (San Joaquin series)', ans: 9,
+    hz: [{k:'Ap',cm:30,c:'#8a6a4a'},{k:'Bt',cm:40,c:'#9c5a2e'},{k:'Bqm',cm:25,c:'#8f8a7a',tex:'pan'},{k:'C',cm:60,c:'#b9a689',tex:'strata'}],
+    notes: ['Hot, dry summers and wet winters; more than 100,000 years old.', 'Brown topsoil only about 30 cm thick and not very dark.', 'Reddish clay-rich Bt over a hard, silica-cemented hardpan. Base saturation about 75%. This is California\'s state soil.'] },
+  { id: 'inc', name: 'Granite hillside, Sierra Nevada foothills', ans: 10,
+    hz: [{k:'A',cm:15,c:'#6b5440'},{k:'Bw',cm:35,c:'#a8784a'},{k:'Cr',cm:60,c:'#c8b9a4',tex:'rock'},{k:'R',cm:40,c:'#9b9188',tex:'rock'}],
+    notes: ['Moderately steep slope under oak woodland.', 'Bw horizon is browner and blockier than the parent material, but has almost no added clay.', 'Weathered, crumbly granite (Cr) at 50 cm over solid granite.'] },
+  { id: 'ent', name: 'Young alluvial fan, Fresno (Hanford series)', ans: 11,
+    hz: [{k:'Ap',cm:30,c:'#9a7f5f'},{k:'C1',cm:50,c:'#b9a07c',tex:'strata'},{k:'C2',cm:70,c:'#c7b08c',tex:'strata'}],
+    notes: ['Sandy sediment deposited by the Kings and San Joaquin rivers within the last few thousand years.', 'A plowed topsoil (Ap) directly over layered sand and silt (C). No B horizon.', 'One of the most productive farm soils in the San Joaquin Valley.'] }
+];
+const ORDERS = [
+  ['Gelisols', 'gelid: very cold', 'Permafrost within 100 cm.', 'Alaska, northern Canada, Siberia', 'gel'],
+  ['Histosols', 'histos: tissue', 'Mostly organic matter (peat or muck).', 'Sacramento–San Joaquin Delta; bogs and marshes', 'his'],
+  ['Spodosols', 'spodos: wood ash', 'Bleached E over a spodic B (humus, Al, Fe).', 'Mendocino pygmy forest; New England, Florida', 'spo'],
+  ['Andisols', 'ando: dark soil (Japanese)', 'Weathered volcanic ash: light, porous, holds water and phosphorus.', 'Mount Shasta, Lassen, Cascades', 'and'],
+  ['Oxisols', 'oxide', 'Extremely weathered red subsoil of iron and aluminum oxides.', 'Hawaii, Brazil, Puerto Rico (none in California)', 'oxi'],
+  ['Vertisols', 'verto: turn', 'Shrink-swell clay that cracks and churns itself.', 'Sacramento Valley clay basins', 'ver'],
+  ['Aridisols', 'aridus: dry', 'Dry most of the year; subsoil collects carbonates, salts, or clay.', 'Mojave and Colorado deserts', 'ari'],
+  ['Ultisols', 'ultimus: last', 'Clay-rich Bt that is heavily leached (low base saturation).', 'Southeastern U.S. red clays', 'ult'],
+  ['Mollisols', 'mollis: soft', 'Thick, dark, fertile topsoil with high base saturation.', 'Great Plains and Corn Belt; California coastal prairies', 'mol'],
+  ['Alfisols', 'pedalfer: aluminum (Al) and iron (Fe)', 'Clay-rich Bt with moderate to high base saturation.', 'San Joaquin series near Fresno (the California state soil)', 'alf'],
+  ['Inceptisols', 'inceptum: beginning', 'Early B horizon (Bw): color and structure change, little added clay.', 'Sierra Nevada slopes', 'inc'],
+  ['Entisols', 'recent', 'Little or no horizon development.', 'Young river deposits (Hanford series), steep slopes, dunes', 'ent']
+];
+const W = 330, H = 460, ctx = setupCanvas($('cv'), W, H), CM = 2.4, TOP = 14;
+let soil = SOILS[0], step = 0, done = false, path = [];
+// show soils in a mixed order so the list does not give away the key order
+const MIX = [9, 2, 11, 5, 0, 7, 3, 10, 6, 1, 8, 4];
+MIX.forEach((i, n) => { const o = document.createElement('option'); o.value = SOILS[i].id; o.textContent = `Soil ${String.fromCharCode(65 + n)}: ${SOILS[i].name}`; $('pick').appendChild(o); });
+
+function drawProfile(){
+  ctx.clearRect(0, 0, W, H);
+  const x = 74, w = 180; let y = TOP;
+  soil.hz.forEach(h => {
+    const hp = Math.min(h.cm * CM, H - 10 - y); if (hp <= 0) return;
+    ctx.fillStyle = h.c; ctx.fillRect(x, y, w, hp);
+    const r = mulberry(h.k.length * 13 + Math.round(h.cm));
+    if (h.tex === 'organic'){ ctx.strokeStyle = 'rgba(160,120,70,.45)'; ctx.lineWidth = 1.2; for (let i = 0; i < hp / 3; i++){ const xx = x + r() * w, yy = y + r() * hp; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + 6 + r() * 8, yy + (r() - .5) * 3); ctx.stroke(); } }
+    if (h.tex === 'ice'){ ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < hp / 4; i++){ ctx.fillRect(x + r() * w, y + r() * hp, 10 + r() * 16, 2); } txt(ctx, 'frozen', x + w / 2, y + hp / 2, { size: 12, align: 'center', color: '#0b2533', bold: true }); }
+    if (h.tex === 'fleck'){ ctx.fillStyle = '#fff'; for (let i = 0; i < hp * 2; i++) ctx.fillRect(x + r() * w, y + r() * hp, 3, 2); }
+    if (h.tex === 'slick'){ ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; for (let i = 0; i < 7; i++){ const yy = y + r() * hp; ctx.beginPath(); ctx.moveTo(x + r() * 40, yy); ctx.lineTo(x + w - r() * 40, yy + 18 + r() * 14); ctx.stroke(); } ctx.strokeStyle = '#1b1712'; ctx.lineWidth = 2; for (let i = 0; i < 3; i++){ const xx = x + 30 + i * 60; ctx.beginPath(); ctx.moveTo(xx, TOP); ctx.lineTo(xx + 3, y + hp * 0.7); ctx.stroke(); } }
+    if (h.tex === 'pan'){ ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1; for (let xx = x; xx < x + w; xx += 10){ ctx.beginPath(); ctx.moveTo(xx, y); ctx.lineTo(xx + 6, y + hp); ctx.stroke(); } }
+    if (h.tex === 'rock'){ ctx.fillStyle = 'rgba(0,0,0,.15)'; for (let i = 0; i < hp / 5; i++){ ctx.beginPath(); ctx.arc(x + r() * w, y + r() * hp, 2 + r() * 6, 0, 7); ctx.fill(); } }
+    if (h.tex === 'strata'){ ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1; for (let yy = y + 6; yy < y + hp; yy += 7 + r() * 8){ ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy + (r() - .5) * 3); ctx.stroke(); } }
+    txt(ctx, h.k, x - 10, y + Math.min(hp, 40) / 2 + 5, { size: 14, bold: true, align: 'right' });
+    ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + hp); ctx.lineTo(x + w, y + hp); ctx.stroke();
+    y += hp;
+  });
+  ctx.strokeStyle = css('--text'); ctx.lineWidth = 1.5; ctx.strokeRect(x, TOP, w, y - TOP);
+  for (let cm = 0; TOP + cm * CM < y + 1; cm += 50){ const yy = TOP + cm * CM; ctx.strokeStyle = css('--muted'); ctx.beginPath(); ctx.moveTo(x + w + 4, yy); ctx.lineTo(x + w + 12, yy); ctx.stroke(); txt(ctx, cm + ' cm', x + w + 16, yy + 4, { size: 11, color: css('--muted') }); }
+}
+function showQ(){
+  const k = KEY[step];
+  $('qnum').textContent = done ? 'Key complete' : `Question ${step + 1} of 12 · keys out ${k.o} if yes`;
+  if (done){ const nm = KEY[soil.ans].o.slice(0, -1); $('q').textContent = `This soil is ${/^[AEIOU]/.test(nm) ? 'an' : 'a'} ${nm}.`; $('qhint').textContent = 'Pick another soil to classify.'; }
+  else if (step === 11){ $('q').textContent = k.q; $('qhint').textContent = ''; }
+  else { $('q').textContent = k.q; $('qhint').textContent = k.h; }
+  $('yes').hidden = done; $('no').hidden = done || step === 11;
+  $('yes').textContent = step === 11 && !done ? 'Classify as Entisol' : 'Yes';
+  $('path').innerHTML = path.map(p => `<li>${p.n}. ${KEY[p.i].o}? <span class="${p.y ? 'y' : ''}">${p.y ? 'Yes → ' + KEY[p.i].o : 'No'}</span></li>`).join('');
+}
+function answer(yes){
+  if (done) return;
+  const correct = soil.ans === step;
+  if (yes === correct || step === 11){
+    path.push({ n: step + 1, i: step, y: yes });
+    if (yes){ done = true; $('msg').innerHTML = `<b class="good">Correct.</b> ${why(true)}`; }
+    else { $('msg').innerHTML = `<b class="good">Right, no.</b> ${noWhy()}`; step++; }
+  } else {
+    $('msg').innerHTML = yes ? `<b class="bad">Not quite.</b> This soil does not meet that test. ${noWhy()} Try again.` : `<b class="bad">Look again.</b> ${why(false)}`;
+  }
+  showQ();
+}
+function why(){ const o = ORDERS[soil.ans]; return `${KEY[soil.ans].o}: ${o[2]} The notes show it: ${soil.notes[1]}`; }
+function noWhy(){
+  const reasons = [
+    'No permafrost here.', 'Any organic layer is thin; the soil is mostly mineral.', 'There is no spodic Bh or Bs horizon.', 'The parent material is not volcanic ash.',
+    'The subsoil is not an extremely weathered oxic (Bo) horizon.', 'There are no deep shrink-swell cracks or slickensides.', 'The soil is not dry most of the year, or it lacks a developed subsoil horizon.',
+    'Either there is no Bt horizon or base saturation is above 35%.', 'The topsoil is not a thick, dark mollic epipedon.', 'There is no clay-enriched Bt horizon.', 'There is no Bw horizon.'];
+  return reasons[step] || '';
+}
+function setSoil(){ soil = SOILS.find(s => s.id === $('pick').value); step = 0; done = false; path = []; $('notes').innerHTML = soil.notes.map(n => `<li>${n}</li>`).join(''); $('msg').innerHTML = 'Read the notes, look at the profile, and answer each question in order.'; drawProfile(); showQ(); }
+$('pick').onchange = setSoil; $('yes').onclick = () => answer(true); $('no').onclick = () => answer(false); $('restart').onclick = setSoil;
+
+// Tab 2 grid
+$('grid').innerHTML = ORDERS.map(o => { const s = SOILS.find(x => x.id === o[4]); const tot = s.hz.reduce((a, h) => a + h.cm, 0);
+  const bars = s.hz.map(h => `<i style="height:${(h.cm / tot * 100).toFixed(1)}%;background:${h.c}" title="${h.k}"></i>`).join('');
+  return `<div class="oc"><div class="mini" aria-hidden="true">${bars}</div><div><h3>${o[0]}</h3><p class="root">${o[1]}</p><p>${o[2]}</p><p class="muted">Example: ${o[3]}</p></div></div>`; }).join('');
+
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== b.dataset.tab);
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawProfile);
+setSoil();
+})();
+</script>
+<script>
+window.A11Y = {
+  img: [['#cv', function(){ return 'Soil profile drawing with each horizon labeled by its letter and a depth scale in centimeters. The field and lab notes beside it describe each horizon in words.'; }]],
+  live: ['#msg', '#q']
+};
+</script>
+<!--SIM-NOTICE-->
+<style>
+.sim-notice{max-width:1180px;margin:28px auto 24px;padding:14px 18px 4px;border-top:1px solid rgba(127,127,127,.4);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;box-sizing:border-box}
+.sim-notice p{margin:4px 0 8px}
+.sim-notice a{color:inherit;text-decoration:underline;font-weight:600}
+.sim-notice .ai{font-weight:700}
+.sim-notice button{font:inherit;padding:6px 14px;min-height:36px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sim-notice button[aria-pressed="true"]{background:rgba(127,127,127,.18)}
+html.sim-paused *,html.sim-paused *::before,html.sim-paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html *{scroll-behavior:auto!important}}
+</style>
+<footer class="sim-notice" role="contentinfo" aria-label="About this page">
+<p><span class="ai">AI-generated content.</span> This page was created with generative AI (Claude, by Anthropic) under the direction of Dr. Malachi Whitford, Clovis Community College. It is a simplified teaching model and may contain errors or simplifications, so check important facts against your course materials.</p>
+<p>&copy; 2026 Malachi Whitford. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>. You may share and adapt it for non-commercial purposes if you give credit and share your version under the same license.</p>
+<p><button type="button" id="simMotionToggle" aria-pressed="false">Pause all animation</button></p>
+</footer>
+<script>
+(function(){
+  var raw=window.requestAnimationFrame.bind(window),paused=false,queue=[],btn=document.getElementById('simMotionToggle');
+  window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raw(cb)};
+  function set(v){paused=v;document.documentElement.classList.toggle('sim-paused',v);btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'Resume animation':'Pause all animation';
+    if(!v){var q=queue;queue=[];q.forEach(function(cb){raw(cb)})}}
+  btn.addEventListener('click',function(){set(!paused)});
+})();
+</script>
+<!--/SIM-NOTICE-->
+<!-- ===== Accessibility layer (WCAG 2.1 AA). Page-specific settings are in window.A11Y above. ===== -->
+<style id="a11y-css">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible{outline:3px solid #1557b0!important;outline-offset:2px!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#8ab4f8!important}}
+</style>
+<script>
+(function(){
+  var C = window.A11Y || {};
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clean(s){ return String(s || '').replace(/\s+/g, ' ').replace(/[\s:]+$/, '').trim(); }
+  function matchCfg(map, el, dflt){
+    var out = dflt;
+    if (!map) return out;
+    Object.keys(map).forEach(function(sel){
+      if (el.matches(sel)){ var v = map[sel]; out = (typeof v === 'function') ? v(el, out) : v; }
+    });
+    return out;
+  }
+
+  /* Extra page CSS (contrast fixes, focus styles for custom widgets) */
+  if (C.css){ var st = document.createElement('style'); st.textContent = C.css; document.head.appendChild(st); }
+
+  /* Main landmark */
+  if (!document.querySelector('main,[role="main"]')){
+    var m = document.querySelector(C.main || '.wrap');
+    if (m) m.setAttribute('role', 'main');
+  }
+
+  /* Screen-reader announcer (polite). Only speaks after the user has interacted. */
+  var ann = document.createElement('div');
+  ann.className = 'sr-only'; ann.setAttribute('aria-live', 'polite'); ann.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(ann);
+  var lastAct = -1e9;
+  ['input', 'change', 'click', 'keydown'].forEach(function(e){
+    document.addEventListener(e, function(){ lastAct = performance.now(); }, true);
+  });
+  function say(t){ ann.textContent = ''; setTimeout(function(){ ann.textContent = t; }, 50); }
+  window.A11Y_say = say;
+
+  /* Accessible names and spoken values for sliders, dropdowns and text fields */
+  function labelFor(el){
+    if (el.labels && el.labels.length) return el.labels[0];
+    var p = el.previousElementSibling;
+    while (p){ if (p.tagName === 'LABEL') return p; p = p.previousElementSibling; }
+    return null;
+  }
+  $$('input[type="range"],select,input[type="number"],input[type="text"],input[type="search"],textarea').forEach(function(el){
+    var lab = labelFor(el);
+    var vals = lab ? $$('[id],.val', lab).filter(function(x){ return x !== el && !x.contains(el) && !el.contains(x) && x.tagName !== 'INPUT' && x.tagName !== 'SELECT'; }) : [];
+    var name = null;
+    if (lab){
+      var cl = lab.cloneNode(true);
+      $$('[id],.val,input,select,textarea', cl).forEach(function(x){ x.remove(); });
+      var t = clean(cl.textContent);
+      var associated = el.labels && el.labels.length;
+      if (t && (vals.length || !associated)) name = t;
+    }
+    if (!name && !lab && !el.getAttribute('aria-label') && el.placeholder) name = clean(el.placeholder.replace(/\(.*?\)|…|\.\.\./g, ''));
+    name = matchCfg(C.names, el, name);
+    if (name) el.setAttribute('aria-label', name);
+
+    if (el.type === 'range'){
+      var unit = matchCfg(C.units, el, '');
+      var upd = function(){
+        var t = vals.map(function(v){ return clean(v.textContent); }).filter(Boolean).join(' ');
+        if (!t) t = el.value;
+        if (unit && t.indexOf(unit.trim()) < 0) t += ' ' + unit;
+        if (t && t !== el.value) el.setAttribute('aria-valuetext', t); else el.removeAttribute('aria-valuetext');
+      };
+      vals.forEach(function(v){ new MutationObserver(upd).observe(v, {childList:true, characterData:true, subtree:true}); });
+      el.addEventListener('input', function(){ setTimeout(upd, 0); });
+      upd();
+    }
+  });
+
+  /* Tabs: proper tab roles, selected state, and arrow-key navigation */
+  $$('nav').forEach(function(nav){
+    var btns = $$('button[data-tab]', nav).filter(function(b){ return document.getElementById(b.dataset.tab); });
+    if (btns.length < 2) return;
+    var activeCls = btns.some(function(b){ return b.classList.contains('active'); }) ? 'active' : 'on';
+    nav.setAttribute('role', 'tablist');
+    if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', C.tabsLabel || 'Sections');
+    btns.forEach(function(b){
+      var p = document.getElementById(b.dataset.tab);
+      if (!b.id) b.id = 'tab-' + b.dataset.tab;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+    });
+    var sync = function(){
+      btns.forEach(function(x){ var on = x.classList.contains(activeCls); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    };
+    btns.forEach(function(x){ new MutationObserver(sync).observe(x, {attributes:true, attributeFilter:['class']}); });
+    nav.addEventListener('keydown', function(e){
+      var i = btns.indexOf(document.activeElement); if (i < 0) return;
+      var j = null, n = btns.length;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j !== null){ e.preventDefault(); btns[j].click(); btns[j].focus(); }
+    });
+    sync();
+  });
+
+  /* Toggle buttons: expose on/off state */
+  (C.pressed || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(b){
+      var s = function(){ b.setAttribute('aria-pressed', b.classList.contains(pair[1]) ? 'true' : 'false'); };
+      new MutationObserver(s).observe(b, {attributes:true, attributeFilter:['class']}); s();
+    });
+  });
+
+  /* Text alternatives for canvases and diagrams */
+  (C.img || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el, i){
+      var d = (typeof pair[1] === 'function') ? pair[1](el, i) : pair[1];
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', d);
+    });
+  });
+  (C.groups || []).forEach(function(pair){
+    $$(pair[0]).forEach(function(el){ el.setAttribute('role', 'group'); el.setAttribute('aria-label', pair[1]); });
+  });
+  (C.hidden || []).forEach(function(sel){ $$(sel).forEach(function(el){ el.setAttribute('aria-hidden', 'true'); }); });
+
+  /* Announce result text when it changes after the student does something */
+  var regions = [];
+  function txt(el){ return clean(el.innerText !== undefined ? el.innerText : el.textContent); }
+  (C.live || []).forEach(function(sel){ $$(sel).forEach(function(el){ regions.push({el:el, last:txt(el), dirty:false}); }); });
+  var timer = null, first = 0;
+  function flush(){
+    first = 0;
+    var parts = regions.filter(function(r){ return r.dirty && r.el.offsetParent !== null && r.last; }).map(function(r){ return r.last; });
+    regions.forEach(function(r){ r.dirty = false; });
+    if (parts.length) say(parts.join('. '));
+  }
+  function check(){
+    var changed = false;
+    regions.forEach(function(r){ var t = txt(r.el); if (t !== r.last){ r.last = t; r.dirty = true; changed = true; } });
+    if (!changed) return;
+    var now = performance.now();
+    if (now - lastAct > 12000){ regions.forEach(function(r){ r.dirty = false; }); return; }
+    if (!first) first = now;
+    clearTimeout(timer);
+    timer = setTimeout(flush, Math.max(0, Math.min(900, 4000 - (now - first))));
+  }
+  regions.forEach(function(r){ new MutationObserver(check).observe(r.el, {childList:true, characterData:true, subtree:true}); });
+})();
+</script>
+<script src="../mobile.js"></script>
+
+</body>
+</html>

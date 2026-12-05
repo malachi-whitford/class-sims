@@ -258,5 +258,67 @@ const THUMBS = {
   <g fill="#2f5d47"><circle cx="30" cy="45" r="4"/><circle cx="52" cy="68" r="4"/><circle cx="70" cy="22" r="4"/></g>
   <g fill="#e07a2e"><circle cx="124" cy="12" r="4"/><circle cx="124" cy="32" r="4"/></g>
   <g fill="#3a7bd5"><circle cx="100" cy="54" r="4"/><circle cx="100" cy="80" r="4"/></g>
-  <g fill="#7c8a95"><rect x="132" y="9" width="20" height="6" rx="2"/><rect x="132" y="29" width="16" height="6" rx="2"/><rect x="108" y="51" width="22" height="6" rx="2"/><rect x="108" y="77" width="18" height="6" rx="2"/></g>`
+  <g fill="#7c8a95"><rect x="132" y="9" width="20" height="6" rx="2"/><rect x="132" y="29" width="16" height="6" rx="2"/><rect x="108" y="51" width="22" height="6" rx="2"/><rect x="108" y="77" width="18" height="6" rx="2"/></g>`,
+"sims/soil-composition/": `
+  <rect x="20" y="10" width="34" height="76" fill="#d9bf94" stroke="#3b2f20" stroke-width="1.5"/>
+  <rect x="20" y="10" width="34" height="19" fill="#eef3f7"/><rect x="20" y="29" width="34" height="19" fill="#4a9fe0"/><rect x="20" y="48" width="34" height="4" fill="#3b2a1a"/>
+  <g fill="#c9a979" stroke="#8a6a4a"><circle cx="86" cy="30" r="12"/><circle cx="114" cy="26" r="10"/><circle cx="100" cy="52" r="13"/><circle cx="132" cy="50" r="11"/><circle cx="80" cy="64" r="9"/><circle cx="124" cy="74" r="10"/></g>
+  <path d="M96 30 Q100 40 108 34 M112 40 Q118 46 122 40" stroke="#4a9fe0" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+"sims/soil-formation/": `
+  <rect x="0" y="0" width="160" height="20" fill="#dcecf7"/>
+  <g stroke="#6b9a3a" stroke-width="2"><path d="M20 20 l-2 -8 M24 20 l2 -9 M130 20 l-2 -8 M134 20 l2 -9"/></g>
+  <rect x="50" y="20" width="60" height="14" fill="#3a2a1c"/><rect x="50" y="34" width="60" height="22" fill="#9c5a2e"/><rect x="50" y="56" width="60" height="18" fill="#c8b9a4"/><rect x="50" y="74" width="60" height="16" fill="#9b9188"/>
+  <g font-family="sans-serif" font-size="10" font-weight="bold" fill="#3b2f20"><text x="40" y="31">A</text><text x="38" y="49">Bt</text><text x="40" y="69">C</text><text x="40" y="86">R</text></g>
+  <path d="M80 26 v8 M76 30 l4 4 4 -4" stroke="#7a3f17" stroke-width="2" fill="none"/>`,
+"sims/soil-orders/": `
+  <g stroke="#3b2f20" stroke-width="1">
+  <rect x="14" y="10" width="22" height="20" fill="#1f1812"/><rect x="14" y="30" width="22" height="50" fill="#6b4f34"/>
+  <rect x="46" y="10" width="22" height="10" fill="#3e3a36"/><rect x="46" y="20" width="22" height="22" fill="#ddd8cf"/><rect x="46" y="42" width="22" height="16" fill="#9a4f1e"/><rect x="46" y="58" width="22" height="22" fill="#cdbf9e"/>
+  <rect x="78" y="10" width="22" height="12" fill="#5e4a36"/><rect x="78" y="22" width="22" height="58" fill="#a5381c"/>
+  <rect x="110" y="10" width="22" height="70" fill="#2a1d13"/></g>
+  <text x="80" y="88" font-size="9" text-anchor="middle" fill="#3b2f20" font-family="sans-serif">Mollisol · Spodosol · Ultisol · Histosol</text>`,
+"sims/soil-texture/": `
+  <path d="M20 80 L80 8 L140 80 Z" fill="#e8c890" stroke="#3b2f20" stroke-width="2"/>
+  <path d="M44 51 L116 51 M32 66 L128 66 M62 30 L98 30" stroke="#8a6a4a" stroke-width="1" opacity=".6"/>
+  <path d="M80 8 L58 51 L104 51 Z" fill="#b3967e" opacity=".85"/>
+  <circle cx="76" cy="60" r="5" fill="#111" stroke="#fff" stroke-width="2"/>
+  <text x="80" y="44" font-size="9" text-anchor="middle" fill="#3b2f20" font-family="sans-serif" font-weight="bold">clay</text>`,
+"sims/decomposition-cn/": `
+  <rect x="0" y="22" width="160" height="68" fill="#5a4130"/>
+  <g fill="#e6cf86"><rect x="16" y="30" width="22" height="5" transform="rotate(-15 27 32)"/><rect x="54" y="40" width="26" height="5" transform="rotate(20 67 42)"/><rect x="100" y="32" width="22" height="5"/></g>
+  <g fill="#f3efe6"><ellipse cx="40" cy="58" rx="4" ry="2.5"/><ellipse cx="72" cy="66" rx="4" ry="2.5"/><ellipse cx="120" cy="60" rx="4" ry="2.5"/><ellipse cx="96" cy="74" rx="4" ry="2.5"/></g>
+  <g fill="#5ab4f0"><circle cx="28" cy="76" r="4"/><circle cx="140" cy="76" r="4"/></g>
+  <g fill="none" stroke="#9aa7b2" stroke-width="1.5"><circle cx="60" cy="12" r="5"/><circle cx="100" cy="8" r="4"/></g>
+  <text x="140" y="16" font-size="11" text-anchor="middle" fill="#3b2f20" font-family="sans-serif" font-weight="bold">C:N</text>`,
+"sims/salt-serpentine/": `
+  <rect x="0" y="40" width="160" height="50" fill="#a08566"/>
+  <g fill="#fff"><rect x="8" y="37" width="14" height="4"/><rect x="34" y="37" width="10" height="4"/><rect x="56" y="37" width="16" height="4"/><rect x="88" y="37" width="12" height="4"/></g>
+  <g fill="#5c4230"><ellipse cx="30" cy="60" rx="18" ry="9"/><ellipse cx="74" cy="72" rx="18" ry="9"/></g>
+  <g fill="#7c3aed"><circle cx="110" cy="56" r="5"/><circle cx="130" cy="70" r="5"/></g><g fill="#15803d"><circle cx="118" cy="78" r="5"/></g>
+  <path d="M138 40 V14" stroke="#4f7a2e" stroke-width="3"/><ellipse cx="130" cy="20" rx="8" ry="3" fill="#a89a4a"/><ellipse cx="146" cy="28" rx="8" ry="3" fill="#a89a4a"/>`,
+"sims/tillage-decades/": `
+  <rect x="0" y="40" width="160" height="50" fill="#4a3523"/>
+  <g fill="#e3c97a"><rect x="6" y="37" width="16" height="3"/><rect x="30" y="38" width="20" height="3"/><rect x="62" y="37" width="14" height="3"/><rect x="96" y="38" width="18" height="3"/><rect x="128" y="37" width="20" height="3"/></g>
+  <g stroke="#4f8a2f" stroke-width="3"><path d="M30 40 V12 M80 40 V10 M130 40 V14"/></g>
+  <g fill="#2a1d12"><circle cx="20" cy="54" r="4"/><circle cx="48" cy="62" r="5"/><circle cx="90" cy="56" r="4"/><circle cx="118" cy="66" r="5"/><circle cx="146" cy="54" r="3"/></g>
+  <path d="M60 72 c6 -6 12 6 18 0" stroke="#c2667a" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+"sims/soil-survey/": `
+  <g stroke="#fff" stroke-width="1">
+  <rect x="10" y="10" width="28" height="70" fill="#d8d2bf"/><rect x="38" y="10" width="36" height="70" fill="#c9b48c"/><rect x="74" y="10" width="36" height="70" fill="#b9c27a"/><rect x="110" y="10" width="40" height="70" fill="#9a8f73"/></g>
+  <path d="M74 44 Q92 36 110 46" stroke="#4a8fd2" stroke-width="6" fill="none"/>
+  <g fill="#111"><circle cx="24" cy="30" r="6"/><circle cx="56" cy="60" r="6"/><circle cx="96" cy="24" r="6"/><circle cx="130" cy="64" r="6"/></g>
+  <g fill="#e2c27f"><circle cx="96" cy="24" r="4"/></g><g fill="#c98f5a"><circle cx="56" cy="60" r="4"/></g><g fill="#e9e3d3"><circle cx="24" cy="30" r="4"/></g><g fill="#7a6a5e"><circle cx="130" cy="64" r="4"/></g>`,
+"sims/erosion-rusle/": `
+  <path d="M0 22 L120 80 L160 80 L160 90 L0 90 Z" fill="#7a5a3e"/>
+  <g stroke="#2f1f12" stroke-width="2.5" fill="none"><path d="M20 34 l20 10 l18 8"/><path d="M50 46 l22 11 l18 9"/></g>
+  <g stroke="#2563eb" stroke-width="1.5" opacity=".7"><path d="M30 4 l-2 8 M60 10 l-2 8 M92 4 l-2 8 M124 12 l-2 8"/></g>
+  <ellipse cx="138" cy="80" rx="22" ry="6" fill="#b08a5e"/>
+  <text x="104" y="40" font-size="12" fill="#3b2f20" font-family="sans-serif" font-weight="bold">A=RKLSCP</text>`,
+"sims/soil-carbon/": `
+  <rect x="56" y="22" width="48" height="60" fill="#eef2f5" stroke="#3b2f20" stroke-width="2"/>
+  <rect x="56" y="48" width="48" height="34" fill="#3b2a1a"/>
+  <path d="M8 12 H72 V22" stroke="#3f8f3f" stroke-width="7" fill="none"/>
+  <path d="M104 74 H128 V10" stroke="#8a96a3" stroke-width="7" fill="none"/>
+  <text x="140" y="16" font-size="10" fill="#3b2f20" font-family="sans-serif" font-weight="bold">CO₂</text>
+  <text x="80" y="68" font-size="11" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="bold">C</text>`
 };
